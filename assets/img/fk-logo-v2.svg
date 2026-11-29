@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="FK Clothing Logo">
+  <title>FK Clothing</title>
+  <!-- Background Badge -->
+  <circle cx="200" cy="200" r="196" fill="#4D352B" />
+
+  <!-- Four-point Sparkle -->
+  <path
+    d="M 88 118 Q 91.5 140.5 112 144 Q 91.5 147.5 88 170 Q 84.5 147.5 64 144 Q 84.5 140.5 88 118 Z"
+    fill="#F2EBE2"
+  />
+
+  <!-- Orbit Ellipse (behind fk monogram) -->
+  <ellipse
+    cx="200"
+    cy="206"
+    rx="160"
+    ry="42"
+    transform="rotate(-10 200 206)"
+    fill="none"
+    stroke="#F2EBE2"
+    stroke-width="4.5"
+  />
+
+  <!-- Bold Italic "f" -->
+  <path
+    d="M 153 232 L 162 186 L 151 186 L 154 171 L 165 171 L 167 160 C 170 142 180 134 198 134 C 203 134 207 135 210 136 L 206 151 C 203 150 200 149 197 149 C 190 149 187 153 185 162 L 183 171 L 199 171 L 196 186 L 180 186 L 172 232 Z"
+    fill="#F2EBE2"
+  />
+
+  <!-- Bold Italic "k" -->
+  <path
+    d="M 196 232 L 214 135 L 234 135 L 224 189 L 245 168 L 269 168 L 241 196 L 258 232 L 235 232 L 222 203 L 217 232 Z"
+    fill="#F2EBE2"
+  />
+
+  <!-- CLOTHING Subtitle -->
+  <text
+    x="200"
+    y="302"
+    text-anchor="middle"
+    fill="#F2EBE2"
+    font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="22"
+    font-weight="500"
+    letter-spacing="8"
+  >CLOTHING</text>
+</svg>

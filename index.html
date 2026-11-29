@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="FK Clothing — Boutique de vêtements urbains et essentiels d'hiver. Commandez en ligne et payez uniquement à la livraison ou en boutique." />
+
+    <!--=============== FAVICON & APP ICONS ===============-->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/img/fk-logo-v2.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="assets/img/fk-logo-512.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="512x512"
+      href="assets/img/fk-logo-512.png" />
+
+    <!--=============== OPEN GRAPH / MESSAGE LINK PREVIEW ===============-->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="FK Clothing" />
+    <meta
+      property="og:title"
+      content="FK Clothing — Vestiaire Urbain & Paiement à la livraison" />
+    <meta
+      property="og:description"
+      content="Collection Hiver FK Clothing. Commandez vos pièces en ligne et payez uniquement à la livraison ou en boutique." />
+    <meta property="og:image" content="assets/img/og-logo.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo officiel FK Clothing" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="FK Clothing — Vestiaire Urbain & Paiement à la livraison" />
+    <meta
+      name="twitter:description"
+      content="Collection Hiver FK Clothing. Commandez en ligne et payez à la livraison ou en boutique." />
+    <meta name="twitter:image" content="assets/img/og-logo.png" />
+
+    <!--=============== GOOGLE FONTS ===============-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+
+    <!--=============== REMIXICONS ===============-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css"
+      rel="stylesheet" />
+
+    <!--=============== SWIPER CSS ===============-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+
+    <title>FK Clothing — Boutique de Vêtements</title>
+  </head>
+  <body class="is-loading">
+    <script>
+      if (localStorage.getItem("selected-theme") === "dark") {
+        document.body.classList.add("dark-theme");
+      }
+    </script>
+
+    <!--==================== PRELOADER ====================-->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader__inner">
+        <div class="preloader__emblem">
+          <span class="preloader__ring"></span>
+          <img
+            src="assets/img/fk-logo-v2.svg"
+            alt="FK Clothing"
+            class="preloader__logo" />
+        </div>
+        <span class="preloader__brand">FK CLOTHING</span>
+        <div class="preloader__bar">
+          <span class="preloader__bar-fill"></span>
+        </div>
+      </div>
+    </div>
+
+    <!--==================== HEADER ====================-->
+    <header class="header" id="header">
+      <div class="announcement" id="announcement">
+        <div class="announcement__inner container">
+          <span>
+            <i class="ri-truck-line"></i> Paiement à la livraison (espèces)
+          </span>
+          <span class="announcement__sep">•</span>
+          <span>Livraison offerte dès 100 €</span>
+          <span class="announcement__sep announcement__hide-sm">•</span>
+          <span class="announcement__hide-sm">
+            Code <strong>FK10</strong> : -10% sur votre commande
+          </span>
+        </div>
+      </div>
+
+      <nav class="nav container">
+        <a href="#home" class="nav__logo" aria-label="FK Clothing Accueil">
+          <img
+            src="assets/img/fk-logo-v2.svg"
+            alt="FK Clothing Logo"
+            class="nav__logo-img" />
+          <span class="nav__logo-text">FK Clothing</span>
+        </a>
+
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="#home" class="nav__link active-link">
+                <i class="ri-home-line"></i>
+                <span>Accueil</span>
+              </a>
+            </li>
+            <li class="nav__item">
+              <a href="#new" class="nav__link">
+                <i class="ri-price-tag-3-line"></i>
+                <span>Nouveautés</span>
+              </a>
+            </li>
+            <li class="nav__item">
+              <a href="#collection" class="nav__link">
+                <i class="ri-compass-line"></i>
+                <span>Collection</span>
+              </a>
+            </li>
+            <li class="nav__item">
+              <a href="#products" class="nav__link">
+                <i class="ri-t-shirt-line"></i>
+                <span>Boutique</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav__actions">
+          <button
+            type="button"
+            class="nav__action-btn"
+            id="search-button"
+            aria-label="Rechercher un article">
+            <i class="ri-search-line"></i>
+          </button>
+
+          <button
+            type="button"
+            class="nav__action-btn"
+            id="wishlist-button"
+            aria-label="Voir mes favoris">
+            <i class="ri-heart-line"></i>
+            <span class="nav__badge" id="wishlist-count" hidden>0</span>
+          </button>
+
+          <button
+            type="button"
+            class="nav__action-btn"
+            id="cart-button"
+            aria-label="Ouvrir le panier">
+            <i class="ri-shopping-bag-3-line"></i>
+            <span class="nav__badge" id="cart-count" hidden>0</span>
+          </button>
+
+          <button
+            type="button"
+            class="change-theme"
+            id="theme-button"
+            aria-label="Changer le thème">
+            <i class="ri-moon-line" id="theme-icon"></i>
+          </button>
+        </div>
+      </nav>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <!--==================== MAIN ====================-->
+    <main class="main">
+      <!--==================== HOME ====================-->
+      <section class="home section" id="home">
+        <div class="home__container container grid">
+          <div class="home__data">
+            <h1 class="home__title">
+              L’essentiel du <br />
+              Vestiaire Urbain
+            </h1>
+
+            <p class="home__description">
+              Nouvelle collection hiver. Commandez aujourd’hui et réglez
+              uniquement à la livraison.
+            </p>
+
+            <div class="home__cta">
+              <a href="#products" class="button button--primary">
+                Découvrir la boutique <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="home__images">
+            <img
+              src="assets/img/home1.png"
+              alt="Tenue urbaine hiver FK Clothing"
+              class="home__img-primary" />
+            <img
+              src="assets/img/home2.png"
+              alt="Style streetwear FK Clothing"
+              class="home__img-secondary" />
+          </div>
+        </div>
+      </section>
+
+      <!--==================== NEW ====================-->
+      <section class="new section" id="new">
+        <span class="section__subtitle">Sélection de saison</span>
+        <h2 class="section__title">Nouvelles Catégories</h2>
+        <div class="new__container container grid">
+          <article class="new__card">
+            <a
+              href="#products"
+              class="new__card-trigger"
+              data-filter-target="sweats">
+              <div class="new__img-wrap">
+                <span class="card__badge">Hiver</span>
+                <img
+                  src="assets/img/new1.png"
+                  alt="Sweats et Pulls"
+                  loading="lazy"
+                  class="new__img" />
+              </div>
+              <div class="new__link">
+                <div class="new__data">
+                  <h3 class="new__title">Sweats & Pulls</h3>
+                  <span class="new__subtitle">Coton épais 380g/m²</span>
+                </div>
+                <i class="ri-arrow-right-line"></i>
+              </div>
+            </a>
+          </article>
+
+          <article class="new__card">
+            <a
+              href="#products"
+              class="new__card-trigger"
+              data-filter-target="bas">
+              <div class="new__img-wrap">
+                <span class="card__badge">Essentiels</span>
+                <img
+                  src="assets/img/new2.png"
+                  alt="Pantalons et Vestes"
+                  loading="lazy"
+                  class="new__img" />
+              </div>
+              <div class="new__link">
+                <div class="new__data">
+                  <h3 class="new__title">Pantalons & Bas</h3>
+                  <span class="new__subtitle">Coupes amples & sport</span>
+                </div>
+                <i class="ri-arrow-right-line"></i>
+              </div>
+            </a>
+          </article>
+
+          <article class="new__card">
+            <a
+              href="#products"
+              class="new__card-trigger"
+              data-filter-target="vestes">
+              <div class="new__img-wrap">
+                <span class="card__badge">Nouveau</span>
+                <img
+                  src="assets/img/new3.png"
+                  alt="Manteaux et Ensembles"
+                  loading="lazy"
+                  class="new__img" />
+              </div>
+              <div class="new__link">
+                <div class="new__data">
+                  <h3 class="new__title">Manteaux & Vestes</h3>
+                  <span class="new__subtitle">Pièces chaudes d'extérieur</span>
+                </div>
+                <i class="ri-arrow-right-line"></i>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!--==================== COLLECTION ====================-->
+      <section class="collection section" id="collection">
+        <div class="collection__container container">
+          <div class="collection__explore">
+            <div class="collection__data-men">
+              <span class="collection__tag">Ligne Homme</span>
+              <h2 class="collection__title">
+                Collection <br />
+                Homme
+              </h2>
+              <p class="collection__desc">
+                Vestes techniques, sweats structurés et shorts essentiels.
+              </p>
+              <a
+                href="#products"
+                class="button button--outline"
+                data-filter-target="homme">
+                Voir les articles <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+            <div class="collection__img-wrap">
+              <img
+                src="assets/img/collection1.png"
+                alt="Collection Homme FK Clothing"
+                loading="lazy" />
+            </div>
+          </div>
+
+          <div class="collection__explore">
+            <div class="collection__img-wrap">
+              <img
+                src="assets/img/collection2.png"
+                alt="Collection Femme FK Clothing"
+                loading="lazy" />
+            </div>
+            <div class="collection__data-women">
+              <span class="collection__tag">Ligne Femme</span>
+              <h2 class="collection__title">
+                Collection <br />
+                Femme
+              </h2>
+              <p class="collection__desc">
+                Silhouettes minimalistes, doudounes légères et pantalons fluides.
+              </p>
+              <a
+                href="#products"
+                class="button button--outline"
+                data-filter-target="femme">
+                Voir les articles <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--==================== PRODUCTS CATALOG ====================-->
+      <section class="products section" id="products">
+        <span class="section__subtitle">Catalogue en stock</span>
+        <h2 class="section__title">Notre Boutique</h2>
+
+        <div class="products__controls container">
+          <div
+            class="products__filters"
+            role="tablist"
+            aria-label="Filtrer les articles">
+            <button
+              type="button"
+              class="filter-btn active"
+              data-filter="all">
+              Tous
+            </button>
+            <button type="button" class="filter-btn" data-filter="homme">
+              Homme
+            </button>
+            <button type="button" class="filter-btn" data-filter="femme">
+              Femme
+            </button>
+            <button type="button" class="filter-btn" data-filter="vestes">
+              Vestes & Manteaux
+            </button>
+            <button type="button" class="filter-btn" data-filter="sweats">
+              Sweats
+            </button>
+            <button type="button" class="filter-btn" data-filter="bas">
+              Bas
+            </button>
+          </div>
+
+          <div class="products__meta">
+            <span class="products__count" id="products-count">8 articles</span>
+            <select
+              id="products-sort"
+              class="products__sort"
+              aria-label="Trier les produits">
+              <option value="featured">Trier : Populaires</option>
+              <option value="price-asc">Prix : Croissant</option>
+              <option value="price-desc">Prix : Décroissant</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products__grid container" id="products-grid"></div>
+      </section>
+
+      <!--==================== TRUST STRIP ====================-->
+      <section class="trust section">
+        <div class="trust__container container grid">
+          <div class="trust__item">
+            <i class="ri-hand-coin-line trust__icon"></i>
+            <h3 class="trust__title">Paiement à la livraison</h3>
+            <p class="trust__text">
+              Réglez en espèces au livreur ou en boutique. Aucune carte requise.
+            </p>
+          </div>
+          <div class="trust__item">
+            <i class="ri-truck-line trust__icon"></i>
+            <h3 class="trust__title">Livraison 24–48h</h3>
+            <p class="trust__text">
+              Expédition rapide avec confirmation téléphonique avant passage.
+            </p>
+          </div>
+          <div class="trust__item">
+            <i class="ri-refresh-line trust__icon"></i>
+            <h3 class="trust__title">Échange sous 30 jours</h3>
+            <p class="trust__text">
+              Mauvaise taille ? Échange gratuit à domicile ou en boutique.
+            </p>
+          </div>
+          <div class="trust__item">
+            <i class="ri-shield-check-line trust__icon"></i>
+            <h3 class="trust__title">Matières sélectionnées</h3>
+            <p class="trust__text">
+              Finitions contrôlées et coupes pensées pour durer saison après saison.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!--==================== FAQ (SWIPER) ====================-->
+      <section class="reviews section" id="faq">
+        <span class="section__subtitle">Transparence</span>
+        <h2 class="section__title">Questions Fréquentes</h2>
+        <div class="reviews__container container swiper">
+          <div class="swiper-wrapper">
+            <article class="review__card swiper-slide">
+              <div class="faq__icon">
+                <i class="ri-hand-coin-line"></i>
+              </div>
+              <h3 class="faq__question">
+                Comment fonctionne le paiement à la livraison ?
+              </h3>
+              <p class="review__text">
+                Aucune carte bancaire n'est demandée sur le site. Vous réglez
+                directement en espèces au livreur lors de la remise du colis, ou
+                sur place en cas de retrait boutique.
+              </p>
+            </article>
+
+            <article class="review__card swiper-slide">
+              <div class="faq__icon">
+                <i class="ri-truck-line"></i>
+              </div>
+              <h3 class="faq__question">
+                Quels sont les délais et frais de livraison ?
+              </h3>
+              <p class="review__text">
+                Les commandes sont préparées et expédiées sous 24 à 48h ouvrées.
+                La livraison est à 6,90 € et offerte dès 100 € d'achat.
+              </p>
+            </article>
+
+            <article class="review__card swiper-slide">
+              <div class="faq__icon">
+                <i class="ri-refresh-line"></i>
+              </div>
+              <h3 class="faq__question">
+                Puis-je me rétracter ou échanger une taille ?
+              </h3>
+              <p class="review__text">
+                Conformément à la loi, vous bénéficiez d'un droit de
+                rétractation de 14 jours, étendu à 30 jours pour tout échange de
+                taille sur article non porté avec étiquettes.
+              </p>
+            </article>
+
+            <article class="review__card swiper-slide">
+              <div class="faq__icon">
+                <i class="ri-shield-user-line"></i>
+              </div>
+              <h3 class="faq__question">
+                Comment sont protégées mes données ?
+              </h3>
+              <p class="review__text">
+                Vos coordonnées servent uniquement à traiter et livrer votre
+                commande. Aucune donnée bancaire n'est collectée et aucun cookie
+                publicitaire tiers n'est utilisé.
+              </p>
+            </article>
+          </div>
+          <div class="swiper-button-next" aria-label="Question suivante">
+            <i class="ri-arrow-right-line"></i>
+          </div>
+          <div class="swiper-button-prev" aria-label="Question précédente">
+            <i class="ri-arrow-left-line"></i>
+          </div>
+        </div>
+      </section>
+
+      <!--==================== HOW IT WORKS ====================-->
+      <section class="steps section" id="how-it-works">
+        <span class="section__subtitle">Simple & sécurisé</span>
+        <h2 class="section__title">Commander en 3 étapes</h2>
+        <div class="steps__container container grid">
+          <div class="step__card">
+            <span class="step__num">01</span>
+            <h3 class="step__title">Choisissez vos pièces</h3>
+            <p class="step__text">
+              Sélectionnez votre taille, votre coloris et ajoutez vos articles
+              au panier.
+            </p>
+          </div>
+          <div class="step__card">
+            <span class="step__num">02</span>
+            <h3 class="step__title">Confirmez sans carte</h3>
+            <p class="step__text">
+              Renseignez votre adresse ou choisissez le retrait en boutique sans
+              paiement en ligne.
+            </p>
+          </div>
+          <div class="step__card">
+            <span class="step__num">03</span>
+            <h3 class="step__title">Payez à la réception</h3>
+            <p class="step__text">
+              Vérifiez votre commande à l'arrivée et réglez uniquement à la
+              remise en main propre.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--==================== FOOTER ====================-->
+    <footer class="footer section">
+      <div class="footer__container container grid">
+        <div class="footer__brand">
+          <a href="#home" class="footer__logo">
+            <img
+              src="assets/img/fk-logo-v2.svg"
+              alt="FK Clothing Logo"
+              class="footer__logo-img" />
+            <span>FK Clothing</span>
+          </a>
+          <p class="footer__description">
+            Vestiaire urbain & essentiels de saison. Commandez en ligne, réglez
+            uniquement à la livraison ou en boutique.
+          </p>
+
+          <form class="footer__newsletter" id="newsletter-form">
+            <label for="newsletter-email" class="footer__newsletter-label">
+              -10% sur votre prochaine commande
+            </label>
+            <div class="footer__newsletter-group">
+              <input
+                type="email"
+                id="newsletter-email"
+                placeholder="votre@email.com"
+                required
+                class="footer__newsletter-input" />
+              <button type="submit" class="button button--primary footer__newsletter-btn">
+                S’inscrire
+              </button>
+            </div>
+            <label class="consent-check consent-check--sm">
+              <input type="checkbox" id="newsletter-consent" required />
+              <span>
+                J’accepte de recevoir vos offres par e-mail (désinscription libre).
+              </span>
+            </label>
+          </form>
+        </div>
+
+        <div class="footer__content">
+          <div>
+            <h3 class="footer__title">Boutique</h3>
+            <ul class="footer__links">
+              <li><a href="#products" class="footer__link">Tous les articles</a></li>
+              <li><a href="#new" class="footer__link">Nouveautés</a></li>
+              <li><a href="#collection" class="footer__link">Collections</a></li>
+              <li><a href="#faq" class="footer__link">Questions fréquentes</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer__title">Légal & Infos</h3>
+            <ul class="footer__links">
+              <li>
+                <button
+                  type="button"
+                  class="footer__link footer__link-btn"
+                  data-info-modal="legal">
+                  Mentions légales
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="footer__link footer__link-btn"
+                  data-info-modal="privacy">
+                  Confidentialité (RGPD)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="footer__link footer__link-btn"
+                  data-info-modal="terms">
+                  Conditions de vente (CGV)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="footer__link footer__link-btn"
+                  data-info-modal="delivery">
+                  Paiement & Livraison
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="footer__link footer__link-btn"
+                  data-info-modal="returns">
+                  Échanges & Retours
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer__title">Boutique & Horaires</h3>
+            <p class="footer__information">
+              [Adresse de la boutique]<br />
+              Lundi - Samedi<br />
+              9h - 22h
+            </p>
+          </div>
+          <div>
+            <h3 class="footer__title">Contactez-nous</h3>
+            <div class="footer__social">
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                class="footer__social-link">
+                <i class="ri-facebook-fill"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                class="footer__social-link">
+                <i class="ri-instagram-line"></i>
+              </a>
+              <a
+                href="https://www.whatsapp.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                class="footer__social-link">
+                <i class="ri-whatsapp-line"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__info container">
+        <span class="footer__copy">
+          &#169; 2026 FK Clothing — Paiement à la livraison uniquement
+        </span>
+        <div class="footer__legal-links">
+          <button
+            type="button"
+            class="footer__privacy footer__link-btn"
+            data-info-modal="legal">
+            Mentions légales
+          </button>
+          <span>•</span>
+          <button
+            type="button"
+            class="footer__privacy footer__link-btn"
+            data-info-modal="privacy">
+            Confidentialité
+          </button>
+          <span>•</span>
+          <button
+            type="button"
+            class="footer__privacy footer__link-btn"
+            data-info-modal="terms">
+            CGV
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!--========== SCROLL UP ==========-->
+    <a href="#home" class="scrollup" id="scroll-up" aria-label="Retour en haut">
+      <i class="ri-arrow-up-line"></i>
+    </a>
+
+    <!--==================== SEARCH MODAL ====================-->
+    <div
+      class="modal-backdrop"
+      id="search-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Rechercher un article"
+      hidden>
+      <div class="modal modal--search">
+        <div class="modal__header">
+          <h3 class="modal__title">Rechercher dans la boutique</h3>
+          <button
+            type="button"
+            class="icon-close"
+            data-close-modal="search-modal"
+            aria-label="Fermer la recherche">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+        <div class="search-box">
+          <i class="ri-search-line"></i>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Veste, manteau, sweat, pantalon..."
+            autocomplete="off" />
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+
+    <!--==================== QUICK VIEW MODAL ====================-->
+    <div
+      class="modal-backdrop"
+      id="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Détails du produit"
+      hidden>
+      <div class="modal modal--product">
+        <button
+          type="button"
+          class="icon-close modal__close-abs"
+          data-close-modal="product-modal"
+          aria-label="Fermer les détails">
+          <i class="ri-close-line"></i>
+        </button>
+        <div class="quickview" id="quickview-content"></div>
+      </div>
+    </div>
+
+    <!--==================== WISHLIST MODAL ====================-->
+    <div
+      class="modal-backdrop"
+      id="wishlist-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mes favoris"
+      hidden>
+      <div class="modal modal--wishlist">
+        <div class="modal__header">
+          <h3 class="modal__title">Mes Favoris</h3>
+          <button
+            type="button"
+            class="icon-close"
+            data-close-modal="wishlist-modal"
+            aria-label="Fermer les favoris">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+        <div class="wishlist-list" id="wishlist-list"></div>
+      </div>
+    </div>
+
+    <!--==================== INFO MODAL ====================-->
+    <div
+      class="modal-backdrop"
+      id="info-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Informations"
+      hidden>
+      <div class="modal modal--info">
+        <div class="modal__header">
+          <h3 class="modal__title" id="info-modal-title">Informations</h3>
+          <button
+            type="button"
+            class="icon-close"
+            data-close-modal="info-modal"
+            aria-label="Fermer">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+        <div class="info-modal__body" id="info-modal-body"></div>
+      </div>
+    </div>
+
+    <!--==================== CART & COD CHECKOUT DRAWER ====================-->
+    <div
+      class="drawer-backdrop"
+      id="cart-backdrop"
+      hidden></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Panier et commande"
+      hidden>
+      <div class="cart-drawer__header">
+        <h3 class="cart-drawer__title" id="cart-drawer-title">Mon Panier</h3>
+        <button
+          type="button"
+          class="icon-close"
+          id="close-cart"
+          aria-label="Fermer le panier">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <!-- STEP 1: CART VIEW -->
+      <div class="cart-view" id="cart-view">
+        <div class="shipping-bar" id="shipping-bar">
+          <p class="shipping-bar__text" id="shipping-text">
+            Plus que 100,00 € pour la livraison gratuite
+          </p>
+          <div class="shipping-bar__track">
+            <div class="shipping-bar__fill" id="shipping-fill"></div>
+          </div>
+        </div>
+
+        <div class="cart-items" id="cart-items"></div>
+
+        <div class="cart-footer" id="cart-footer">
+          <form class="promo-form" id="promo-form">
+            <input
+              type="text"
+              id="promo-input"
+              placeholder="Code promo (ex: FK10)"
+              class="promo-input" />
+            <button type="submit" class="button button--outline promo-btn">
+              Appliquer
+            </button>
+          </form>
+          <p class="promo-status" id="promo-status"></p>
+
+          <div class="cart-summary">
+            <div class="cart-summary__row">
+              <span>Sous-total</span>
+              <span id="cart-subtotal">0,00 €</span>
+            </div>
+            <div class="cart-summary__row" id="discount-row" hidden>
+              <span>Remise (<span id="discount-label"></span>)</span>
+              <span id="cart-discount">-0,00 €</span>
+            </div>
+            <div class="cart-summary__row">
+              <span>Livraison</span>
+              <span id="cart-shipping">6,90 €</span>
+            </div>
+            <div class="cart-summary__row cart-summary__total">
+              <span>Total à payer à la réception</span>
+              <span id="cart-total">0,00 €</span>
+            </div>
+          </div>
+
+          <div class="cod-notice">
+            <i class="ri-shield-check-line"></i>
+            <span>Aucun paiement en ligne — règlement en espèces à la livraison ou en boutique.</span>
+          </div>
+
+          <button
+            type="button"
+            class="button button--primary cart-checkout-btn"
+            id="proceed-checkout">
+            Commander sans paiement en ligne <i class="ri-arrow-right-line"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: OFFLINE CHECKOUT FORM -->
+      <div class="checkout-view" id="checkout-view" hidden>
+        <button type="button" class="back-btn" id="back-to-cart">
+          <i class="ri-arrow-left-line"></i> Retour au panier
+        </button>
+
+        <form id="checkout-form" class="checkout-form">
+          <div class="checkout-section">
+            <h4 class="checkout-section__title">Mode de paiement & réception</h4>
+            <label class="delivery-option">
+              <input
+                type="radio"
+                name="deliveryMethod"
+                value="cod"
+                checked />
+              <div class="delivery-option__content">
+                <strong>Paiement à la livraison (Espèces)</strong>
+                <span>Payez directement au livreur lors de la réception</span>
+              </div>
+              <span class="delivery-option__price" id="cod-option-price">6,90 €</span>
+            </label>
+
+            <label class="delivery-option">
+              <input
+                type="radio"
+                name="deliveryMethod"
+                value="pickup" />
+              <div class="delivery-option__content">
+                <strong>Retrait & paiement en boutique</strong>
+                <span>[Adresse de la boutique] — Prêt sous 2h, payez sur place</span>
+              </div>
+              <span class="delivery-option__price">Gratuit</span>
+            </label>
+          </div>
+
+          <div class="checkout-section">
+            <h4 class="checkout-section__title">Vos coordonnées</h4>
+            <div class="form-field">
+              <label for="order-name">Nom complet *</label>
+              <input
+                type="text"
+                id="order-name"
+                required
+                placeholder="Ex : Karim Benali" />
+            </div>
+            <div class="form-field">
+              <label for="order-phone">Téléphone *</label>
+              <input
+                type="tel"
+                id="order-phone"
+                required
+                placeholder="Ex : 06 12 34 56 78" />
+            </div>
+            <div class="form-field" id="address-fields">
+              <label for="order-address">Adresse de livraison *</label>
+              <input
+                type="text"
+                id="order-address"
+                required
+                placeholder="Rue, bâtiment, appartement..." />
+            </div>
+            <div class="form-field" id="city-field">
+              <label for="order-city">Ville *</label>
+              <input
+                type="text"
+                id="order-city"
+                required
+                placeholder="Ex : Lyon" />
+            </div>
+            <div class="form-field">
+              <label for="order-note">Instructions livreur (optionnel)</label>
+              <textarea
+                id="order-note"
+                rows="2"
+                placeholder="Disponibilités, interphone..."></textarea>
+            </div>
+          </div>
+
+          <div class="checkout-total-bar">
+            <span>Montant dû à la réception</span>
+            <strong id="checkout-total">0,00 €</strong>
+          </div>
+
+          <label class="consent-check">
+            <input type="checkbox" id="order-consent" required />
+            <span>
+              J’accepte les
+              <button
+                type="button"
+                class="inline-legal-link"
+                data-info-modal="terms">
+                CGV
+              </button>
+              et la
+              <button
+                type="button"
+                class="inline-legal-link"
+                data-info-modal="privacy">
+                Politique de confidentialité
+              </button>
+              (paiement uniquement à la réception) *
+            </span>
+          </label>
+
+          <button type="submit" class="button button--primary cart-checkout-btn">
+            Confirmer ma commande <i class="ri-check-line"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 3: ORDER CONFIRMATION -->
+      <div class="order-success" id="order-success" hidden>
+        <div class="order-success__icon">
+          <i class="ri-checkbox-circle-line"></i>
+        </div>
+        <h4>Commande enregistrée !</h4>
+        <p class="order-success__ref">
+          Référence : <strong id="order-ref">#FK-00000</strong>
+        </p>
+        <p class="order-success__desc" id="order-success-desc"></p>
+        <div class="order-success__box" id="order-success-box"></div>
+        <button
+          type="button"
+          class="button button--primary cart-checkout-btn"
+          id="close-after-order">
+          Continuer mes achats
+        </button>
+      </div>
+    </aside>
+
+    <!--==================== TOAST ====================-->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!--=============== SCROLLREVEAL ===============-->
+    <script src="assets/js/scrollreveal.min.js"></script>
+
+    <!--=============== SWIPER JS ===============-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+
+    <!--=============== MAIN JS ===============-->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
