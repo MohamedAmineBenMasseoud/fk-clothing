@@ -7,8 +7,8 @@ const PRODUCTS = [
   {
     id: "gotland-jacket",
     title: "Veste Gotland noire",
-    price: 124.99,
-    oldPrice: 149.99,
+    price: 249,
+    oldPrice: 299,
     gender: "homme",
     category: "vestes",
     categoryLabel: "Vestes & Manteaux",
@@ -29,7 +29,7 @@ const PRODUCTS = [
   {
     id: "sport-short",
     title: "Short de sport noir",
-    price: 34.99,
+    price: 69,
     oldPrice: null,
     gender: "homme",
     category: "bas",
@@ -51,7 +51,7 @@ const PRODUCTS = [
   {
     id: "knox-puffer",
     title: "Veste matelassée Knox",
-    price: 89.99,
+    price: 189,
     oldPrice: null,
     gender: "femme",
     category: "vestes",
@@ -73,7 +73,7 @@ const PRODUCTS = [
   {
     id: "blue-track-pants",
     title: "Pantalon de sport bleu",
-    price: 69.99,
+    price: 139,
     oldPrice: null,
     gender: "femme",
     category: "bas",
@@ -95,7 +95,7 @@ const PRODUCTS = [
   {
     id: "winter-sweat",
     title: "Sweat & Pull Hiver",
-    price: 74.99,
+    price: 149,
     oldPrice: null,
     gender: "homme",
     category: "sweats",
@@ -117,8 +117,8 @@ const PRODUCTS = [
   {
     id: "cargo-set",
     title: "Ensemble Urbain Cargo",
-    price: 109.99,
-    oldPrice: 129.99,
+    price: 219,
+    oldPrice: 259,
     gender: "homme",
     category: "bas",
     categoryLabel: "Bas & Ensembles",
@@ -139,7 +139,7 @@ const PRODUCTS = [
   {
     id: "classic-long-coat",
     title: "Manteau Long Classique",
-    price: 149.99,
+    price: 299,
     oldPrice: null,
     gender: "femme",
     category: "vestes",
@@ -161,7 +161,7 @@ const PRODUCTS = [
   {
     id: "minimal-tailor-jacket",
     title: "Veste Tailleur Minimaliste",
-    price: 119.99,
+    price: 239,
     oldPrice: null,
     gender: "femme",
     category: "sweats",
@@ -186,56 +186,60 @@ const INFO_CONTENT = {
   legal: {
     title: "Mentions Légales",
     html: `
-      <p>Conformément à la loi pour la confiance dans l'économie numérique (LCEN) :</p>
-      <p><strong>Éditeur du site :</strong> [Nom de l'entreprise / Auto-entrepreneur] — [Forme juridique, ex : SAS / EI] au capital de [Capital €].</p>
-      <p><strong>Immatriculation :</strong> [RCS / SIRET / RC à compléter]</p>
+      <p><strong>Éditeur du site :</strong> [Nom de l'entreprise / Patente] — [Forme juridique, ex : SUARL / SARL / Auto-entrepreneur] au capital de [Capital DT].</p>
+      <p><strong>Immatriculation :</strong> [Matricule fiscal / RNE à compléter]</p>
       <p><strong>Siège social / Boutique :</strong> [Adresse complète de l'entreprise]</p>
       <p><strong>Directeur de la publication :</strong> [Nom du responsable]</p>
-      <p><strong>Contact :</strong> [contact@votre-domaine.com] • [Numéro de téléphone]</p>
+      <p><strong>Contact :</strong> [contact@votre-domaine.tn] • [Numéro de téléphone]</p>
       <p><strong>Hébergement :</strong> GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA.</p>
     `,
   },
   privacy: {
-    title: "Politique de Confidentialité (RGPD)",
+    title: "Politique de Confidentialité",
     html: `
-      <p>FK Clothing s'engage à protéger la vie privée des utilisateurs conformément au Règlement Général sur la Protection des Données (RGPD).</p>
+      <p>FK Clothing s'engage à protéger vos données personnelles conformément à la réglementation applicable (Loi organique tunisienne n°2004-63 et principes RGPD).</p>
       <p><strong>Données collectées :</strong> Lors d'une commande ou d'une inscription à la newsletter, nous collectons uniquement votre nom, téléphone, adresse de livraison/ville ou adresse e-mail. <strong>Aucune donnée bancaire n'est collectée</strong> (paiement exclusivement à la réception).</p>
       <p><strong>Finalité :</strong> Préparation, confirmation téléphonique, livraison de votre commande et gestion des échanges/retours.</p>
       <p><strong>Cookies & Stockage local :</strong> Ce site utilise uniquement le stockage local du navigateur (<code>localStorage</code>) pour mémoriser votre panier, vos favoris et votre thème clair/sombre. Aucun cookie publicitaire tiers n'est déposé.</p>
-      <p><strong>Vos droits :</strong> Vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition en écrivant à <strong>[contact@votre-domaine.com]</strong>.</p>
+      <p><strong>Vos droits :</strong> Vous disposez d'un droit d'accès, de rectification et de suppression en écrivant à <strong>[contact@votre-domaine.tn]</strong>.</p>
     `,
   },
   delivery: {
     title: "Paiement & Livraison",
     html: `
       <p><strong>Aucun paiement en ligne requis :</strong> chez FK Clothing, vous commandez en ligne et réglez uniquement lorsque vous recevez votre colis.</p>
-      <p><strong>1. Paiement à la livraison (Espèces) :</strong> Livraison sous 24 à 48h ouvrées. Le livreur vous appelle avant son passage. Tarif : 6,90 € (offert dès 100 € d'achat).</p>
+      <p><strong>1. Paiement à la livraison (Espèces) :</strong> Livraison partout en Tunisie sous 24 à 48h ouvrées. Le livreur vous appelle avant son passage. Tarif : 8 DT (offert dès 200 DT d'achat).</p>
       <p><strong>2. Retrait en boutique (Gratuit) :</strong> Retirez votre commande sous 2h à l'adresse [Adresse de la boutique] (Lun–Sam, 9h–22h) et réglez sur place.</p>
     `,
   },
   returns: {
     title: "Échanges & Retours",
     html: `
-      <p><strong>Droit de rétractation légal (14 jours) :</strong> Conformément au Code de la consommation, vous disposez de 14 jours à compter de la réception pour exercer votre droit de rétractation sans motif.</p>
-      <p><strong>Échange commercial étendu (30 jours) :</strong> Nous offrons un échange de taille sous 30 jours pour tout article non porté, non lavé et muni de ses étiquettes d'origine.</p>
-      <p>Contactez <strong>[contact@votre-domaine.com]</strong> pour organiser un retour ou un échange en boutique.</p>
+      <p><strong>Droit de rétractation & retour (14 jours) :</strong> Vous disposez de 14 jours à compter de la réception pour demander un retour sur article non porté avec ses étiquettes d'origine.</p>
+      <p><strong>Échange commercial étendu (30 jours) :</strong> Nous offrons un échange de taille sous 30 jours pour tout article neuf non lavé et muni de ses étiquettes.</p>
+      <p>Contactez <strong>[contact@votre-domaine.tn]</strong> pour organiser un retour ou un échange en boutique.</p>
     `,
   },
   terms: {
     title: "Conditions Générales de Vente (CGV)",
     html: `
       <p><strong>1. Objet :</strong> Les présentes CGV régissent les ventes de vêtements proposées sur FK Clothing par <strong>[Nom de l'entreprise]</strong>.</p>
-      <p><strong>2. Prix & Paiement :</strong> Les prix sont indiqués en euros TTC. Aucun paiement en ligne n'est effectué sur le site ; le règlement s'effectue intégralement en espèces à la livraison ou sur place lors du retrait en boutique.</p>
-      <p><strong>3. Garanties légales :</strong> Tous nos produits bénéficient de la garantie légale de conformité (art. L.217-3 et suivants du Code de la consommation) et de la garantie contre les vices cachés (art. 1641 du Code civil).</p>
-      <p><strong>4. Médiation :</strong> En cas de litige non résolu avec notre service client, le consommateur peut saisir gratuitement le médiateur de la consommation : [Nom & site du médiateur à renseigner].</p>
+      <p><strong>2. Prix & Paiement :</strong> Les prix sont indiqués en Dinars Tunisiens (DT) TTC. Aucun paiement en ligne n'est effectué sur le site ; le règlement s'effectue intégralement en espèces à la livraison ou sur place lors du retrait en boutique.</p>
+      <p><strong>3. Garanties :</strong> Tous nos produits bénéficient des garanties légales applicables contre les défauts de conformité et vices cachés.</p>
+      <p><strong>4. Réclamations :</strong> Pour toute réclamation ou résolution amiable, contactez notre service client à <strong>[contact@votre-domaine.tn]</strong>.</p>
     `,
   },
 };
 
-const FREE_SHIPPING_THRESHOLD = 100;
-const SHIPPING_FEE = 6.9;
+const FREE_SHIPPING_THRESHOLD = 200;
+const SHIPPING_FEE = 8;
 
-const formatPrice = (val) => `${val.toFixed(2).replace(".", ",")} €`;
+const formatPrice = (val) => {
+  const rounded = Math.round(val * 100) / 100;
+  return Number.isInteger(rounded)
+    ? `${rounded} DT`
+    : `${rounded.toFixed(2).replace(".", ",")} DT`;
+};
 
 /*=============== PERSISTENT STATE ===============*/
 const state = {
