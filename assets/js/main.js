@@ -2,6 +2,17 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
+/*=============== ORDER NOTIFICATION CONFIG ===============*/
+// Remplissez vos informations ci-dessous pour recevoir chaque commande sur les 3 canaux en même temps :
+const ORDER_CONFIG = {
+  // 1. Numéro WhatsApp (format international sans "+" ni espaces, ex: "21612345678")
+  whatsappNumber: "",
+  // 2. Clé d'accès gratuite Web3Forms (https://web3forms.com/) pour recevoir les commandes par e-mail
+  web3formsKey: "",
+  // 3. URL du Web App Google Apps Script pour enregistrer chaque commande dans Google Sheets
+  googleSheetsUrl: "",
+};
+
 /*=============== PRODUCT CATALOG DATA ===============*/
 // NOTE : Modifiez facilement les prix ("price" et "oldPrice") ci-dessous selon vos tarifs réels (en DT).
 const PRODUCTS = [
@@ -1936,13 +1947,106 @@ if (backToCartBtn) {
   backToCartBtn.addEventListener("click", () => showDrawerStep("cart"));
 }
 
+const formatOrderItemsSummary = (cartItems) =>
+  cartItems
+    .map((item) => {
+      const p = PRODUCTS.find((prod) => prod.id === item.id);
+      const title = p ? p.title : item.id;
+      const unitPrice = p ? formatPrice(p.price) : "";
+      return `• ${title} (${item.color}, Taille ${item.size}) x${item.qty}${unitPrice ? ` — ${unitPrice}` : ""}`;
+    })
+    .join("\n");
+
+const buildWhatsAppOrderUrl = (orderRecord, itemsSummary) => {
+  const cleanNumber = (ORDER_CONFIG.whatsappNumber || "").replace(/\D/g, "");
+  if (!cleanNumber) return "";
+
+  const deliveryText =
+    orderRecord.method === "pickup"
+      ? "Retrait & paiement en boutique"
+      : `Paiement à la livraison — ${orderRecord.address}, ${orderRecord.city}`;
+
+  const message = [
+    `Nouvelle commande FK Clothing ${orderRecord.ref}`,
+    `Client : ${orderRecord.name}`,
+    `Téléphone : ${orderRecord.phone}`,
+    `Mode : ${deliveryText}`,
+    "",
+    "Articles :",
+    itemsSummary,
+    "",
+    `Total à régler : ${formatPrice(orderRecord.total)}`,
+  ].join("\n");
+
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+};
+
+const sendOrderToChannels = async (orderRecord, itemsSummary) => {
+  const tasks = [];
+  const deliveryLabel =
+    orderRecord.method === "pickup"
+      ? "Retrait en boutique"
+      : `Livraison (${orderRecord.address}, ${orderRecord.city})`;
+
+  // 1. Envoi par e-mail via Web3Forms
+  if (ORDER_CONFIG.web3formsKey) {
+    tasks.push(
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: ORDER_CONFIG.web3formsKey,
+          subject: `Nouvelle commande ${orderRecord.ref} — ${orderRecord.name}`,
+          from_name: "FK Clothing Boutique",
+          reference: orderRecord.ref,
+          client: orderRecord.name,
+          telephone: orderRecord.phone,
+          mode_livraison: deliveryLabel,
+          articles: itemsSummary,
+          total: formatPrice(orderRecord.total),
+        }),
+      })
+    );
+  }
+
+  // 2. Enregistrement automatique dans Google Sheets (Apps Script)
+  if (ORDER_CONFIG.googleSheetsUrl) {
+    tasks.push(
+      fetch(ORDER_CONFIG.googleSheetsUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          ref: orderRecord.ref,
+          date: orderRecord.date,
+          name: orderRecord.name,
+          phone: orderRecord.phone,
+          method: deliveryLabel,
+          address: orderRecord.address || "",
+          city: orderRecord.city || "",
+          items: itemsSummary,
+          total: formatPrice(orderRecord.total),
+        }),
+      })
+    );
+  }
+
+  if (tasks.length > 0) {
+    await Promise.allSettled(tasks);
+  }
+};
+
 if (checkoutForm) {
   checkoutForm
     .querySelectorAll('input[name="deliveryMethod"]')
     .forEach((radio) => radio.addEventListener("change", syncCheckoutSummary));
 
-  checkoutForm.addEventListener("submit", (e) => {
+  checkoutForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const submitBtn = document.getElementById("checkout-submit-btn");
     const method = checkoutForm.querySelector(
       'input[name="deliveryMethod"]:checked'
     ).value;
@@ -1959,9 +2063,35 @@ if (checkoutForm) {
       name,
       phone,
       method,
+      address,
+      city,
       total: totals.total,
       items: [...state.cart],
     };
+    const itemsSummary = formatOrderItemsSummary(state.cart);
+    const whatsappUrl = buildWhatsAppOrderUrl(orderRecord, itemsSummary);
+
+    // 3. Ouverture immédiate de WhatsApp (synchrone pour éviter le blocage popup)
+    if (whatsappUrl) {
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML =
+        'Envoi en cours... <i class="ri-loader-4-line"></i>';
+    }
+
+    try {
+      await sendOrderToChannels(orderRecord, itemsSummary);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML =
+          'Confirmer ma commande <i class="ri-check-line"></i>';
+      }
+    }
+
     const history = JSON.parse(localStorage.getItem("fk_orders") || "[]");
     history.unshift(orderRecord);
     localStorage.setItem("fk_orders", JSON.stringify(history));
@@ -1985,6 +2115,16 @@ if (checkoutForm) {
         totals.total
       )}
     `;
+
+    const whatsappLinkEl = document.getElementById("order-whatsapp-link");
+    if (whatsappLinkEl) {
+      if (whatsappUrl) {
+        whatsappLinkEl.href = whatsappUrl;
+        whatsappLinkEl.hidden = false;
+      } else {
+        whatsappLinkEl.hidden = true;
+      }
+    }
 
     state.cart = [];
     state.promo = "";

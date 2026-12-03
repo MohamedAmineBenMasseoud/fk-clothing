@@ -1007,7 +1007,10 @@
             </span>
           </label>
 
-          <button type="submit" class="button button--primary cart-checkout-btn">
+          <button
+            type="submit"
+            class="button button--primary cart-checkout-btn"
+            id="checkout-submit-btn">
             Confirmer ma commande <i class="ri-check-line"></i>
           </button>
         </form>
@@ -1024,6 +1027,16 @@
         </p>
         <p class="order-success__desc" id="order-success-desc"></p>
         <div class="order-success__box" id="order-success-box"></div>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button button--outline cart-checkout-btn"
+          id="order-whatsapp-link"
+          style="margin-bottom: 0.75rem"
+          hidden>
+          <i class="ri-whatsapp-line"></i> Envoyer sur WhatsApp
+        </a>
         <button
           type="button"
           class="button button--primary cart-checkout-btn"
