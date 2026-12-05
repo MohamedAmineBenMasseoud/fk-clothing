@@ -63,1002 +63,3866 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet" />
 
-    <!--=============== REMIXICONS ===============-->
-    <link
-      href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css"
-      rel="stylesheet" />
+    <title>FK Clothing — Vestiaire Urbain & Paiement à la livraison</title>
 
-    <!--=============== SWIPER CSS ===============-->
-    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
-
-    <!--=============== CSS ===============-->
-    <link rel="stylesheet" href="assets/css/styles.css" />
-
-    <title>FK Clothing — Boutique de Vêtements</title>
-  </head>
-  <body class="is-loading">
-    <script>
-      if (localStorage.getItem("selected-theme") === "dark") {
-        document.body.classList.add("dark-theme");
+    <style>
+      :root {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --surface-tint: #f2efe9;
+        --surface-dark: #111111;
+        --ink: #111111;
+        --ink-muted: #55524d;
+        --border: #e5e1d8;
+        --accent: #c2410c;
+        --accent-deep: #7f1d1d;
+        --sale: #b91c1c;
+        --radius-sm: 12px;
+        --radius-md: 18px;
+        --radius-lg: 26px;
+        --pill: 9999px;
+        --font-display: "Archivo Black", "Inter", system-ui, sans-serif;
+        --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+        --shadow-card: 0 8px 28px rgba(17, 17, 17, 0.06);
+        --shadow-lift: 0 18px 40px rgba(17, 17, 17, 0.12);
+        --container: 1280px;
       }
-    </script>
 
-    <!--==================== PRELOADER ====================-->
-    <div class="preloader" id="preloader" aria-hidden="true">
-      <div class="preloader__inner">
-        <div class="preloader__emblem">
-          <span class="preloader__ring"></span>
-          <img
-            src="assets/img/fk-logo-v2.svg"
-            alt="FK Clothing"
-            class="preloader__logo" />
-        </div>
-        <span class="preloader__brand">FK CLOTHING</span>
-        <div class="preloader__bar">
-          <span class="preloader__bar-fill"></span>
-        </div>
-      </div>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        overflow-x: clip;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        overflow-x: clip;
+        padding-bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+
+      @media (min-width: 769px) {
+        body {
+          padding-bottom: 0;
+        }
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin-inline: auto;
+        padding-inline: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          padding-inline: 28px;
+        }
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .section {
+        padding-block: 56px;
+      }
+
+      @media (min-width: 960px) {
+        .section {
+          padding-block: 80px;
+        }
+      }
+
+      .section__head {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 28px;
+      }
+
+      .section__title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+      }
+
+      /*=============== TOP ANNOUNCEMENT BAR ===============*/
+      .topbar {
+        background: #111111;
+        color: #f5f5f4;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-align: center;
+        padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+      }
+
+      .topbar p {
+        margin: 0;
+      }
+
+      /*=============== STICKY PILL NAVIGATION ===============*/
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        padding: 12px 0;
+        transition: background-color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .site-header.is-scrolled {
+        background: rgba(250, 249, 246, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 1px 0 rgba(17, 17, 17, 0.08);
+      }
+
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        letter-spacing: -0.02em;
+        flex-shrink: 0;
+      }
+
+      .brand__logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        object-fit: contain;
+        background: #111111;
+        padding: 4px;
+      }
+
+      .nav-pill {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        padding: 5px;
+        border-radius: var(--pill);
+        background: rgba(17, 17, 17, 0.86);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(17, 17, 17, 0.16);
+      }
+
+      @media (min-width: 960px) {
+        .nav-pill {
+          display: inline-flex;
+        }
+      }
+
+      .nav-pill__link {
+        padding: 8px 16px;
+        border-radius: var(--pill);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.82);
+        transition: background-color 0.2s ease, color 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .nav-pill__link:hover {
+        color: #ffffff;
+      }
+
+      .nav-pill__link.is-active {
+        background: #ffffff;
+        color: #111111;
+      }
+
+      .nav-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .icon-btn {
+        position: relative;
+        width: 40px;
+        height: 40px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.18s ease, background-color 0.18s ease;
+      }
+
+      .icon-btn:hover {
+        transform: translateY(-1px);
+        background: #ffffff;
+      }
+
+      .icon-btn__badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: var(--pill);
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 0.68rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mobile-nav-strip {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 10px 16px 2px;
+        scrollbar-width: none;
+      }
+
+      .mobile-nav-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (min-width: 960px) {
+        .mobile-nav-strip {
+          display: none;
+        }
+      }
+
+      .mobile-nav-strip a {
+        flex-shrink: 0;
+        padding: 6px 13px;
+        border-radius: var(--pill);
+        font-size: 0.78rem;
+        font-weight: 600;
+        background: rgba(17, 17, 17, 0.06);
+        color: var(--ink);
+      }
+
+      .mobile-nav-strip a.is-active {
+        background: #111111;
+        color: #ffffff;
+      }
+
+      /*=============== HERO COLOR BLOCK ===============*/
+      .hero {
+        position: relative;
+        color: #ffffff;
+        background:
+          radial-gradient(circle at 65% 42%, rgba(251, 146, 60, 0.34) 0%, transparent 52%),
+          linear-gradient(135deg, #c2410c 0%, #991b1b 46%, #2b0909 100%);
+        padding: 44px 0 56px;
+        overflow: hidden;
+      }
+
+      @media (min-width: 960px) {
+        .hero {
+          padding: 64px 0 76px;
+        }
+      }
+
+      .hero__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      @media (min-width: 960px) {
+        .hero__grid {
+          grid-template-columns: 1.05fr 1fr 0.7fr;
+          gap: 24px;
+        }
+      }
+
+      .hero__eyebrow {
+        color: rgba(255, 255, 255, 0.82);
+        margin-bottom: 14px;
+      }
+
+      .hero__title {
+        margin: 0 0 16px;
+        font-family: var(--font-display);
+        font-size: clamp(2.35rem, 6.2vw, 4.5rem);
+        line-height: 0.94;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+      }
+
+      .hero__sub {
+        margin: 0 0 28px;
+        max-width: 44ch;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .pill-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 26px;
+        border-radius: var(--pill);
+        background: #ffffff;
+        color: #111111;
+        font-size: 0.92rem;
+        font-weight: 700;
+        border: 0;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .pill-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
+      }
+
+      .hero__stage {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 8px 0;
+      }
+
+      .hero__product {
+        width: min(380px, 84vw);
+        max-height: 440px;
+        object-fit: contain;
+        filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.48));
+        animation: heroFloat 5.5s ease-in-out infinite;
+      }
+
+      @keyframes heroFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .hero__aside {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: flex-start;
+      }
+
+      @media (min-width: 960px) {
+        .hero__aside {
+          flex-direction: column;
+          align-items: flex-end;
+          text-align: right;
+        }
+      }
+
+      .hero__stat {
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+      }
+
+      .hero__stat strong {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .hero__stat span {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /*=============== TRUST PILLS ===============*/
+      .trust-strip {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .trust-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .trust-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: var(--pill);
+        background: var(--surface-tint);
+        color: var(--ink);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .trust-pill svg {
+        width: 17px;
+        height: 17px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      /*=============== CATEGORY CARDS ===============*/
+      .cat-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 680px) {
+        .cat-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+      }
+
+      .cat-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition: transform 0.24s ease, box-shadow 0.24s ease;
+      }
+
+      .cat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lift);
+      }
+
+      .cat-card__media {
+        position: relative;
+        background: var(--surface-tint);
+        aspect-ratio: 4 / 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        overflow: hidden;
+      }
+
+      .cat-card__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: var(--radius-md);
+        transition: transform 0.35s ease;
+      }
+
+      .cat-card:hover .cat-card__media img {
+        transform: scale(1.04);
+      }
+
+      .cat-card__body {
+        padding: 18px 20px 20px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .cat-card__title {
+        margin: 6px 0 2px;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        line-height: 1.1;
+      }
+
+      .cat-card__sub {
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+      }
+
+      .cat-card__arrow {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--pill);
+        background: var(--ink);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /*=============== COLLECTION SPLIT ===============*/
+      .collection-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      @media (min-width: 768px) {
+        .collection-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+        }
+      }
+
+      .col-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        padding: 22px;
+        border-radius: var(--radius-lg);
+        background: var(--surface-tint);
+        border: 1px solid var(--border);
+        transition: transform 0.24s ease, box-shadow 0.24s ease;
+      }
+
+      .col-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lift);
+      }
+
+      .col-card__title {
+        margin: 8px 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+        line-height: 1.02;
+      }
+
+      .col-card__desc {
+        margin: 0 0 16px;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+      }
+
+      .col-card__img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: var(--radius-md);
+      }
+
+      .btn-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: var(--pill);
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border: 0;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.18s ease;
+      }
+
+      .btn-dark:hover {
+        background: #2b2b2b;
+        transform: translateY(-1px);
+      }
+
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: var(--pill);
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .btn-outline:hover {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      /*=============== PRODUCTS CATALOG ===============*/
+      .catalog-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      @media (min-width: 960px) {
+        .catalog-controls {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        padding: 8px 15px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--ink);
+      }
+
+      .filter-btn.active {
+        background: var(--ink);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .catalog-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .catalog-count {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .catalog-sort {
+        padding: 8px 14px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (min-width: 768px) {
+        .products-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 18px;
+        }
+      }
+
+      @media (min-width: 1120px) {
+        .products-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 20px;
+        }
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition: transform 0.24s ease, box-shadow 0.24s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lift);
+      }
+
+      .product-card__media {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        background: var(--surface-tint);
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .product-card__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.3s ease, transform 0.35s ease;
+      }
+
+      .product-card__img--alt {
+        opacity: 0;
+      }
+
+      .product-card__media:hover .product-card__img--alt {
+        opacity: 1;
+      }
+
+      .product-card__media:hover .product-card__img--main {
+        transform: scale(1.03);
+      }
+
+      .product-card__badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 2;
+        padding: 4px 10px;
+        border-radius: var(--pill);
+        background: rgba(17, 17, 17, 0.88);
+        color: #ffffff;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .product-card__badge--sale {
+        background: var(--sale);
+      }
+
+      .product-card__wish {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 2;
+        width: 34px;
+        height: 34px;
+        border-radius: var(--pill);
+        border: 1px solid rgba(17, 17, 17, 0.1);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .product-card__wish.is-active {
+        color: var(--sale);
+      }
+
+      .product-card__body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 12px;
+        gap: 8px;
+      }
+
+      @media (min-width: 768px) {
+        .product-card__body {
+          padding: 14px 16px 16px;
+        }
+      }
+
+      .product-card__title {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.25;
+        cursor: pointer;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .product-card__prices {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .product-card__price {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .product-card__old-price {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        text-decoration: line-through;
+      }
+
+      .product-card__sizes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .size-chip {
+        min-width: 28px;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .size-chip.is-selected {
+        background: #111111;
+        color: #ffffff;
+        border-color: #111111;
+      }
+
+      .product-card__add {
+        margin-top: auto;
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: var(--pill);
+        border: 0;
+        background: #111111;
+        color: #ffffff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.18s ease;
+      }
+
+      .product-card__add:hover {
+        background: var(--accent);
+      }
+
+      /*=============== FAQ ACCORDION ===============*/
+      .faq-list {
+        display: grid;
+        gap: 12px;
+        max-width: 860px;
+        margin-inline: auto;
+      }
+
+      .faq-item {
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+
+      .faq-trigger {
+        width: 100%;
+        padding: 18px 20px;
+        background: transparent;
+        border: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        text-align: left;
+        font-size: 0.98rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .faq-trigger svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        transition: transform 0.22s ease;
+      }
+
+      .faq-item.is-open .faq-trigger svg {
+        transform: rotate(180deg);
+      }
+
+      .faq-panel {
+        padding: 0 20px 18px;
+        color: var(--ink-muted);
+        font-size: 0.9rem;
+      }
+
+      .faq-panel p {
+        margin: 0;
+      }
+
+      /*=============== FOOTER ===============*/
+      .site-footer {
+        background: var(--surface-dark);
+        color: #e7e5e4;
+        padding: 56px 0 32px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 40px;
+      }
+
+      @media (min-width: 860px) {
+        .footer-grid {
+          grid-template-columns: 1.3fr 1fr 1fr 1fr;
+        }
+      }
+
+      .footer-brand__title {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        color: #ffffff;
+        margin-bottom: 12px;
+      }
+
+      .footer-brand__desc {
+        margin: 0 0 18px;
+        font-size: 0.88rem;
+        color: #a8a29e;
+        max-width: 36ch;
+      }
+
+      .footer-heading {
+        margin: 0 0 12px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #a8a29e;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 8px;
+      }
+
+      .footer-links a,
+      .footer-links button {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: #f5f5f4;
+        font-size: 0.88rem;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: #fb923c;
+      }
+
+      .social-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .social-pill {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--pill);
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .social-pill:hover {
+        background: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .newsletter-form {
+        display: flex;
+        gap: 8px;
+        max-width: 360px;
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 14px;
+        border-radius: var(--pill);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        font-size: 0.84rem;
+      }
+
+      .newsletter-form button {
+        padding: 10px 16px;
+        border-radius: var(--pill);
+        border: 0;
+        background: #ffffff;
+        color: #111111;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .footer-bottom {
+        padding-top: 22px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: #a8a29e;
+      }
+
+      /*=============== MOBILE STICKY BOTTOM BAR ===============*/
+      .mobile-cart-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 35;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+        background: rgba(17, 17, 17, 0.94);
+        color: #ffffff;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      @media (min-width: 769px) {
+        .mobile-cart-bar {
+          display: none;
+        }
+      }
+
+      .mobile-cart-bar__info {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.78rem;
+      }
+
+      .mobile-cart-bar__info strong {
+        font-size: 0.94rem;
+      }
+
+      .mobile-cart-bar__btn {
+        padding: 10px 20px;
+        border-radius: var(--pill);
+        border: 0;
+        background: #ffffff;
+        color: #111111;
+        font-size: 0.86rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      /*=============== MODALS & CART DRAWER ===============*/
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(17, 17, 17, 0.56);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal {
+        position: relative;
+        width: 100%;
+        max-width: 680px;
+        max-height: 88vh;
+        overflow-y: auto;
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 22px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      }
+
+      .modal__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .modal__title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+      }
+
+      .close-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 65;
+        background: rgba(17, 17, 17, 0.56);
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 70;
+        width: min(440px, 100vw);
+        background: var(--surface);
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        padding: 20px max(18px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 18px;
+        overflow-y: auto;
+        box-shadow: -16px 0 48px rgba(0, 0, 0, 0.22);
+      }
+
+      .drawer__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+
+      .shipping-bar {
+        padding: 12px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-tint);
+        margin-bottom: 14px;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .shipping-bar__track {
+        height: 6px;
+        border-radius: var(--pill);
+        background: #ded9ce;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+
+      .shipping-bar__fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 0.25s ease;
+      }
+
+      .cart-items {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 64px 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+      }
+
+      .cart-item img {
+        width: 64px;
+        height: 76px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .qty-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .qty-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+        background: var(--surface-tint);
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .promo-form {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .promo-form input {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 12px;
+        border-radius: var(--pill);
+        border: 1px solid var(--border);
+      }
+
+      .summary-box {
+        display: grid;
+        gap: 8px;
+        padding: 14px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-tint);
+        margin: 12px 0;
+        font-size: 0.88rem;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .summary-total {
+        font-weight: 800;
+        font-size: 1rem;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .form-field {
+        display: grid;
+        gap: 5px;
+        margin-bottom: 12px;
+      }
+
+      .form-field label {
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .form-field input,
+      .form-field textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .delivery-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        margin-bottom: 10px;
+        cursor: pointer;
+        font-size: 0.86rem;
+      }
+
+      .quickview-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      @media (min-width: 640px) {
+        .quickview-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .quickview-grid img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: var(--radius-md);
+        background: var(--surface-tint);
+      }
+
+      .toast-stack {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        z-index: 90;
+        display: grid;
+        gap: 8px;
+      }
+
+      .toast {
+        padding: 11px 16px;
+        border-radius: var(--pill);
+        background: #111111;
+        color: #ffffff;
+        font-size: 0.84rem;
+        font-weight: 600;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      }
+
+      /*=============== SCROLL REVEAL ===============*/
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .hero__product {
+          animation: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        * {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--==================== TOP BAR ====================-->
+    <div class="topbar">
+      <p>Paiement à la livraison • Livraison offerte dès 200 DT • Code FK10 : -10%</p>
     </div>
 
-    <!--==================== HEADER ====================-->
-    <header class="header" id="header">
-      <div class="announcement" id="announcement">
-        <div class="announcement__inner container">
-          <span>
-            <i class="ri-truck-line"></i> Paiement à la livraison (espèces)
-          </span>
-          <span class="announcement__sep">•</span>
-          <span>Livraison offerte dès 200 DT</span>
-          <span class="announcement__sep announcement__hide-sm">•</span>
-          <span class="announcement__hide-sm">
-            Code <strong>FK10</strong> : -10% sur votre commande
-          </span>
+    <!--==================== STICKY PILL HEADER ====================-->
+    <header class="site-header" id="site-header">
+      <div class="container nav-bar">
+        <a href="#home" class="brand" aria-label="FK Clothing Accueil">
+          <img src="assets/img/fk-logo-v2.svg" alt="FK Clothing" class="brand__logo" />
+          <span>FK CLOTHING</span>
+        </a>
+
+        <nav class="nav-pill" aria-label="Navigation principale">
+          <a href="#home" class="nav-pill__link is-active" data-nav="home">Accueil</a>
+          <a href="#new" class="nav-pill__link" data-nav="new">Nouveautés</a>
+          <a href="#collection" class="nav-pill__link" data-nav="collection">Collection</a>
+          <a href="#products" class="nav-pill__link" data-nav="products">Boutique</a>
+          <a href="#faq" class="nav-pill__link" data-nav="faq">FAQ</a>
+          <a href="#contact" class="nav-pill__link" data-nav="contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-btn" aria-label="Rechercher un article">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="wishlist-btn" aria-label="Mes favoris">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span class="icon-btn__badge" id="wishlist-count" hidden>0</span>
+          </button>
+          <button type="button" class="icon-btn" id="account-btn" aria-label="Mes commandes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="cart-btn" aria-label="Ouvrir le panier">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="icon-btn__badge" id="cart-count" hidden>0</span>
+          </button>
         </div>
       </div>
 
-      <nav class="nav container">
-        <a href="#home" class="nav__logo" aria-label="FK Clothing Accueil">
-          <img
-            src="assets/img/fk-logo-v2.svg"
-            alt="FK Clothing Logo"
-            class="nav__logo-img" />
-          <span class="nav__logo-text">FK Clothing</span>
-        </a>
-
-        <div class="nav__menu" id="nav-menu">
-          <ul class="nav__list">
-            <li class="nav__item">
-              <a href="#home" class="nav__link active-link">
-                <i class="ri-home-line"></i>
-                <span>Accueil</span>
-              </a>
-            </li>
-            <li class="nav__item">
-              <a href="#new" class="nav__link">
-                <i class="ri-price-tag-3-line"></i>
-                <span>Nouveautés</span>
-              </a>
-            </li>
-            <li class="nav__item">
-              <a href="#collection" class="nav__link">
-                <i class="ri-compass-line"></i>
-                <span>Collection</span>
-              </a>
-            </li>
-            <li class="nav__item">
-              <a href="#products" class="nav__link">
-                <i class="ri-t-shirt-line"></i>
-                <span>Boutique</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="nav__actions">
-          <button
-            type="button"
-            class="nav__action-btn"
-            id="search-button"
-            aria-label="Rechercher un article">
-            <i class="ri-search-line"></i>
-          </button>
-
-          <button
-            type="button"
-            class="nav__action-btn"
-            id="wishlist-button"
-            aria-label="Voir mes favoris">
-            <i class="ri-heart-line"></i>
-            <span class="nav__badge" id="wishlist-count" hidden>0</span>
-          </button>
-
-          <button
-            type="button"
-            class="nav__action-btn"
-            id="cart-button"
-            aria-label="Ouvrir le panier">
-            <i class="ri-shopping-bag-3-line"></i>
-            <span class="nav__badge" id="cart-count" hidden>0</span>
-          </button>
-
-          <button
-            type="button"
-            class="change-theme"
-            id="theme-button"
-            aria-label="Changer le thème">
-            <i class="ri-moon-line" id="theme-icon"></i>
-          </button>
-        </div>
+      <nav class="mobile-nav-strip" aria-label="Navigation mobile">
+        <a href="#home" class="is-active" data-nav="home">Accueil</a>
+        <a href="#new" data-nav="new">Nouveautés</a>
+        <a href="#collection" data-nav="collection">Collection</a>
+        <a href="#products" data-nav="products">Boutique</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </nav>
-      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <!--==================== MAIN ====================-->
-    <main class="main">
-      <!--==================== HOME ====================-->
-      <section class="home section" id="home">
-        <div class="home__container container grid">
-          <div class="home__data">
-            <h1 class="home__title">
-              L’essentiel du <br />
-              Vestiaire Urbain
-            </h1>
-
-            <p class="home__description">
-              Nouvelle collection hiver. Commandez aujourd’hui et réglez
-              uniquement à la livraison.
+    <main>
+      <!--==================== HERO ====================-->
+      <section class="hero" id="home">
+        <div class="container hero__grid">
+          <div>
+            <span class="eyebrow hero__eyebrow">Collection Hiver • Streetwear Urbain</span>
+            <h1 class="hero__title">L’essentiel du Vestiaire Urbain</h1>
+            <p class="hero__sub">
+              Nouvelle collection hiver. Commandez aujourd’hui et réglez uniquement à la livraison.
             </p>
-
-            <div class="home__cta">
-              <a href="#products" class="button button--primary">
-                Découvrir la boutique <i class="ri-arrow-right-line"></i>
-              </a>
-            </div>
+            <a href="#products" class="pill-cta">
+              Découvrir la boutique
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
           </div>
 
-          <div class="home__images">
+          <div class="hero__stage">
             <img
               src="assets/img/home1.png"
-              alt="Tenue urbaine hiver FK Clothing"
-              class="home__img-primary" />
-            <img
-              src="assets/img/home2.png"
-              alt="Style streetwear FK Clothing"
-              class="home__img-secondary" />
+              alt="Pièce phare FK Clothing — Vestiaire Urbain"
+              class="hero__product" />
+          </div>
+
+          <div class="hero__aside">
+            <div class="hero__stat">
+              <strong>0 DT en ligne</strong>
+              <span>Paiement en espèces à la réception</span>
+            </div>
+            <div class="hero__stat">
+              <strong>Code FK10</strong>
+              <span>-10% immédiat sur votre commande</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!--==================== NEW ====================-->
-      <section class="new section" id="new">
-        <span class="section__subtitle">Sélection de saison</span>
-        <h2 class="section__title">Nouvelles Catégories</h2>
-        <div class="new__container container grid">
-          <article class="new__card">
-            <a
-              href="#products"
-              class="new__card-trigger"
-              data-filter-target="sweats">
-              <div class="new__img-wrap">
-                <span class="card__badge">Hiver</span>
-                <img
-                  src="assets/img/new1.png"
-                  alt="Sweats et Pulls"
-                  loading="lazy"
-                  class="new__img" />
-              </div>
-              <div class="new__link">
-                <div class="new__data">
-                  <h3 class="new__title">Sweats & Pulls</h3>
-                  <span class="new__subtitle">Coton épais 380g/m²</span>
-                </div>
-                <i class="ri-arrow-right-line"></i>
-              </div>
-            </a>
-          </article>
+      <!--==================== TRUST PILLS ====================-->
+      <section class="trust-strip" aria-label="Engagements FK Clothing">
+        <div class="container trust-pills">
+          <span class="trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            Paiement à la livraison
+          </span>
+          <span class="trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+            Livraison 24–48h
+          </span>
+          <span class="trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Échange sous 30 jours
+          </span>
+          <span class="trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            Matières sélectionnées
+          </span>
+        </div>
+      </section>
 
-          <article class="new__card">
-            <a
-              href="#products"
-              class="new__card-trigger"
-              data-filter-target="bas">
-              <div class="new__img-wrap">
-                <span class="card__badge">Essentiels</span>
-                <img
-                  src="assets/img/new2.png"
-                  alt="Pantalons et Vestes"
-                  loading="lazy"
-                  class="new__img" />
-              </div>
-              <div class="new__link">
-                <div class="new__data">
-                  <h3 class="new__title">Pantalons & Bas</h3>
-                  <span class="new__subtitle">Coupes amples & sport</span>
-                </div>
-                <i class="ri-arrow-right-line"></i>
-              </div>
-            </a>
-          </article>
+      <!--==================== NOUVEAUTÉS / CATEGORIES ====================-->
+      <section class="section reveal" id="new">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Sélection de saison</span>
+            <h2 class="section__title">Nouvelles Catégories</h2>
+          </div>
 
-          <article class="new__card">
-            <a
-              href="#products"
-              class="new__card-trigger"
-              data-filter-target="vestes">
-              <div class="new__img-wrap">
-                <span class="card__badge">Nouveau</span>
-                <img
-                  src="assets/img/new3.png"
-                  alt="Manteaux et Ensembles"
-                  loading="lazy"
-                  class="new__img" />
+          <div class="cat-grid">
+            <a href="#products" class="cat-card" data-filter-target="sweats">
+              <div class="cat-card__media">
+                <img src="assets/img/new1.png" alt="Sweats et Pulls" loading="lazy" />
               </div>
-              <div class="new__link">
-                <div class="new__data">
-                  <h3 class="new__title">Manteaux & Vestes</h3>
-                  <span class="new__subtitle">Pièces chaudes d'extérieur</span>
+              <div class="cat-card__body">
+                <div>
+                  <span class="eyebrow">Hiver</span>
+                  <h3 class="cat-card__title">Sweats &amp; Pulls</h3>
+                  <span class="cat-card__sub">Coton épais 380g/m²</span>
                 </div>
-                <i class="ri-arrow-right-line"></i>
+                <span class="cat-card__arrow" aria-hidden="true">→</span>
               </div>
             </a>
-          </article>
+
+            <a href="#products" class="cat-card" data-filter-target="bas">
+              <div class="cat-card__media">
+                <img src="assets/img/new2.png" alt="Pantalons et Bas" loading="lazy" />
+              </div>
+              <div class="cat-card__body">
+                <div>
+                  <span class="eyebrow">Essentiels</span>
+                  <h3 class="cat-card__title">Pantalons &amp; Bas</h3>
+                  <span class="cat-card__sub">Coupes amples &amp; sport</span>
+                </div>
+                <span class="cat-card__arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+
+            <a href="#products" class="cat-card" data-filter-target="vestes">
+              <div class="cat-card__media">
+                <img src="assets/img/new3.png" alt="Manteaux et Vestes" loading="lazy" />
+              </div>
+              <div class="cat-card__body">
+                <div>
+                  <span class="eyebrow">Nouveau</span>
+                  <h3 class="cat-card__title">Manteaux &amp; Vestes</h3>
+                  <span class="cat-card__sub">Pièces chaudes d'extérieur</span>
+                </div>
+                <span class="cat-card__arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
 
       <!--==================== COLLECTION ====================-->
-      <section class="collection section" id="collection">
-        <div class="collection__container container">
-          <div class="collection__explore">
-            <div class="collection__data-men">
-              <span class="collection__tag">Ligne Homme</span>
-              <h2 class="collection__title">
-                Collection <br />
-                Homme
-              </h2>
-              <p class="collection__desc">
+      <section class="section reveal" id="collection" style="padding-top: 0;">
+        <div class="container collection-grid">
+          <article class="col-card">
+            <div>
+              <span class="eyebrow">Ligne Homme</span>
+              <h2 class="col-card__title">Collection Homme</h2>
+              <p class="col-card__desc">
                 Vestes techniques, sweats structurés et shorts essentiels.
               </p>
-              <a
-                href="#products"
-                class="button button--outline"
-                data-filter-target="homme">
-                Voir les articles <i class="ri-arrow-right-line"></i>
+              <a href="#products" class="btn-dark" data-filter-target="homme">
+                Voir les articles →
               </a>
             </div>
-            <div class="collection__img-wrap">
-              <img
-                src="assets/img/collection1.png"
-                alt="Collection Homme FK Clothing"
-                loading="lazy" />
-            </div>
-          </div>
+            <img src="assets/img/collection1.png" alt="Collection Homme FK Clothing" loading="lazy" class="col-card__img" />
+          </article>
 
-          <div class="collection__explore">
-            <div class="collection__img-wrap">
-              <img
-                src="assets/img/collection2.png"
-                alt="Collection Femme FK Clothing"
-                loading="lazy" />
-            </div>
-            <div class="collection__data-women">
-              <span class="collection__tag">Ligne Femme</span>
-              <h2 class="collection__title">
-                Collection <br />
-                Femme
-              </h2>
-              <p class="collection__desc">
+          <article class="col-card">
+            <div>
+              <span class="eyebrow">Ligne Femme</span>
+              <h2 class="col-card__title">Collection Femme</h2>
+              <p class="col-card__desc">
                 Silhouettes minimalistes, doudounes légères et pantalons fluides.
               </p>
-              <a
-                href="#products"
-                class="button button--outline"
-                data-filter-target="femme">
-                Voir les articles <i class="ri-arrow-right-line"></i>
+              <a href="#products" class="btn-dark" data-filter-target="femme">
+                Voir les articles →
               </a>
             </div>
-          </div>
+            <img src="assets/img/collection2.png" alt="Collection Femme FK Clothing" loading="lazy" class="col-card__img" />
+          </article>
         </div>
       </section>
 
-      <!--==================== PRODUCTS CATALOG ====================-->
-      <section class="products section" id="products">
-        <span class="section__subtitle">Catalogue en stock</span>
-        <h2 class="section__title">Notre Boutique</h2>
-
-        <div class="products__controls container">
-          <div
-            class="products__filters"
-            role="tablist"
-            aria-label="Filtrer les articles">
-            <button
-              type="button"
-              class="filter-btn active"
-              data-filter="all">
-              Tous
-            </button>
-            <button type="button" class="filter-btn" data-filter="homme">
-              Homme
-            </button>
-            <button type="button" class="filter-btn" data-filter="femme">
-              Femme
-            </button>
-            <button type="button" class="filter-btn" data-filter="vestes">
-              Vestes & Manteaux
-            </button>
-            <button type="button" class="filter-btn" data-filter="sacoches">
-              Sacoches
-            </button>
-            <button type="button" class="filter-btn" data-filter="portefeuilles">
-              Portefeuilles
-            </button>
-            <button type="button" class="filter-btn" data-filter="bonnets">
-              Bonnets
-            </button>
-            <button type="button" class="filter-btn" data-filter="sweats">
-              Sweats
-            </button>
-            <button type="button" class="filter-btn" data-filter="bas">
-              Bas
-            </button>
+      <!--==================== BOUTIQUE / PRODUCTS ====================-->
+      <section class="section reveal" id="products">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Catalogue en stock</span>
+            <h2 class="section__title">Notre Boutique</h2>
           </div>
 
-          <div class="products__meta">
-            <span class="products__count" id="products-count">60 articles</span>
-            <select
-              id="products-sort"
-              class="products__sort"
-              aria-label="Trier les produits">
-              <option value="featured">Trier : Populaires</option>
-              <option value="price-asc">Prix : Croissant</option>
-              <option value="price-desc">Prix : Décroissant</option>
-            </select>
-          </div>
-        </div>
+          <div class="catalog-controls">
+            <div class="filter-pills" role="tablist" aria-label="Filtrer les articles">
+              <button type="button" class="filter-btn active" data-filter="all">Tous</button>
+              <button type="button" class="filter-btn" data-filter="homme">Homme</button>
+              <button type="button" class="filter-btn" data-filter="femme">Femme</button>
+              <button type="button" class="filter-btn" data-filter="vestes">Vestes &amp; Manteaux</button>
+              <button type="button" class="filter-btn" data-filter="sacoches">Sacoches</button>
+              <button type="button" class="filter-btn" data-filter="portefeuilles">Portefeuilles</button>
+              <button type="button" class="filter-btn" data-filter="bonnets">Bonnets</button>
+              <button type="button" class="filter-btn" data-filter="sweats">Sweats</button>
+              <button type="button" class="filter-btn" data-filter="bas">Bas</button>
+            </div>
 
-        <div class="products__grid container" id="products-grid"></div>
-      </section>
+            <div class="catalog-meta">
+              <span class="catalog-count" id="products-count">60 articles</span>
+              <select id="products-sort" class="catalog-sort" aria-label="Trier les produits">
+                <option value="featured">Trier : Populaires</option>
+                <option value="price-asc">Prix : Croissant</option>
+                <option value="price-desc">Prix : Décroissant</option>
+              </select>
+            </div>
+          </div>
 
-      <!--==================== TRUST STRIP ====================-->
-      <section class="trust section">
-        <div class="trust__container container grid">
-          <div class="trust__item">
-            <i class="ri-hand-coin-line trust__icon"></i>
-            <h3 class="trust__title">Paiement à la livraison</h3>
-            <p class="trust__text">
-              Réglez en espèces au livreur ou en boutique. Aucune carte requise.
-            </p>
-          </div>
-          <div class="trust__item">
-            <i class="ri-truck-line trust__icon"></i>
-            <h3 class="trust__title">Livraison 24–48h</h3>
-            <p class="trust__text">
-              Expédition rapide avec confirmation téléphonique avant passage.
-            </p>
-          </div>
-          <div class="trust__item">
-            <i class="ri-refresh-line trust__icon"></i>
-            <h3 class="trust__title">Échange sous 30 jours</h3>
-            <p class="trust__text">
-              Mauvaise taille ? Échange gratuit à domicile ou en boutique.
-            </p>
-          </div>
-          <div class="trust__item">
-            <i class="ri-shield-check-line trust__icon"></i>
-            <h3 class="trust__title">Matières sélectionnées</h3>
-            <p class="trust__text">
-              Finitions contrôlées et coupes pensées pour durer saison après saison.
-            </p>
-          </div>
+          <div class="products-grid" id="products-grid"></div>
         </div>
       </section>
 
-      <!--==================== FAQ (SWIPER) ====================-->
-      <section class="reviews section" id="faq">
-        <span class="section__subtitle">Transparence</span>
-        <h2 class="section__title">Questions Fréquentes</h2>
-        <div class="reviews__container container swiper">
-          <div class="swiper-wrapper">
-            <article class="review__card swiper-slide">
-              <div class="faq__icon">
-                <i class="ri-hand-coin-line"></i>
-              </div>
-              <h3 class="faq__question">
-                Comment fonctionne le paiement à la livraison ?
-              </h3>
-              <p class="review__text">
-                Aucune carte bancaire n'est demandée sur le site. Vous réglez
-                directement en espèces au livreur lors de la remise du colis, ou
-                sur place en cas de retrait boutique.
-              </p>
-            </article>
+      <!--==================== FAQ ACCORDION ====================-->
+      <section class="section reveal" id="faq">
+        <div class="container">
+          <div class="section__head" style="text-align: center; align-items: center;">
+            <span class="eyebrow">Transparence</span>
+            <h2 class="section__title">Questions Fréquentes</h2>
+          </div>
 
-            <article class="review__card swiper-slide">
-              <div class="faq__icon">
-                <i class="ri-truck-line"></i>
+          <div class="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Comment fonctionne le paiement à la livraison ?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  Aucune carte bancaire n'est demandée sur le site. Vous réglez directement en espèces au livreur lors de la remise du colis, ou sur place en cas de retrait boutique.
+                </p>
               </div>
-              <h3 class="faq__question">
-                Quels sont les délais et frais de livraison ?
-              </h3>
-              <p class="review__text">
-                Les commandes sont préparées et expédiées sous 24 à 48h ouvrées.
-                La livraison est à 8 DT et offerte dès 200 DT d'achat.
-              </p>
-            </article>
+            </div>
 
-            <article class="review__card swiper-slide">
-              <div class="faq__icon">
-                <i class="ri-refresh-line"></i>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Quels sont les délais et frais de livraison ?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>
+                  Les commandes sont préparées et expédiées sous 24 à 48h ouvrées. La livraison est à 8 DT et offerte dès 200 DT d'achat.
+                </p>
               </div>
-              <h3 class="faq__question">
-                Puis-je me rétracter ou échanger une taille ?
-              </h3>
-              <p class="review__text">
-                Conformément à la loi, vous bénéficiez d'un droit de
-                rétractation de 14 jours, étendu à 30 jours pour tout échange de
-                taille sur article non porté avec étiquettes.
-              </p>
-            </article>
+            </div>
 
-            <article class="review__card swiper-slide">
-              <div class="faq__icon">
-                <i class="ri-shield-user-line"></i>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Puis-je me rétracter ou échanger une taille ?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>
+                  Conformément à la loi, vous bénéficiez d'un droit de rétractation de 14 jours, étendu à 30 jours pour tout échange de taille sur article non porté avec étiquettes.
+                </p>
               </div>
-              <h3 class="faq__question">
-                Comment sont protégées mes données ?
-              </h3>
-              <p class="review__text">
-                Vos coordonnées servent uniquement à traiter et livrer votre
-                commande. Aucune donnée bancaire n'est collectée et aucun cookie
-                publicitaire tiers n'est utilisé.
-              </p>
-            </article>
-          </div>
-          <div class="swiper-button-next" aria-label="Question suivante">
-            <i class="ri-arrow-right-line"></i>
-          </div>
-          <div class="swiper-button-prev" aria-label="Question précédente">
-            <i class="ri-arrow-left-line"></i>
-          </div>
-        </div>
-      </section>
+            </div>
 
-      <!--==================== HOW IT WORKS ====================-->
-      <section class="steps section" id="how-it-works">
-        <span class="section__subtitle">Simple & sécurisé</span>
-        <h2 class="section__title">Commander en 3 étapes</h2>
-        <div class="steps__container container grid">
-          <div class="step__card">
-            <span class="step__num">01</span>
-            <h3 class="step__title">Choisissez vos pièces</h3>
-            <p class="step__text">
-              Sélectionnez votre taille, votre coloris et ajoutez vos articles
-              au panier.
-            </p>
-          </div>
-          <div class="step__card">
-            <span class="step__num">02</span>
-            <h3 class="step__title">Confirmez sans carte</h3>
-            <p class="step__text">
-              Renseignez votre adresse ou choisissez le retrait en boutique sans
-              paiement en ligne.
-            </p>
-          </div>
-          <div class="step__card">
-            <span class="step__num">03</span>
-            <h3 class="step__title">Payez à la réception</h3>
-            <p class="step__text">
-              Vérifiez votre commande à l'arrivée et réglez uniquement à la
-              remise en main propre.
-            </p>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Comment sont protégées mes données ?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>
+                  Vos coordonnées servent uniquement à traiter et livrer votre commande. Aucune donnée bancaire n'est collectée et aucun cookie publicitaire tiers n'est utilisé.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!--==================== FOOTER ====================-->
-    <footer class="footer section">
-      <div class="footer__container container grid">
-        <div class="footer__brand">
-          <a href="#home" class="footer__logo">
-            <img
-              src="assets/img/fk-logo-v2.svg"
-              alt="FK Clothing Logo"
-              class="footer__logo-img" />
-            <span>FK Clothing</span>
-          </a>
-          <p class="footer__description">
-            Vestiaire urbain & essentiels de saison. Commandez en ligne, réglez
-            uniquement à la livraison ou en boutique.
-          </p>
-
-          <form class="footer__newsletter" id="newsletter-form">
-            <label for="newsletter-email" class="footer__newsletter-label">
-              -10% sur votre prochaine commande
-            </label>
-            <div class="footer__newsletter-group">
-              <input
-                type="email"
-                id="newsletter-email"
-                placeholder="votre@email.com"
-                required
-                class="footer__newsletter-input" />
-              <button type="submit" class="button button--primary footer__newsletter-btn">
-                S’inscrire
-              </button>
-            </div>
-            <label class="consent-check consent-check--sm">
-              <input type="checkbox" id="newsletter-consent" required />
-              <span>
-                J’accepte de recevoir vos offres par e-mail (désinscription libre).
-              </span>
-            </label>
-          </form>
-        </div>
-
-        <div class="footer__content">
+    <!--==================== FOOTER / CONTACT ====================-->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-grid">
           <div>
-            <h3 class="footer__title">Boutique</h3>
-            <ul class="footer__links">
-              <li><a href="#products" class="footer__link">Tous les articles</a></li>
-              <li><a href="#new" class="footer__link">Nouveautés</a></li>
-              <li><a href="#collection" class="footer__link">Collections</a></li>
-              <li><a href="#faq" class="footer__link">Questions fréquentes</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="footer__title">Légal & Infos</h3>
-            <ul class="footer__links">
-              <li>
-                <button
-                  type="button"
-                  class="footer__link footer__link-btn"
-                  data-info-modal="legal">
-                  Mentions légales
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="footer__link footer__link-btn"
-                  data-info-modal="privacy">
-                  Confidentialité (RGPD)
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="footer__link footer__link-btn"
-                  data-info-modal="terms">
-                  Conditions de vente (CGV)
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="footer__link footer__link-btn"
-                  data-info-modal="delivery">
-                  Paiement & Livraison
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="footer__link footer__link-btn"
-                  data-info-modal="returns">
-                  Échanges & Retours
-                </button>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="footer__title">Boutique & Horaires</h3>
-            <p class="footer__information">
-              [Adresse de la boutique]<br />
-              Lundi - Samedi<br />
-              9h - 22h
+            <a href="#home" class="footer-brand__title">
+              <img src="assets/img/fk-logo-v2.svg" alt="FK Clothing" width="30" height="30" />
+              <span>FK CLOTHING</span>
+            </a>
+            <p class="footer-brand__desc">
+              Vestiaire urbain &amp; essentiels de saison. Commandez en ligne, réglez uniquement à la livraison ou en boutique.
             </p>
+            <form class="newsletter-form" id="newsletter-form">
+              <input type="email" id="newsletter-email" placeholder="votre@email.com" required aria-label="Adresse e-mail" />
+              <button type="submit">S’inscrire</button>
+            </form>
           </div>
+
           <div>
-            <h3 class="footer__title">Contactez-nous</h3>
-            <div class="footer__social">
-              <a
-                href="https://www.facebook.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                class="footer__social-link">
-                <i class="ri-facebook-fill"></i>
+            <h3 class="footer-heading">Boutique</h3>
+            <ul class="footer-links">
+              <li><a href="#products">Tous les articles</a></li>
+              <li><a href="#new">Nouveautés</a></li>
+              <li><a href="#collection">Collections</a></li>
+              <li><a href="#faq">Questions fréquentes</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Légal &amp; Infos</h3>
+            <ul class="footer-links">
+              <li><button type="button" data-info-modal="legal">Mentions légales</button></li>
+              <li><button type="button" data-info-modal="privacy">Confidentialité (RGPD)</button></li>
+              <li><button type="button" data-info-modal="terms">Conditions de vente (CGV)</button></li>
+              <li><button type="button" data-info-modal="delivery">Paiement &amp; Livraison</button></li>
+              <li><button type="button" data-info-modal="returns">Échanges &amp; Retours</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Contact &amp; Horaires</h3>
+            <p style="margin: 0 0 12px; font-size: 0.86rem; color: #d6d3d1;">
+              [Adresse de la boutique]<br />
+              Lundi - Samedi • 9h - 22h
+            </p>
+            <div class="social-row">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
               </a>
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                class="footer__social-link">
-                <i class="ri-instagram-line"></i>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
               </a>
-              <a
-                href="https://wa.me/21696077084"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                class="footer__social-link">
-                <i class="ri-whatsapp-line"></i>
+              <a href="https://wa.me/21696077084" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
               </a>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="footer__info container">
-        <span class="footer__copy">
-          &#169; 2026 FK Clothing — Paiement à la livraison uniquement
-        </span>
-        <div class="footer__legal-links">
-          <button
-            type="button"
-            class="footer__privacy footer__link-btn"
-            data-info-modal="legal">
-            Mentions légales
-          </button>
-          <span>•</span>
-          <button
-            type="button"
-            class="footer__privacy footer__link-btn"
-            data-info-modal="privacy">
-            Confidentialité
-          </button>
-          <span>•</span>
-          <button
-            type="button"
-            class="footer__privacy footer__link-btn"
-            data-info-modal="terms">
-            CGV
-          </button>
+        <div class="footer-bottom">
+          <span>&#169; 2026 FK Clothing — Paiement à la livraison uniquement</span>
+          <span>Livraison offerte dès 200 DT • Code FK10</span>
         </div>
       </div>
     </footer>
 
-    <!--========== SCROLL UP ==========-->
-    <a href="#home" class="scrollup" id="scroll-up" aria-label="Retour en haut">
-      <i class="ri-arrow-up-line"></i>
-    </a>
+    <!--==================== MOBILE STICKY BOTTOM BAR ====================-->
+    <div class="mobile-cart-bar" id="mobile-cart-bar">
+      <div class="mobile-cart-bar__info">
+        <span id="mobile-cart-count">0 article</span>
+        <strong id="mobile-cart-total">0 DT</strong>
+      </div>
+      <button type="button" class="mobile-cart-bar__btn" id="mobile-order-btn">
+        Commander
+      </button>
+    </div>
 
     <!--==================== SEARCH MODAL ====================-->
-    <div
-      class="modal-backdrop"
-      id="search-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Rechercher un article"
-      hidden>
-      <div class="modal modal--search">
-        <div class="modal__header">
+    <div class="backdrop" id="search-modal" role="dialog" aria-modal="true" aria-label="Rechercher un article" hidden>
+      <div class="modal">
+        <div class="modal__head">
           <h3 class="modal__title">Rechercher dans la boutique</h3>
-          <button
-            type="button"
-            class="icon-close"
-            data-close-modal="search-modal"
-            aria-label="Fermer la recherche">
-            <i class="ri-close-line"></i>
-          </button>
+          <button type="button" class="close-btn" data-close-modal="search-modal" aria-label="Fermer">✕</button>
         </div>
-        <div class="search-box">
-          <i class="ri-search-line"></i>
-          <input
-            type="search"
-            id="search-input"
-            placeholder="Veste, manteau, sweat, pantalon..."
-            autocomplete="off" />
+        <div class="form-field">
+          <input type="search" id="search-input" placeholder="Veste, bonnet, sacoche, portefeuille..." autocomplete="off" />
         </div>
-        <div class="search-results" id="search-results"></div>
+        <div id="search-results" style="display: grid; gap: 10px;"></div>
       </div>
     </div>
 
     <!--==================== QUICK VIEW MODAL ====================-->
-    <div
-      class="modal-backdrop"
-      id="product-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Détails du produit"
-      hidden>
-      <div class="modal modal--product">
-        <button
-          type="button"
-          class="icon-close modal__close-abs"
-          data-close-modal="product-modal"
-          aria-label="Fermer les détails">
-          <i class="ri-close-line"></i>
-        </button>
-        <div class="quickview" id="quickview-content"></div>
+    <div class="backdrop" id="product-modal" role="dialog" aria-modal="true" aria-label="Détails du produit" hidden>
+      <div class="modal">
+        <div class="modal__head">
+          <h3 class="modal__title">Détails du produit</h3>
+          <button type="button" class="close-btn" data-close-modal="product-modal" aria-label="Fermer">✕</button>
+        </div>
+        <div id="quickview-content"></div>
       </div>
     </div>
 
     <!--==================== WISHLIST MODAL ====================-->
-    <div
-      class="modal-backdrop"
-      id="wishlist-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Mes favoris"
-      hidden>
-      <div class="modal modal--wishlist">
-        <div class="modal__header">
+    <div class="backdrop" id="wishlist-modal" role="dialog" aria-modal="true" aria-label="Mes favoris" hidden>
+      <div class="modal">
+        <div class="modal__head">
           <h3 class="modal__title">Mes Favoris</h3>
-          <button
-            type="button"
-            class="icon-close"
-            data-close-modal="wishlist-modal"
-            aria-label="Fermer les favoris">
-            <i class="ri-close-line"></i>
-          </button>
+          <button type="button" class="close-btn" data-close-modal="wishlist-modal" aria-label="Fermer">✕</button>
         </div>
-        <div class="wishlist-list" id="wishlist-list"></div>
+        <div id="wishlist-list" style="display: grid; gap: 10px;"></div>
+      </div>
+    </div>
+
+    <!--==================== ORDERS / ACCOUNT MODAL ====================-->
+    <div class="backdrop" id="orders-modal" role="dialog" aria-modal="true" aria-label="Historique des commandes" hidden>
+      <div class="modal">
+        <div class="modal__head">
+          <h3 class="modal__title">Mes Commandes</h3>
+          <button type="button" class="close-btn" data-close-modal="orders-modal" aria-label="Fermer">✕</button>
+        </div>
+        <div id="orders-list" style="display: grid; gap: 10px;"></div>
       </div>
     </div>
 
     <!--==================== INFO MODAL ====================-->
-    <div
-      class="modal-backdrop"
-      id="info-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Informations"
-      hidden>
-      <div class="modal modal--info">
-        <div class="modal__header">
+    <div class="backdrop" id="info-modal" role="dialog" aria-modal="true" aria-label="Informations" hidden>
+      <div class="modal">
+        <div class="modal__head">
           <h3 class="modal__title" id="info-modal-title">Informations</h3>
-          <button
-            type="button"
-            class="icon-close"
-            data-close-modal="info-modal"
-            aria-label="Fermer">
-            <i class="ri-close-line"></i>
-          </button>
+          <button type="button" class="close-btn" data-close-modal="info-modal" aria-label="Fermer">✕</button>
         </div>
-        <div class="info-modal__body" id="info-modal-body"></div>
+        <div id="info-modal-body" style="font-size: 0.92rem; color: var(--ink-muted);"></div>
       </div>
     </div>
 
     <!--==================== CART & COD CHECKOUT DRAWER ====================-->
-    <div
-      class="drawer-backdrop"
-      id="cart-backdrop"
-      hidden></div>
-    <aside
-      class="cart-drawer"
-      id="cart-drawer"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Panier et commande"
-      hidden>
-      <div class="cart-drawer__header">
-        <h3 class="cart-drawer__title" id="cart-drawer-title">Mon Panier</h3>
-        <button
-          type="button"
-          class="icon-close"
-          id="close-cart"
-          aria-label="Fermer le panier">
-          <i class="ri-close-line"></i>
-        </button>
+    <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Panier et commande" hidden>
+      <div class="drawer__head">
+        <h3 class="modal__title" id="cart-drawer-title">Mon Panier</h3>
+        <button type="button" class="close-btn" id="close-cart" aria-label="Fermer le panier">✕</button>
       </div>
 
-      <!-- STEP 1: CART VIEW -->
-      <div class="cart-view" id="cart-view">
+      <div id="cart-view">
         <div class="shipping-bar" id="shipping-bar">
-          <p class="shipping-bar__text" id="shipping-text">
-            Plus que 200 DT pour la livraison gratuite
-          </p>
-          <div class="shipping-bar__track">
-            <div class="shipping-bar__fill" id="shipping-fill"></div>
-          </div>
+          <span id="shipping-text">Plus que 200 DT pour la livraison gratuite</span>
+          <div class="shipping-bar__track"><div class="shipping-bar__fill" id="shipping-fill"></div></div>
         </div>
-
         <div class="cart-items" id="cart-items"></div>
-
-        <div class="cart-footer" id="cart-footer">
+        <div id="cart-footer">
           <form class="promo-form" id="promo-form">
-            <input
-              type="text"
-              id="promo-input"
-              placeholder="Code promo (ex: FK10)"
-              class="promo-input" />
-            <button type="submit" class="button button--outline promo-btn">
-              Appliquer
-            </button>
+            <input type="text" id="promo-input" placeholder="Code promo (ex: FK10)" />
+            <button type="submit" class="btn-outline">Appliquer</button>
           </form>
-          <p class="promo-status" id="promo-status"></p>
-
-          <div class="cart-summary">
-            <div class="cart-summary__row">
-              <span>Sous-total</span>
-              <span id="cart-subtotal">0 DT</span>
-            </div>
-            <div class="cart-summary__row" id="discount-row" hidden>
-              <span>Remise (<span id="discount-label"></span>)</span>
-              <span id="cart-discount">-0 DT</span>
-            </div>
-            <div class="cart-summary__row">
-              <span>Livraison</span>
-              <span id="cart-shipping">8 DT</span>
-            </div>
-            <div class="cart-summary__row cart-summary__total">
-              <span>Total à payer à la réception</span>
-              <span id="cart-total">0 DT</span>
-            </div>
+          <p id="promo-status" style="margin: 4px 0 0; font-size: 0.78rem; color: var(--accent); font-weight: 600;"></p>
+          <div class="summary-box">
+            <div class="summary-row"><span>Sous-total</span><span id="cart-subtotal">0 DT</span></div>
+            <div class="summary-row" id="discount-row" hidden><span>Remise (<span id="discount-label"></span>)</span><span id="cart-discount">-0 DT</span></div>
+            <div class="summary-row"><span>Livraison</span><span id="cart-shipping">8 DT</span></div>
+            <div class="summary-row summary-total"><span>Total à payer à la réception</span><span id="cart-total">0 DT</span></div>
           </div>
-
-          <div class="cod-notice">
-            <i class="ri-shield-check-line"></i>
-            <span>Aucun paiement en ligne — règlement en espèces à la livraison ou en boutique.</span>
-          </div>
-
-          <button
-            type="button"
-            class="button button--primary cart-checkout-btn"
-            id="proceed-checkout">
-            Commander sans paiement en ligne <i class="ri-arrow-right-line"></i>
+          <button type="button" class="btn-dark" style="width: 100%; justify-content: center; padding: 13px;" id="proceed-checkout">
+            Commander sans paiement en ligne →
           </button>
         </div>
       </div>
 
-      <!-- STEP 2: OFFLINE CHECKOUT FORM -->
-      <div class="checkout-view" id="checkout-view" hidden>
-        <button type="button" class="back-btn" id="back-to-cart">
-          <i class="ri-arrow-left-line"></i> Retour au panier
-        </button>
-
-        <form id="checkout-form" class="checkout-form">
-          <div class="checkout-section">
-            <h4 class="checkout-section__title">Mode de paiement & réception</h4>
-            <label class="delivery-option">
-              <input
-                type="radio"
-                name="deliveryMethod"
-                value="cod"
-                checked />
-              <div class="delivery-option__content">
-                <strong>Paiement à la livraison (Espèces)</strong>
-                <span>Payez directement au livreur lors de la réception</span>
-              </div>
-              <span class="delivery-option__price" id="cod-option-price">8 DT</span>
-            </label>
-
-            <label class="delivery-option">
-              <input
-                type="radio"
-                name="deliveryMethod"
-                value="pickup" />
-              <div class="delivery-option__content">
-                <strong>Retrait & paiement en boutique</strong>
-                <span>[Adresse de la boutique] — Prêt sous 2h, payez sur place</span>
-              </div>
-              <span class="delivery-option__price">Gratuit</span>
-            </label>
-          </div>
-
-          <div class="checkout-section">
-            <h4 class="checkout-section__title">Vos coordonnées</h4>
-            <div class="form-field">
-              <label for="order-name">Nom complet *</label>
-              <input
-                type="text"
-                id="order-name"
-                required
-                placeholder="Ex : Karim Ben Salah" />
-            </div>
-            <div class="form-field">
-              <label for="order-phone">Téléphone *</label>
-              <input
-                type="tel"
-                id="order-phone"
-                required
-                placeholder="Ex : 22 123 456" />
-            </div>
-            <div class="form-field" id="address-fields">
-              <label for="order-address">Adresse de livraison *</label>
-              <input
-                type="text"
-                id="order-address"
-                required
-                placeholder="Rue, bâtiment, appartement..." />
-            </div>
-            <div class="form-field" id="city-field">
-              <label for="order-city">Ville *</label>
-              <input
-                type="text"
-                id="order-city"
-                required
-                placeholder="Ex : Tunis" />
-            </div>
-            <div class="form-field">
-              <label for="order-note">Instructions livreur (optionnel)</label>
-              <textarea
-                id="order-note"
-                rows="2"
-                placeholder="Disponibilités, interphone..."></textarea>
-            </div>
-          </div>
-
-          <div class="checkout-total-bar">
-            <span>Montant dû à la réception</span>
-            <strong id="checkout-total">0 DT</strong>
-          </div>
-
-          <label class="consent-check">
-            <input type="checkbox" id="order-consent" required />
-            <span>
-              J’accepte les
-              <button
-                type="button"
-                class="inline-legal-link"
-                data-info-modal="terms">
-                CGV
-              </button>
-              et la
-              <button
-                type="button"
-                class="inline-legal-link"
-                data-info-modal="privacy">
-                Politique de confidentialité
-              </button>
-              (paiement uniquement à la réception) *
-            </span>
+      <div id="checkout-view" hidden>
+        <button type="button" class="btn-outline" style="margin-bottom: 14px;" id="back-to-cart">← Retour au panier</button>
+        <form id="checkout-form">
+          <label class="delivery-option">
+            <input type="radio" name="deliveryMethod" value="cod" checked />
+            <div><strong>Paiement à la livraison (Espèces)</strong><br /><span style="color: var(--ink-muted);">Payez directement au livreur — 8 DT (offert dès 200 DT)</span></div>
           </label>
-
-          <button
-            type="submit"
-            class="button button--primary cart-checkout-btn"
-            id="checkout-submit-btn">
-            Confirmer ma commande <i class="ri-check-line"></i>
+          <label class="delivery-option">
+            <input type="radio" name="deliveryMethod" value="pickup" />
+            <div><strong>Retrait &amp; paiement en boutique (Gratuit)</strong><br /><span style="color: var(--ink-muted);">[Adresse de la boutique] — Prêt sous 2h</span></div>
+          </label>
+          <div class="form-field"><label for="order-name">Nom complet *</label><input type="text" id="order-name" required placeholder="Ex : Karim Ben Salah" /></div>
+          <div class="form-field"><label for="order-phone">Téléphone *</label><input type="tel" id="order-phone" required placeholder="Ex : 22 123 456" /></div>
+          <div class="form-field" id="address-fields"><label for="order-address">Adresse de livraison *</label><input type="text" id="order-address" required placeholder="Rue, bâtiment, appartement..." /></div>
+          <div class="form-field" id="city-field"><label for="order-city">Ville *</label><input type="text" id="order-city" required placeholder="Ex : Tunis" /></div>
+          <div class="form-field"><label for="order-note">Instructions livreur (optionnel)</label><textarea id="order-note" rows="2" placeholder="Disponibilités, interphone..."></textarea></div>
+          <div class="summary-box"><div class="summary-row summary-total"><span>Montant dû à la réception</span><strong id="checkout-total">0 DT</strong></div></div>
+          <label style="display: flex; gap: 8px; font-size: 0.78rem; margin-bottom: 14px; align-items: flex-start;">
+            <input type="checkbox" id="order-consent" required />
+            <span>J’accepte les <button type="button" data-info-modal="terms" style="background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;">CGV</button> et la <button type="button" data-info-modal="privacy" style="background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;">Politique de confidentialité</button> *</span>
+          </label>
+          <button type="submit" class="btn-dark" style="width: 100%; justify-content: center; padding: 13px;" id="checkout-submit-btn">
+            Confirmer ma commande ✓
           </button>
         </form>
       </div>
 
-      <!-- STEP 3: ORDER CONFIRMATION -->
-      <div class="order-success" id="order-success" hidden>
-        <div class="order-success__icon">
-          <i class="ri-checkbox-circle-line"></i>
-        </div>
-        <h4>Commande enregistrée !</h4>
-        <p class="order-success__ref">
-          Référence : <strong id="order-ref">#FK-00000</strong>
-        </p>
-        <p class="order-success__desc" id="order-success-desc"></p>
-        <div class="order-success__box" id="order-success-box"></div>
-        <a
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button button--outline cart-checkout-btn"
-          id="order-whatsapp-link"
-          style="margin-bottom: 0.75rem"
-          hidden>
-          <i class="ri-whatsapp-line"></i> Envoyer sur WhatsApp
+      <div id="order-success" hidden style="text-align: center; padding: 12px 0;">
+        <h4 style="font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 8px;">Commande enregistrée !</h4>
+        <p style="margin: 0 0 12px;">Référence : <strong id="order-ref">#FK-00000</strong></p>
+        <p id="order-success-desc" style="font-size: 0.88rem; color: var(--ink-muted);"></p>
+        <div id="order-success-box" class="summary-box" style="text-align: left;"></div>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-outline" id="order-whatsapp-link" style="width: 100%; margin-bottom: 10px;" hidden>
+          Envoyer sur WhatsApp
         </a>
-        <button
-          type="button"
-          class="button button--primary cart-checkout-btn"
-          id="close-after-order">
+        <button type="button" class="btn-dark" style="width: 100%; justify-content: center; padding: 13px;" id="close-after-order">
           Continuer mes achats
         </button>
       </div>
     </aside>
 
-    <!--==================== TOAST ====================-->
-    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-    <!--=============== SCROLLREVEAL ===============-->
-    <script src="assets/js/scrollreveal.min.js"></script>
+    <script>
+      /*=============== ORDER NOTIFICATION CONFIG ===============*/
+// Remplissez vos informations ci-dessous pour recevoir chaque commande sur les 3 canaux en même temps :
+const ORDER_CONFIG = {
+  // 1. Numéro WhatsApp (format international sans "+" ni espaces, ex: "21612345678")
+  whatsappNumber: "21696077084",
+  // 2. Clé d'accès gratuite Web3Forms (https://web3forms.com/) pour recevoir les commandes par e-mail
+  web3formsKey: "c6f0ed01-dbe7-436d-bd9d-d379eb916fa8",
+  // 3. URL du Web App Google Apps Script pour enregistrer chaque commande dans Google Sheets
+  googleSheetsUrl:
+    "https://script.google.com/macros/s/AKfycbzNpZXbjoJoc3CCtA1CpEelQ5OoCD9XArEAIF9molCburKJXyFKdeKJ7U1eAuAWowWB/exec",
+};
 
-    <!--=============== SWIPER JS ===============-->
-    <script src="assets/js/swiper-bundle.min.js"></script>
+/*=============== PRODUCT CATALOG DATA ===============*/
+// NOTE : Modifiez facilement les prix ("price" et "oldPrice") ci-dessous selon vos tarifs réels (en DT).
+const PRODUCTS = [
+  /* === VESTES THE PURSUIT & DOUDOUNES === */
+  {
+    id: "pursuit-wool-brown",
+    title: 'Veste "THE PURSUIT" Lainage Marron',
+    price: 279,
+    oldPrice: 329,
+    gender: "homme",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "THE PURSUIT/901ddd04-71fe-4a25-a805-9ce2eaa74ca1.webp",
+    altImage: "THE PURSUIT/07465499-c661-4efc-9dbc-0192ff0b99d0.webp",
+    rating: "4.9",
+    reviewsCount: 34,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Marron terre", hex: "#5c4033" },
+      { name: "Noir", hex: "#1c1c1c" },
+      { name: "Écru", hex: "#e8dfd1" },
+    ],
+    description:
+      "Veste workwear en drap de laine lourd et texturé, col doublé sherpa écru, languette « MODERN! » et patch brodé « THE PURSUIT ».",
+  },
+  {
+    id: "pursuit-wool-black",
+    title: 'Veste "THE PURSUIT" Lainage Noir',
+    price: 279,
+    oldPrice: null,
+    gender: "homme",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "Best-seller",
+    badgeType: "default",
+    image: "THE PURSUIT/bb2d5ebe-0c1c-45b5-a90a-f291e2662bed.webp",
+    altImage: "THE PURSUIT/2a019e56-4d44-4c30-90ff-252ad0aa5906.webp",
+    rating: "4.9",
+    reviewsCount: 41,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Noir profond", hex: "#1a1a1a" },
+      { name: "Marron terre", hex: "#5c4033" },
+    ],
+    description:
+      "Version noire sobre et urbaine en laine mélangée, doublure col sherpa contrastée et finitions bord-côte ton sur ton.",
+  },
+  {
+    id: "pursuit-wool-ecru",
+    title: 'Veste "THE PURSUIT" Lainage Écru',
+    price: 279,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "THE PURSUIT/0d673d67-51f0-48ae-be49-acd113be04ec.webp",
+    altImage: "THE PURSUIT/5ae0d434-a2e8-4f1b-9e83-887856359101.webp",
+    rating: "4.8",
+    reviewsCount: 27,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Écru / Crème", hex: "#eae2d3" },
+      { name: "Noir", hex: "#1a1a1a" },
+    ],
+    description:
+      "Drap de laine mélangée écru lumineux, coupe ample confortable avec col doublé sherpa naturel et patch « THE PURSUIT ».",
+  },
+  {
+    id: "sherpa-puffer-black",
+    title: "Veste Matelassée Noire Col Sherpa",
+    price: 319,
+    oldPrice: 369,
+    gender: "homme",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "-14%",
+    badgeType: "sale",
+    image: "THE PURSUIT/9c94678e-c769-4648-bce3-1a24622a69e1.webp",
+    altImage: "THE PURSUIT/17aba092-b3e5-4607-b76b-9f2b74b02b78.webp",
+    rating: "4.9",
+    reviewsCount: 39,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Noir mat & Sherpa écru", hex: "#1f1f1f" }],
+    description:
+      "Veste d'hiver matelassée en toile technique mate, imposant col en sherpa écru et poche poitrine à rabat avec badge métallique.",
+  },
+  {
+    id: "sherpa-puffer-speckled",
+    title: "Veste Matelassée Tachetée Col Sherpa",
+    price: 319,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "Édition limitée",
+    badgeType: "default",
+    image: "THE PURSUIT/e34cfda9-256e-492c-8b6d-b036c0c31919.webp",
+    altImage: "THE PURSUIT/51cc25cd-9657-486a-be3b-63837f397833.webp",
+    rating: "4.9",
+    reviewsCount: 22,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Gris clair tacheté & Noir", hex: "#d6d6d2" }],
+    description:
+      "Doudoune texturée gris clair tacheté avec col sherpa crème, zips noirs contrastés et bord-côtes noirs.",
+  },
+  {
+    id: "tnf-puffer-black",
+    title: "Doudoune The North Face Noire",
+    price: 329,
+    oldPrice: 379,
+    gender: "unisexe",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "Best-seller",
+    badgeType: "default",
+    image: "THE PURSUIT/912e5ffa-4f15-43c1-adb4-f97fd05b8e1e.webp",
+    altImage: "THE PURSUIT/f03918a9-8bf5-4742-94d5-9a682c1e928a.webp",
+    rating: "5.0",
+    reviewsCount: 63,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Noir", hex: "#161616" }],
+    description:
+      "Doudoune matelassée chaude à col montant et poches zippées. Isolation thermique optimale pour l'hiver.",
+  },
+  {
+    id: "light-hooded-puffer-black",
+    title: "Doudoune Légère à Capuche Noire",
+    price: 229,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "Essentiel",
+    badgeType: "default",
+    image: "THE PURSUIT/70e97f0b-e85c-406b-8ba1-9c745cda788e.webp",
+    altImage: "THE PURSUIT/9ac77f1c-4763-4fc3-9f98-0215befcdcf0.webp",
+    rating: "4.8",
+    reviewsCount: 31,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Noir", hex: "#1c1c1c" }],
+    description:
+      "Doudoune matelassée légère à capuche intégrée et fermeture zippée intégrale. Idéale pour le quotidien.",
+  },
 
-    <!--=============== MAIN JS ===============-->
-    <script src="assets/js/main.js"></script>
+  /* === VESTES UNIVERSITAIRES (VARSITY JACKETS) === */
+  {
+    id: "varsity-lv-mint",
+    title: "Veste Universitaire LV Pastel Menthe",
+    price: 369,
+    oldPrice: 429,
+    gender: "unisexe",
+    category: "vestes",
+    categoryLabel: "Vestes Universitaires",
+    badge: "Créateur",
+    badgeType: "default",
+    image:
+      "Veste Universitaire (Varsity Jacket)/2ebc88a8-d06c-4943-9475-0dba53fc5a1f.webp",
+    altImage:
+      "Veste Universitaire (Varsity Jacket)/56d16739-ca8a-44e6-8b5a-25e23754e466.webp",
+    rating: "5.0",
+    reviewsCount: 28,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Vert d'eau & Blanc", hex: "#b8d0c4" },
+      { name: "Rouge & Blanc", hex: "#b82328" },
+      { name: "Noir & Blanc", hex: "#1c1c1c" },
+    ],
+    description:
+      "Varsity jacket de créateur en laine mélangée vert d'eau et manches en cuir blanc cassé, ornée de patchs et broderies en relief.",
+  },
+  {
+    id: "varsity-lv-red",
+    title: "Veste Universitaire LV Rouge & Blanc",
+    price: 369,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "vestes",
+    categoryLabel: "Vestes Universitaires",
+    badge: "Nouveau",
+    badgeType: "default",
+    image:
+      "Veste Universitaire (Varsity Jacket)/f8e50f89-fd01-48d3-8dcf-1ae14a835010.webp",
+    altImage:
+      "Veste Universitaire (Varsity Jacket)/c0946ac0-0c70-4c9b-bb18-dbd18b59ae44.webp",
+    rating: "4.9",
+    reviewsCount: 19,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Rouge vif & Blanc", hex: "#c02026" }],
+    description:
+      "Veste universitaire rouge à manches blanches contrastées, écussons chenille brodés et bord-côtes rayés.",
+  },
+  {
+    id: "varsity-lv-black",
+    title: "Veste Universitaire LV Noir & Blanc",
+    price: 369,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "vestes",
+    categoryLabel: "Vestes Universitaires",
+    badge: "Best-seller",
+    badgeType: "default",
+    image:
+      "Veste Universitaire (Varsity Jacket)/98ffed6a-c4c7-4856-97e4-36f72dba2624.webp",
+    altImage:
+      "Veste Universitaire (Varsity Jacket)/53bf9cfc-ce35-429d-98cf-1df40760cfcc.webp",
+    rating: "4.9",
+    reviewsCount: 35,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Noir & Blanc", hex: "#1a1a1a" }],
+    description:
+      "Varsity jacket noire à manches blanches, doublure satinée rouge et patchs graphiques brodés dos et manches.",
+  },
+  {
+    id: "varsity-amiri-brown",
+    title: "Veste Universitaire Amiri 76 Marron",
+    price: 389,
+    oldPrice: 449,
+    gender: "homme",
+    category: "vestes",
+    categoryLabel: "Vestes Universitaires",
+    badge: "-13%",
+    badgeType: "sale",
+    image:
+      "Veste Universitaire (Varsity Jacket)/c8e0f36f-d7f3-45fd-9835-2223412add4c.webp",
+    altImage:
+      "Veste Universitaire (Varsity Jacket)/f4798a17-975c-4782-bf74-c5182ae32b04.webp",
+    rating: "5.0",
+    reviewsCount: 24,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Marron chocolat & Camel", hex: "#59331d" }],
+    description:
+      "Veste college marron avec manches cuir camel, grand aigle brodé au dos « AMIRI 76 CA. LA. » et finitions bord-côte rayées.",
+  },
+  {
+    id: "varsity-amiri-black",
+    title: "Veste Universitaire Amiri 76 Noire",
+    price: 389,
+    oldPrice: null,
+    gender: "homme",
+    category: "vestes",
+    categoryLabel: "Vestes Universitaires",
+    badge: "Nouveau",
+    badgeType: "default",
+    image:
+      "Veste Universitaire (Varsity Jacket)/220fa243-e194-461e-803f-13a66f69a0b6.webp",
+    altImage:
+      "Veste Universitaire (Varsity Jacket)/6925d8d9-d79e-4a9f-8ac4-f199b6d99ef6.webp",
+    rating: "4.9",
+    reviewsCount: 31,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Noir intégral", hex: "#171717" }],
+    description:
+      "Veste universitaire noire à manches en cuir noir, broderies poitrine « Arts District » et grand motif aigle doré au dos.",
+  },
+  {
+    id: "varsity-offwhite-cream",
+    title: "Veste Universitaire Off-White Milan Écru",
+    price: 359,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "vestes",
+    categoryLabel: "Vestes Universitaires",
+    badge: "Édition limitée",
+    badgeType: "default",
+    image:
+      "Veste Universitaire (Varsity Jacket)/a837b72a-c2ba-4090-85aa-efac36b0397c.webp",
+    altImage:
+      "Veste Universitaire (Varsity Jacket)/d19f81bf-17e5-40d8-9206-eab9eee9552b.webp",
+    rating: "4.9",
+    reviewsCount: 18,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Écru & Rouge bordeaux", hex: "#ede6d6" }],
+    description:
+      "Varsity jacket écru avec lettrage chenille rouge bordeaux « Off-White Milan » et grand patch graphique au dos.",
+  },
+  {
+    id: "varsity-hestar-red-black",
+    title: "Veste Universitaire Hestar Étoile",
+    price: 349,
+    oldPrice: null,
+    gender: "homme",
+    category: "vestes",
+    categoryLabel: "Vestes Universitaires",
+    badge: "Nouveau",
+    badgeType: "default",
+    image:
+      "Veste Universitaire (Varsity Jacket)/f8e3786e-3c7d-4e7e-8b19-64e51fa1b2ea.webp",
+    altImage:
+      "Veste Universitaire (Varsity Jacket)/1a10b067-cea8-406e-a62d-14b95cdf9fe2.webp",
+    rating: "4.8",
+    reviewsCount: 15,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "Noir, Rouge & Crème", hex: "#8e2424" }],
+    description:
+      "Veste universitaire bicolore à col cuir rouge, manches bi-matière et grand motif étoile enflammée en chenille dans le dos.",
+  },
+
+  /* === SACOCHES === */
+  {
+    id: "bag-goyard-blue",
+    title: "Sacoche Goyard Monogram Bleue",
+    price: 159,
+    oldPrice: 189,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Best-seller",
+    badgeType: "default",
+    image: "bags/050adf9f-ab30-4559-9932-da1359b0a12d.webp",
+    altImage: "bags/050adf9f-ab30-4559-9932-da1359b0a12d.webp",
+    rating: "4.9",
+    reviewsCount: 44,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Bleu royal & Noir", hex: "#1f5a99" }],
+    description:
+      "Sacoche bandoulière compacte à motif géométrique bleu, bordures en cuir noir et compartiment principal zippé.",
+  },
+  {
+    id: "bag-lv-damier-black",
+    title: "Sacoche LV Damier Graphite Noire",
+    price: 149,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bags/10fd356d-130a-4c25-be78-7b21158897a0.webp",
+    altImage: "bags/10fd356d-130a-4c25-be78-7b21158897a0.webp",
+    rating: "4.9",
+    reviewsCount: 38,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Gris anthracite & Noir", hex: "#2c2d30" }],
+    description:
+      "Sacoche verticale en toile damier gris foncé avec bande en cuir lisse noir, logo embossé et sangle réglable.",
+  },
+  {
+    id: "bag-lv-eclipse",
+    title: "Sacoche LV Monogram Eclipse",
+    price: 149,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Populaire",
+    badgeType: "default",
+    image: "bags/23b55dc1-dd23-4b85-972a-b980dfffd005.webp",
+    altImage: "bags/23b55dc1-dd23-4b85-972a-b980dfffd005.webp",
+    rating: "4.8",
+    reviewsCount: 29,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir & Gris", hex: "#262628" }],
+    description:
+      "Sacoche rectangulaire en toile monogram noir et gris avec empiècement supérieur en cuir noir et bandoulière en toile.",
+  },
+  {
+    id: "bag-lv-damier-brown",
+    title: "Sacoche LV Damier Ébène Marron",
+    price: 149,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: null,
+    badgeType: "default",
+    image: "bags/f35e5d95-dfee-42a9-93c3-574c6b2d195d.webp",
+    altImage: "bags/f35e5d95-dfee-42a9-93c3-574c6b2d195d.webp",
+    rating: "4.8",
+    reviewsCount: 25,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron ébène", hex: "#4d3627" }],
+    description:
+      "Sacoche messager en toile damier marron et chocolat, renforts d'angles en cuir et poche avant plate.",
+  },
+  {
+    id: "bag-lv-monogram-brown",
+    title: "Sacoche LV Monogram Marron & Camel",
+    price: 149,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: null,
+    badgeType: "default",
+    image: "bags/dccbe242-551e-4456-8316-f6a90227412c.webp",
+    altImage: "bags/dccbe242-551e-4456-8316-f6a90227412c.webp",
+    rating: "4.7",
+    reviewsCount: 19,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron & Cuir camel", hex: "#6a422b" }],
+    description:
+      "Sacoche zippée à motif monogram doré sur fond marron, rehaussée d'un rabat supérieur en cuir camel.",
+  },
+  {
+    id: "bag-lv-duo-grey",
+    title: "Sacoche LV Duo Pochette Grise",
+    price: 169,
+    oldPrice: 199,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "-15%",
+    badgeType: "sale",
+    image: "bags/f866680c-0264-47b1-a307-f1a17bcf4f44.webp",
+    altImage: "bags/f866680c-0264-47b1-a307-f1a17bcf4f44.webp",
+    rating: "4.9",
+    reviewsCount: 33,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Gris souris & Noir", hex: "#76797d" }],
+    description:
+      "Double sacoche à pochette frontale zippée détachable, finitions dorées et bandoulière ajustable.",
+  },
+  {
+    id: "bag-gucci-grey",
+    title: "Sacoche Gucci GG Toile Grise",
+    price: 145,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bags/24d43a58-46df-4469-ac5c-f06bb620cce5.webp",
+    altImage: "bags/24d43a58-46df-4469-ac5c-f06bb620cce5.webp",
+    rating: "4.8",
+    reviewsCount: 26,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Gris GG & Noir", hex: "#949699" }],
+    description:
+      "Sacoche verticale en toile GG grise bordée de cuir noir avec mousquetons métal foncé.",
+  },
+  {
+    id: "bag-gucci-beige-leather",
+    title: "Sacoche Gucci GG Beige Bande Cuir",
+    price: 155,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Populaire",
+    badgeType: "default",
+    image: "bags/2a7bfabc-4a26-4d3a-abe0-eb2c06cd08a0.webp",
+    altImage: "bags/2a7bfabc-4a26-4d3a-abe0-eb2c06cd08a0.webp",
+    rating: "4.9",
+    reviewsCount: 31,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Beige & Marron", hex: "#b3997c" }],
+    description:
+      "Sacoche compacte GG beige ornée d'une bande verticale en cuir marron embossé et logo métallique.",
+  },
+  {
+    id: "bag-gucci-grey-leather",
+    title: "Sacoche Gucci GG Grise Bande Noire",
+    price: 155,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: null,
+    badgeType: "default",
+    image: "bags/7ab03ec3-cc7e-4bfe-a92e-862cae5ed9f5.webp",
+    altImage: "bags/7ab03ec3-cc7e-4bfe-a92e-862cae5ed9f5.webp",
+    rating: "4.8",
+    reviewsCount: 21,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Gris & Cuir noir", hex: "#85888a" }],
+    description:
+      "Sacoche verticale GG grise avec bande verticale en cuir noir mat et double logo métallique.",
+  },
+  {
+    id: "bag-gucci-cream-tiger",
+    title: "Sacoche Gucci GG Crème Tête de Tigre",
+    price: 159,
+    oldPrice: null,
+    gender: "femme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Édition limitée",
+    badgeType: "default",
+    image: "bags/a2d2e9ff-0060-4373-9bc6-8c70274e1a54.webp",
+    altImage: "bags/a2d2e9ff-0060-4373-9bc6-8c70274e1a54.webp",
+    rating: "4.9",
+    reviewsCount: 28,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Crème & Sangle Web", hex: "#dfd8cc" }],
+    description:
+      "Sacoche caméra en toile GG crème avec plaque ovale tête de tigre et bandoulière Web vert et rouge.",
+  },
+  {
+    id: "bag-fendi-red",
+    title: "Sacoche Fendi Diagonale Noire & Rouge",
+    price: 159,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bags/17412387-8fe2-4ed4-98d3-472319b3827f.webp",
+    altImage: "bags/17412387-8fe2-4ed4-98d3-472319b3827f.webp",
+    rating: "4.9",
+    reviewsCount: 24,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir, Gris & Rouge", hex: "#b5282c" }],
+    description:
+      "Sacoche au design biseauté FF gris et cuir noir, séparée par une bande diagonale rouge signature.",
+  },
+  {
+    id: "bag-fendi-brown",
+    title: "Sacoche Fendi Diagonale Marron",
+    price: 159,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: null,
+    badgeType: "default",
+    image: "bags/99a59bed-8a29-47b0-a759-11cd6fe8eb14.webp",
+    altImage: "bags/99a59bed-8a29-47b0-a759-11cd6fe8eb14.webp",
+    rating: "4.8",
+    reviewsCount: 17,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron tabac & Noir", hex: "#5a4232" }],
+    description:
+      "Sacoche en toile FF marron et cuir noir avec bande diagonale marron et bandoulière jacquard.",
+  },
+  {
+    id: "bag-burberry-brown",
+    title: "Sacoche Burberry Check Marron",
+    price: 149,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: null,
+    badgeType: "default",
+    image: "bags/8a9e2580-242c-450b-b4f3-008de58fafa8.webp",
+    altImage: "bags/8a9e2580-242c-450b-b4f3-008de58fafa8.webp",
+    rating: "4.8",
+    reviewsCount: 20,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron tartan", hex: "#5a3d2e" }],
+    description:
+      "Sacoche à carreaux marron avec empiècement supérieur en cuir noir et écusson métallique.",
+  },
+  {
+    id: "bag-burberry-beige",
+    title: "Sacoche Burberry Check Beige",
+    price: 149,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Populaire",
+    badgeType: "default",
+    image: "bags/c51bccae-f645-4b7c-b3d9-24a84734d180.webp",
+    altImage: "bags/c51bccae-f645-4b7c-b3d9-24a84734d180.webp",
+    rating: "4.9",
+    reviewsCount: 29,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Beige Vintage Check", hex: "#bfa382" }],
+    description:
+      "Sacoche caméra à motif tartan beige emblématique, bande frontale noire embossée BURBERRY et tirette tressée.",
+  },
+  {
+    id: "bag-prada-brown",
+    title: "Sacoche Prada Cuir Marron Triangle",
+    price: 165,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bags/a5bfc111-d08d-4a1d-827b-215a011d676a.webp",
+    altImage: "bags/a5bfc111-d08d-4a1d-827b-215a011d676a.webp",
+    rating: "4.9",
+    reviewsCount: 22,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron cognac", hex: "#5c3b28" }],
+    description:
+      "Sacoche verticale en cuir grainé marron avec poche rabat frontale et plaque triangulaire émaillée.",
+  },
+  {
+    id: "bag-prada-nylon-black",
+    title: "Sacoche Prada Nylon Noir Boucles",
+    price: 165,
+    oldPrice: 195,
+    gender: "unisexe",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "-15%",
+    badgeType: "sale",
+    image: "bags/e8aa0eb1-e77d-42a5-9c64-27fdfe2d7cff.webp",
+    altImage: "bags/e8aa0eb1-e77d-42a5-9c64-27fdfe2d7cff.webp",
+    rating: "5.0",
+    reviewsCount: 37,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir nylon", hex: "#161616" }],
+    description:
+      "Sacoche besace en nylon technique noir avec rabat à double boucle métal argenté et logo triangle.",
+  },
+  {
+    id: "bag-lacoste-emerald",
+    title: "Sacoche Lacoste Verticale Vert Émeraude",
+    price: 129,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Essentiel",
+    badgeType: "default",
+    image: "bags/d26551af-1e74-40d0-abfc-c2c2f1e747f3.webp",
+    altImage: "bags/d26551af-1e74-40d0-abfc-c2c2f1e747f3.webp",
+    rating: "4.8",
+    reviewsCount: 33,
+    sizes: ["Taille unique"],
+    colors: [
+      { name: "Vert émeraude", hex: "#2a573e" },
+      { name: "Noir", hex: "#1c1c1c" },
+      { name: "Kaki olive", hex: "#4d593d" },
+    ],
+    description:
+      "Sacoche verticale texturée vert émeraude avec crocodile métallique et bande latérale embossée Lacoste.",
+  },
+  {
+    id: "bag-lacoste-black",
+    title: "Sacoche Lacoste Verticale Noire",
+    price: 129,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Best-seller",
+    badgeType: "default",
+    image: "bags/e16a022d-3e83-46bb-aa83-de492e8d92fc.webp",
+    altImage: "bags/e16a022d-3e83-46bb-aa83-de492e8d92fc.webp",
+    rating: "4.9",
+    reviewsCount: 46,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir", hex: "#1c1c1c" }],
+    description:
+      "Sacoche bandoulière verticale noire avec crocodile tonal, double fermeture zippée et sangle confortable.",
+  },
+  {
+    id: "bag-lacoste-khaki",
+    title: "Sacoche Lacoste Verticale Kaki",
+    price: 129,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: null,
+    badgeType: "default",
+    image: "bags/eb11bcfe-f1bb-468b-9868-dd47d7d3256e.webp",
+    altImage: "bags/eb11bcfe-f1bb-468b-9868-dd47d7d3256e.webp",
+    rating: "4.8",
+    reviewsCount: 21,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Kaki olive", hex: "#4d593d" }],
+    description:
+      "Sacoche verticale en toile piquée kaki olive avec bande lisse embossée et logo crocodile métal.",
+  },
+  {
+    id: "bag-lacoste-horizontal-black",
+    title: "Sacoche Lacoste Horizontale Noire",
+    price: 135,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bags/f52324ca-4001-4630-a29e-18b4f4802ece.webp",
+    altImage: "bags/f52324ca-4001-4630-a29e-18b4f4802ece.webp",
+    rating: "4.8",
+    reviewsCount: 19,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir", hex: "#1f1f1f" }],
+    description:
+      "Format caméra horizontal noir en toile technique résistante avec empiècement cuir frontal et crocodile noir.",
+  },
+  {
+    id: "bag-celion-black",
+    title: "Sacoche Sport Celion Kail Noire",
+    price: 119,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Utilitaire",
+    badgeType: "default",
+    image: "bags/f099f861-7d89-449f-aa3a-cf75a590480a.webp",
+    altImage: "bags/f099f861-7d89-449f-aa3a-cf75a590480a.webp",
+    rating: "4.7",
+    reviewsCount: 27,
+    sizes: ["Taille unique"],
+    colors: [
+      { name: "Noir mat", hex: "#1c1c1c" },
+      { name: "Bleu marine", hex: "#21405f" },
+    ],
+    description:
+      "Sacoche street en nylon déperlant noir avec poignée supérieure renforcée, zip vertical frontal et multiples poches.",
+  },
+  {
+    id: "bag-celion-navy",
+    title: "Sacoche Sport Celion Kail Bleu Marine",
+    price: 119,
+    oldPrice: null,
+    gender: "homme",
+    category: "sacoches",
+    categoryLabel: "Sacoches",
+    badge: "Utilitaire",
+    badgeType: "default",
+    image: "bags/feff7c58-f373-4d80-ae6f-420c6bdfcf90.webp",
+    altImage: "bags/feff7c58-f373-4d80-ae6f-420c6bdfcf90.webp",
+    rating: "4.7",
+    reviewsCount: 18,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Bleu marine", hex: "#21405f" }],
+    description:
+      "Sacoche nylon bleu marine avec poignée ergonomique sur le dessus et poche frontale zippée à accès rapide.",
+  },
+
+  /* === PORTEFEUILLES === */
+  {
+    id: "wallet-leather-camel",
+    title: "Portefeuille Cuir Grainé Marron",
+    price: 89,
+    oldPrice: null,
+    gender: "homme",
+    category: "portefeuilles",
+    categoryLabel: "Portefeuilles",
+    badge: "Cuir",
+    badgeType: "default",
+    image: "porte feuille/13fcc573-dab4-4048-8979-18076d7bd3d1.webp",
+    altImage: "porte feuille/13fcc573-dab4-4048-8979-18076d7bd3d1.webp",
+    rating: "4.8",
+    reviewsCount: 23,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron cognac", hex: "#7a492b" }],
+    description:
+      "Portefeuille pliant en cuir texturé marron cognac avec double surpiqûre et plaque métallique discrète.",
+  },
+  {
+    id: "wallet-leather-dark-brown",
+    title: "Portefeuille Cuir Marron Foncé Tricolore",
+    price: 89,
+    oldPrice: null,
+    gender: "homme",
+    category: "portefeuilles",
+    categoryLabel: "Portefeuilles",
+    badge: "Cuir",
+    badgeType: "default",
+    image: "porte feuille/1f3393d0-8ba2-4013-94f3-0de8627571c5.webp",
+    altImage: "porte feuille/1f3393d0-8ba2-4013-94f3-0de8627571c5.webp",
+    rating: "4.9",
+    reviewsCount: 30,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron foncé", hex: "#4a3629" }],
+    description:
+      "Portefeuille compact en cuir grainé marron foncé rehaussé d'un détail brodé tricolore et emplacements cartes.",
+  },
+  {
+    id: "wallet-lv-damier-black",
+    title: "Portefeuille LV Damier Graphite Noir",
+    price: 95,
+    oldPrice: 115,
+    gender: "homme",
+    category: "portefeuilles",
+    categoryLabel: "Portefeuilles",
+    badge: "Best-seller",
+    badgeType: "default",
+    image: "porte feuille/37bef051-4e8f-4257-a1a3-957458668571.webp",
+    altImage: "porte feuille/37bef051-4e8f-4257-a1a3-957458668571.webp",
+    rating: "4.9",
+    reviewsCount: 42,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir & Gris anthracite", hex: "#222326" }],
+    description:
+      "Portefeuille classique en toile damier graphite noire avec logo LV métallique argenté.",
+  },
+  {
+    id: "wallet-lv-damier-brown",
+    title: "Portefeuille LV Damier Ébène Marron",
+    price: 95,
+    oldPrice: null,
+    gender: "homme",
+    category: "portefeuilles",
+    categoryLabel: "Portefeuilles",
+    badge: null,
+    badgeType: "default",
+    image: "porte feuille/dcfbcb45-1d67-4ff5-8f36-3024b9130fed.webp",
+    altImage: "porte feuille/dcfbcb45-1d67-4ff5-8f36-3024b9130fed.webp",
+    rating: "4.8",
+    reviewsCount: 28,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron ébène", hex: "#473428" }],
+    description:
+      "Portefeuille en toile damier marron ébène, finitions soignées et logo métallique argenté.",
+  },
+  {
+    id: "wallet-tommy-black",
+    title: "Portefeuille Tommy Hilfiger Embossé Noir",
+    price: 85,
+    oldPrice: null,
+    gender: "homme",
+    category: "portefeuilles",
+    categoryLabel: "Portefeuilles",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "porte feuille/e2955ea6-a093-4283-9f84-bd95965504ea.webp",
+    altImage: "porte feuille/e2955ea6-a093-4283-9f84-bd95965504ea.webp",
+    rating: "4.8",
+    reviewsCount: 26,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir mat", hex: "#1b1b1b" }],
+    description:
+      "Portefeuille noir en cuir grainé avec grand logo Tommy Hilfiger embossé en relief et compartiments billets/cartes.",
+  },
+  {
+    id: "wallet-ck-cardholder-black",
+    title: "Porte-cartes Calvin Klein Embossé Noir",
+    price: 95,
+    oldPrice: null,
+    gender: "homme",
+    category: "portefeuilles",
+    categoryLabel: "Portefeuilles",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "porte feuille copy/064ecd4d-5c1a-4304-bcf4-854cb3b281ee.webp",
+    altImage: "porte feuille copy/064ecd4d-5c1a-4304-bcf4-854cb3b281ee.webp",
+    rating: "4.9",
+    reviewsCount: 31,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir embossé", hex: "#202022" }],
+    description:
+      "Porte-cartes compact Calvin Klein en cuir grainé embossé avec boîtier métallique anti-RFID à éjection rapide.",
+  },
+  {
+    id: "wallet-boweisie-brown",
+    title: "Portefeuille Cuir Marron Boweisie",
+    price: 85,
+    oldPrice: null,
+    gender: "homme",
+    category: "portefeuilles",
+    categoryLabel: "Portefeuilles",
+    badge: "Cuir",
+    badgeType: "default",
+    image: "porte feuille copy/1ca63ea4-373d-4389-b476-dc7748b8ec23.webp",
+    altImage: "porte feuille copy/1ca63ea4-373d-4389-b476-dc7748b8ec23.webp",
+    rating: "4.8",
+    reviewsCount: 19,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Marron cognac", hex: "#744c33" }],
+    description:
+      "Portefeuille classique en cuir marron bicolore avec bande contrastée, plaque métallique et multiples rangements.",
+  },
+
+  /* === BONNETS === */
+  {
+    id: "bonnet-ny-ecru",
+    title: "Bonnet NY Yankees Écru",
+    price: 45,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Best-seller",
+    badgeType: "default",
+    image: "bonnets/119c5a34-8625-4c47-98e7-43f41a50a3ab.webp",
+    altImage: "bonnets/dd8b109d-6fb8-4c26-8cbe-5d2a80d2a1ae.webp",
+    rating: "4.9",
+    reviewsCount: 38,
+    sizes: ["Taille unique"],
+    colors: [
+      { name: "Écru / Crème", hex: "#eae4d7" },
+      { name: "Noir", hex: "#1a1a1a" },
+    ],
+    description:
+      "Bonnet en maille côtelée épaisse coloris écru avec revers et logo NY brodé noir.",
+  },
+  {
+    id: "bonnet-ny-black",
+    title: "Bonnet NY Yankees Noir",
+    price: 45,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Essentiel",
+    badgeType: "default",
+    image: "bonnets/b334421a-b4b3-461f-9086-e07b8dbdcb2a.webp",
+    altImage: "bonnets/b334421a-b4b3-461f-9086-e07b8dbdcb2a.webp",
+    rating: "4.9",
+    reviewsCount: 44,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir tonal", hex: "#171717" }],
+    description:
+      "Bonnet en maille douce noire avec revers côtelé et broderie NY ton sur ton.",
+  },
+  {
+    id: "bonnet-nike-black",
+    title: "Bonnet Nike Swoosh Noir",
+    price: 45,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Populaire",
+    badgeType: "default",
+    image: "bonnets/4ac0d040-cbc6-4e7c-bc5b-ac26ec1ebd49.webp",
+    altImage: "bonnets/d59706e7-2036-4b41-b551-3cef0d5d04de.webp",
+    rating: "4.9",
+    reviewsCount: 52,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir & Blanc", hex: "#1c1c1c" }],
+    description:
+      "Bonnet côtelé chaud noir avec revers et virgule Nike blanche brodée.",
+  },
+  {
+    id: "bonnet-ami-ecru",
+    title: "Bonnet Ami Paris Cœur Écru",
+    price: 55,
+    oldPrice: 65,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bonnets/75325838-ebb6-4c71-9458-494ace882a50.webp",
+    altImage: "bonnets/75325838-ebb6-4c71-9458-494ace882a50.webp",
+    rating: "5.0",
+    reviewsCount: 29,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Écru & Rouge", hex: "#ebe4d8" }],
+    description:
+      "Bonnet en laine côtelée écru orné du logo cœur Ami de Cœur brodé rouge.",
+  },
+  {
+    id: "bonnet-classic-navy",
+    title: "Bonnet Côtelé Bleu Marine",
+    price: 39,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Essentiel",
+    badgeType: "default",
+    image: "bonnets/636d6a35-e5ac-45be-bb15-363922cd79f0.webp",
+    altImage: "bonnets/636d6a35-e5ac-45be-bb15-363922cd79f0.webp",
+    rating: "4.8",
+    reviewsCount: 21,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Bleu marine", hex: "#1d2c4f" }],
+    description:
+      "Bonnet d'hiver en maille côtelée bleu marine avec étiquette tissée sur le revers.",
+  },
+  {
+    id: "bonnet-buckle-black",
+    title: "Bonnet Noir Boucle Tactique",
+    price: 49,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Streetwear",
+    badgeType: "default",
+    image: "bonnets/fbd38fe0-ec85-40d9-a7e4-2c6faa0fcd76.webp",
+    altImage: "bonnets/fbd38fe0-ec85-40d9-a7e4-2c6faa0fcd76.webp",
+    rating: "4.8",
+    reviewsCount: 24,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Noir", hex: "#181818" }],
+    description:
+      "Bonnet côtelé noir au style techwear urbain avec boucle clip latérale sur le revers.",
+  },
+  {
+    id: "docker-ny-khaki",
+    title: "Bonnet Docker NY Kaki Olive",
+    price: 49,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bonnets/d6118df1-e092-40f6-ab05-0a375ddb745e.webp",
+    altImage: "bonnets/d6118df1-e092-40f6-ab05-0a375ddb745e.webp",
+    rating: "4.9",
+    reviewsCount: 26,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Kaki olive", hex: "#8e8d71" }],
+    description:
+      "Bonnet docker / miki en toile texturée kaki olive avec revers ajusté et logo NY brodé blanc.",
+  },
+  {
+    id: "docker-adidas-grey",
+    title: "Bonnet Docker Adidas Gris Clair",
+    price: 49,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bonnets/79a04d7a-4837-464a-b38f-53b9d6235ef4.webp",
+    altImage: "bonnets/79a04d7a-4837-464a-b38f-53b9d6235ef4.webp",
+    rating: "4.8",
+    reviewsCount: 22,
+    sizes: ["Taille unique"],
+    colors: [
+      { name: "Gris clair", hex: "#b9c0c4" },
+      { name: "Bleu", hex: "#406187" },
+    ],
+    description:
+      "Bonnet docker structuré gris clair en maille technique respirante avec logo Adidas en relief.",
+  },
+  {
+    id: "docker-adidas-blue",
+    title: "Bonnet Docker Adidas Bleu",
+    price: 49,
+    oldPrice: null,
+    gender: "unisexe",
+    category: "bonnets",
+    categoryLabel: "Bonnets",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "bonnets/e7901c24-0537-475c-958f-daa8f4de5689.webp",
+    altImage: "bonnets/e7901c24-0537-475c-958f-daa8f4de5689.webp",
+    rating: "4.8",
+    reviewsCount: 19,
+    sizes: ["Taille unique"],
+    colors: [{ name: "Bleu acier", hex: "#406187" }],
+    description:
+      "Bonnet docker bleu acier avec revers structuré, sangle arrière réglable et logo Adidas.",
+  },
+
+  /* === COLLECTION EXISTANTE === */
+  {
+    id: "gotland-jacket",
+    title: "Veste Gotland noire",
+    price: 249,
+    oldPrice: 299,
+    gender: "homme",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "-17%",
+    badgeType: "sale",
+    image: "assets/img/product1.png",
+    altImage: "assets/img/new2.png",
+    rating: "4.9",
+    reviewsCount: 38,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Noir charbon", hex: "#1f1f1f" },
+      { name: "Expresso", hex: "#4d352b" },
+    ],
+    description:
+      "Veste urbaine coupe droite en toile déperlante doublée polaire. Finitions zippées et poches intérieures sécurisées.",
+  },
+  {
+    id: "sport-short",
+    title: "Short de sport noir",
+    price: 69,
+    oldPrice: null,
+    gender: "homme",
+    category: "bas",
+    categoryLabel: "Bas & Essentiels",
+    badge: "Essentiel",
+    badgeType: "default",
+    image: "assets/img/product2.png",
+    altImage: "assets/img/collection1.png",
+    rating: "4.7",
+    reviewsCount: 21,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Noir mat", hex: "#202020" },
+      { name: "Gris pierre", hex: "#7d7771" },
+    ],
+    description:
+      "Short respirant en coton bouclé léger 260g/m², cordon de serrage tressé et poches latérales profondes.",
+  },
+  {
+    id: "knox-puffer",
+    title: "Veste matelassée Knox",
+    price: 189,
+    oldPrice: null,
+    gender: "femme",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "Best-seller",
+    badgeType: "default",
+    image: "assets/img/product3.png",
+    altImage: "assets/img/collection2.png",
+    rating: "4.9",
+    reviewsCount: 54,
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Sable chaud", hex: "#cbbba8" },
+      { name: "Noir", hex: "#1c1c1c" },
+    ],
+    description:
+      "Doudoune courte légère à col montant enveloppant. Isolation thermique idéale pour la mi-saison et l'hiver.",
+  },
+  {
+    id: "blue-track-pants",
+    title: "Pantalon de sport bleu",
+    price: 139,
+    oldPrice: null,
+    gender: "femme",
+    category: "bas",
+    categoryLabel: "Bas & Essentiels",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "assets/img/product4.png",
+    altImage: "assets/img/home2.png",
+    rating: "4.8",
+    reviewsCount: 29,
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Bleu ardoise", hex: "#435972" },
+      { name: "Taupe", hex: "#7a6a5e" },
+    ],
+    description:
+      "Pantalon taille haute fluide à plis marqués, tissu doux infroissable pour un porté quotidien chic et décontracté.",
+  },
+  {
+    id: "winter-sweat",
+    title: "Sweat & Pull Hiver",
+    price: 149,
+    oldPrice: null,
+    gender: "homme",
+    category: "sweats",
+    categoryLabel: "Sweats & Pulls",
+    badge: "380g/m²",
+    badgeType: "default",
+    image: "assets/img/new1.png",
+    altImage: "assets/img/home1.png",
+    rating: "4.9",
+    reviewsCount: 42,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Crème", hex: "#ede4d8" },
+      { name: "Cacao", hex: "#4d352b" },
+    ],
+    description:
+      "Molleton épais 100% coton peigné 380g/m², épaules tombantes et bord-côtes renforcés pour une tenue impeccable.",
+  },
+  {
+    id: "cargo-set",
+    title: "Ensemble Urbain Cargo",
+    price: 219,
+    oldPrice: 259,
+    gender: "homme",
+    category: "bas",
+    categoryLabel: "Bas & Ensembles",
+    badge: "-15%",
+    badgeType: "sale",
+    image: "assets/img/new2.png",
+    altImage: "assets/img/product1.png",
+    rating: "4.8",
+    reviewsCount: 19,
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Anthracite", hex: "#353331" },
+      { name: "Olive foncé", hex: "#4b4e3f" },
+    ],
+    description:
+      "Coupe utilitaire moderne avec poches plaquées et tissu sergé robuste. Confort structuré pour la ville.",
+  },
+  {
+    id: "classic-long-coat",
+    title: "Manteau Long Classique",
+    price: 299,
+    oldPrice: null,
+    gender: "femme",
+    category: "vestes",
+    categoryLabel: "Vestes & Manteaux",
+    badge: "Nouveau",
+    badgeType: "default",
+    image: "assets/img/new3.png",
+    altImage: "assets/img/collection2.png",
+    rating: "5.0",
+    reviewsCount: 17,
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Expresso", hex: "#4d352b" },
+      { name: "Camel", hex: "#b48c64" },
+    ],
+    description:
+      "Manteau long ceinturé en mélange laine brossée. Revers tailleur structurés et doublure satinée confortable.",
+  },
+  {
+    id: "minimal-tailor-jacket",
+    title: "Veste Tailleur Minimaliste",
+    price: 239,
+    oldPrice: null,
+    gender: "femme",
+    category: "sweats",
+    categoryLabel: "Sweats & Mailles",
+    badge: "Édition limitée",
+    badgeType: "default",
+    image: "assets/img/collection2.png",
+    altImage: "assets/img/new3.png",
+    rating: "4.8",
+    reviewsCount: 24,
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Écru", hex: "#e6ddd2" },
+      { name: "Brun foncé", hex: "#3d2c24" },
+    ],
+    description:
+      "Pièce structurée à la coupe fluide, facile à superposer sur un pull fin ou une chemise pour une allure épurée.",
+  },
+];
+
+const INFO_CONTENT = {
+  legal: {
+    title: "Mentions Légales",
+    html: `
+      <p><strong>Éditeur du site :</strong> [Nom de l'entreprise / Patente] — [Forme juridique, ex : SUARL / SARL / Auto-entrepreneur] au capital de [Capital DT].</p>
+      <p><strong>Immatriculation :</strong> [Matricule fiscal / RNE à compléter]</p>
+      <p><strong>Siège social / Boutique :</strong> [Adresse complète de l'entreprise]</p>
+      <p><strong>Directeur de la publication :</strong> [Nom du responsable]</p>
+      <p><strong>Contact :</strong> [contact@votre-domaine.tn] • [Numéro de téléphone]</p>
+      <p><strong>Hébergement :</strong> GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA.</p>
+    `,
+  },
+  privacy: {
+    title: "Politique de Confidentialité",
+    html: `
+      <p>FK Clothing s'engage à protéger vos données personnelles conformément à la réglementation applicable (Loi organique tunisienne n°2004-63 et principes RGPD).</p>
+      <p><strong>Données collectées :</strong> Lors d'une commande ou d'une inscription à la newsletter, nous collectons uniquement votre nom, téléphone, adresse de livraison/ville ou adresse e-mail. <strong>Aucune donnée bancaire n'est collectée</strong> (paiement exclusivement à la réception).</p>
+      <p><strong>Finalité :</strong> Préparation, confirmation téléphonique, livraison de votre commande et gestion des échanges/retours.</p>
+      <p><strong>Cookies & Stockage local :</strong> Ce site utilise uniquement le stockage local du navigateur (<code>localStorage</code>) pour mémoriser votre panier, vos favoris et votre thème clair/sombre. Aucun cookie publicitaire tiers n'est déposé.</p>
+      <p><strong>Vos droits :</strong> Vous disposez d'un droit d'accès, de rectification et de suppression en écrivant à <strong>[contact@votre-domaine.tn]</strong>.</p>
+    `,
+  },
+  delivery: {
+    title: "Paiement & Livraison",
+    html: `
+      <p><strong>Aucun paiement en ligne requis :</strong> chez FK Clothing, vous commandez en ligne et réglez uniquement lorsque vous recevez votre colis.</p>
+      <p><strong>1. Paiement à la livraison (Espèces) :</strong> Livraison partout en Tunisie sous 24 à 48h ouvrées. Le livreur vous appelle avant son passage. Tarif : 8 DT (offert dès 200 DT d'achat).</p>
+      <p><strong>2. Retrait en boutique (Gratuit) :</strong> Retirez votre commande sous 2h à l'adresse [Adresse de la boutique] (Lun–Sam, 9h–22h) et réglez sur place.</p>
+    `,
+  },
+  returns: {
+    title: "Échanges & Retours",
+    html: `
+      <p><strong>Droit de rétractation & retour (14 jours) :</strong> Vous disposez de 14 jours à compter de la réception pour demander un retour sur article non porté avec ses étiquettes d'origine.</p>
+      <p><strong>Échange commercial étendu (30 jours) :</strong> Nous offrons un échange de taille sous 30 jours pour tout article neuf non lavé et muni de ses étiquettes.</p>
+      <p>Contactez <strong>[contact@votre-domaine.tn]</strong> pour organiser un retour ou un échange en boutique.</p>
+    `,
+  },
+  terms: {
+    title: "Conditions Générales de Vente (CGV)",
+    html: `
+      <p><strong>1. Objet :</strong> Les présentes CGV régissent les ventes de vêtements proposées sur FK Clothing par <strong>[Nom de l'entreprise]</strong>.</p>
+      <p><strong>2. Prix & Paiement :</strong> Les prix sont indiqués en Dinars Tunisiens (DT) TTC. Aucun paiement en ligne n'est effectué sur le site ; le règlement s'effectue intégralement en espèces à la livraison ou sur place lors du retrait en boutique.</p>
+      <p><strong>3. Garanties :</strong> Tous nos produits bénéficient des garanties légales applicables contre les défauts de conformité et vices cachés.</p>
+      <p><strong>4. Réclamations :</strong> Pour toute réclamation ou résolution amiable, contactez notre service client à <strong>[contact@votre-domaine.tn]</strong>.</p>
+    `,
+  },
+};
+
+      const FREE_SHIPPING_THRESHOLD = 200;
+      const SHIPPING_FEE = 8;
+
+      const formatPrice = (val) => {
+        const rounded = Math.round(val * 100) / 100;
+        return Number.isInteger(rounded)
+          ? rounded + " DT"
+          : rounded.toFixed(2).replace(".", ",") + " DT";
+      };
+
+      const safeStorage = {
+        mem: {},
+        get(key, fallback) {
+          try {
+            const v = window.localStorage.getItem(key);
+            return v !== null ? v : fallback;
+          } catch (e) {
+            return key in this.mem ? this.mem[key] : fallback;
+          }
+        },
+        set(key, val) {
+          this.mem[key] = val;
+          try {
+            window.localStorage.setItem(key, val);
+          } catch (e) {}
+        },
+      };
+
+      const safeParse = (raw, fallback) => {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          return fallback;
+        }
+      };
+
+      const state = {
+        filter: "all",
+        sort: "featured",
+        cart: safeParse(safeStorage.get("fk_cart", "[]"), []),
+        wishlist: safeParse(safeStorage.get("fk_wishlist", "[]"), []),
+        promo: safeStorage.get("fk_promo", ""),
+        selectedSizes: {},
+      };
+
+      const saveState = () => {
+        safeStorage.set("fk_cart", JSON.stringify(state.cart));
+        safeStorage.set("fk_wishlist", JSON.stringify(state.wishlist));
+        safeStorage.set("fk_promo", state.promo);
+      };
+
+      const showToast = (msg) => {
+        const stack = document.getElementById("toast-stack");
+        if (!stack) return;
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      };
+
+      /*=============== HEADER SCROLL & ACTIVE NAV ===============*/
+      const siteHeader = document.getElementById("site-header");
+      window.addEventListener("scroll", () => {
+        if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > 18);
+      }, { passive: true });
+
+      const navLinks = document.querySelectorAll("[data-nav]");
+      const sections = ["home", "new", "collection", "products", "faq", "contact"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        const navObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.nav === id));
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px" }
+        );
+        sections.forEach((sec) => navObs.observe(sec));
+
+        const revealObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+      }
+
+      /*=============== CATALOG RENDER & SIZE CHIPS ===============*/
+      const productsGrid = document.getElementById("products-grid");
+      const productsCountEl = document.getElementById("products-count");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const sortSelect = document.getElementById("products-sort");
+
+      const getFilteredProducts = () => {
+        const filtered = PRODUCTS.filter((item) => {
+          if (state.filter === "all") return true;
+          if (item.gender === "unisexe" && (state.filter === "homme" || state.filter === "femme")) {
+            return true;
+          }
+          return item.gender === state.filter || item.category === state.filter;
+        });
+        if (state.sort === "price-asc") return [...filtered].sort((a, b) => a.price - b.price);
+        if (state.sort === "price-desc") return [...filtered].sort((a, b) => b.price - a.price);
+        return filtered;
+      };
+
+      const renderProducts = () => {
+        if (!productsGrid) return;
+        const list = getFilteredProducts();
+        if (productsCountEl) {
+          productsCountEl.textContent = list.length + " article" + (list.length > 1 ? "s" : "");
+        }
+
+        productsGrid.innerHTML = list
+          .map((p) => {
+            const isWish = state.wishlist.includes(p.id);
+            const activeSize = state.selectedSizes[p.id] || p.sizes[1] || p.sizes[0];
+            const badgeClass = p.badgeType === "sale" ? "product-card__badge product-card__badge--sale" : "product-card__badge";
+            return `
+              <article class="product-card" data-product-id="${p.id}">
+                <div class="product-card__media" data-quickview="${p.id}">
+                  ${p.badge ? `<span class="${badgeClass}">${p.badge}</span>` : ""}
+                  <button type="button" class="product-card__wish ${isWish ? "is-active" : ""}" data-wish="${p.id}" aria-label="${isWish ? "Retirer des favoris" : "Ajouter aux favoris"}">
+                    ${isWish ? "♥" : "♡"}
+                  </button>
+                  <img src="${p.image}" alt="${p.title}" loading="lazy" class="product-card__img product-card__img--main" />
+                  ${p.altImage && p.altImage !== p.image ? `<img src="${p.altImage}" alt="${p.title} vue alternative" loading="lazy" class="product-card__img product-card__img--alt" />` : ""}
+                </div>
+                <div class="product-card__body">
+                  <span class="eyebrow" style="font-size: 0.64rem;">${p.categoryLabel}</span>
+                  <h3 class="product-card__title" data-quickview="${p.id}">${p.title}</h3>
+                  <div class="product-card__prices">
+                    <span class="product-card__price">${formatPrice(p.price)}</span>
+                    ${p.oldPrice ? `<span class="product-card__old-price">${formatPrice(p.oldPrice)}</span>` : ""}
+                  </div>
+                  <div class="product-card__sizes" role="group" aria-label="Tailles">
+                    ${p.sizes
+                      .map(
+                        (s) => `<button type="button" class="size-chip ${s === activeSize ? "is-selected" : ""}" data-card-size="${p.id}" data-size="${s}">${s === "Taille unique" ? "Unique" : s}</button>`
+                      )
+                      .join("")}
+                  </div>
+                  <button type="button" class="product-card__add" data-quick-add="${p.id}">+ Panier</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      };
+
+      const setFilter = (val) => {
+        state.filter = val;
+        filterButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.filter === val));
+        renderProducts();
+      };
+
+      filterButtons.forEach((btn) => btn.addEventListener("click", () => setFilter(btn.dataset.filter)));
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          state.sort = e.target.value;
+          renderProducts();
+        });
+      }
+      document.querySelectorAll("[data-filter-target]").forEach((el) => {
+        el.addEventListener("click", () => setFilter(el.dataset.filterTarget));
+      });
+
+      /*=============== CART, WISHLIST & TOTALS ===============*/
+      const computeTotals = (method = "cod") => {
+        const subtotal = state.cart.reduce((sum, item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+        const discount = state.promo === "FK10" ? subtotal * 0.1 : 0;
+        const afterDiscount = Math.max(0, subtotal - discount);
+        const shipping = method === "pickup" || afterDiscount === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+        return { subtotal, discount, afterDiscount, shipping, total: afterDiscount + shipping };
+      };
+
+      const updateBadges = () => {
+        const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+        const cartBadge = document.getElementById("cart-count");
+        if (cartBadge) {
+          cartBadge.textContent = totalQty;
+          cartBadge.hidden = totalQty === 0;
+        }
+        const wishBadge = document.getElementById("wishlist-count");
+        if (wishBadge) {
+          wishBadge.textContent = state.wishlist.length;
+          wishBadge.hidden = state.wishlist.length === 0;
+        }
+        const mCount = document.getElementById("mobile-cart-count");
+        const mTotal = document.getElementById("mobile-cart-total");
+        if (mCount) mCount.textContent = totalQty + " article" + (totalQty > 1 ? "s" : "");
+        if (mTotal) mTotal.textContent = formatPrice(computeTotals("cod").afterDiscount);
+      };
+
+      const addToCart = (productId, size, colorName) => {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+        const chosenSize = size || state.selectedSizes[productId] || product.sizes[1] || product.sizes[0];
+        const chosenColor = colorName || product.colors[0].name;
+        const existing = state.cart.find((i) => i.id === productId && i.size === chosenSize && i.color === chosenColor);
+        if (existing) existing.qty += 1;
+        else state.cart.push({ id: productId, size: chosenSize, color: chosenColor, qty: 1 });
+        saveState();
+        updateBadges();
+        renderCart();
+        showToast(product.title + " ajouté au panier");
+      };
+
+      const toggleWishlist = (productId) => {
+        const idx = state.wishlist.indexOf(productId);
+        if (idx >= 0) {
+          state.wishlist.splice(idx, 1);
+          showToast("Retiré des favoris");
+        } else {
+          state.wishlist.push(productId);
+          showToast("Ajouté aux favoris");
+        }
+        saveState();
+        updateBadges();
+        renderProducts();
+      };
+
+      /*=============== MODALS ===============*/
+      const openModal = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.hidden = false;
+      };
+      const closeModal = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.hidden = true;
+      };
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll(".backdrop").forEach((bd) => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.hidden = true;
+        });
+      });
+
+      const openQuickView = (productId) => {
+        const p = PRODUCTS.find((x) => x.id === productId);
+        const box = document.getElementById("quickview-content");
+        if (!p || !box) return;
+        let selectedSize = state.selectedSizes[p.id] || p.sizes[1] || p.sizes[0];
+        let selectedColor = p.colors[0].name;
+        box.innerHTML = `
+          <div class="quickview-grid">
+            <img src="${p.image}" alt="${p.title}" />
+            <div>
+              <span class="eyebrow">${p.categoryLabel}</span>
+              <h4 style="margin: 6px 0 8px; font-family: var(--font-display); font-size: 1.25rem;">${p.title}</h4>
+              <div class="product-card__prices" style="margin-bottom: 10px;">
+                <span class="product-card__price" style="font-size: 1.2rem;">${formatPrice(p.price)}</span>
+                ${p.oldPrice ? `<span class="product-card__old-price">${formatPrice(p.oldPrice)}</span>` : ""}
+              </div>
+              <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0 0 14px;">${p.description}</p>
+              <div style="margin-bottom: 12px;">
+                <span class="eyebrow" style="display:block; margin-bottom:6px;">Couleur : <span id="qv-color-lbl">${selectedColor}</span></span>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;" id="qv-colors">
+                  ${p.colors.map((c, i) => `<button type="button" class="size-chip ${i === 0 ? "is-selected" : ""}" data-color="${c.name}">${c.name}</button>`).join("")}
+                </div>
+              </div>
+              <div style="margin-bottom: 16px;">
+                <span class="eyebrow" style="display:block; margin-bottom:6px;">Taille</span>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;" id="qv-sizes">
+                  ${p.sizes.map((s) => `<button type="button" class="size-chip ${s === selectedSize ? "is-selected" : ""}" data-size="${s}">${s === "Taille unique" ? "Unique" : s}</button>`).join("")}
+                </div>
+              </div>
+              <button type="button" class="btn-dark" style="width:100%; justify-content:center; padding:12px;" id="qv-add-btn">Ajouter au panier</button>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll("#qv-colors .size-chip").forEach((b) => {
+          b.addEventListener("click", () => {
+            selectedColor = b.dataset.color;
+            box.querySelectorAll("#qv-colors .size-chip").forEach((x) => x.classList.remove("is-selected"));
+            b.classList.add("is-selected");
+            document.getElementById("qv-color-lbl").textContent = selectedColor;
+          });
+        });
+        box.querySelectorAll("#qv-sizes .size-chip").forEach((b) => {
+          b.addEventListener("click", () => {
+            selectedSize = b.dataset.size;
+            box.querySelectorAll("#qv-sizes .size-chip").forEach((x) => x.classList.remove("is-selected"));
+            b.classList.add("is-selected");
+          });
+        });
+        document.getElementById("qv-add-btn").addEventListener("click", () => {
+          addToCart(p.id, selectedSize, selectedColor);
+          closeModal("product-modal");
+          openCartDrawer();
+        });
+        openModal("product-modal");
+      };
+
+      if (productsGrid) {
+        productsGrid.addEventListener("click", (e) => {
+          const sizeBtn = e.target.closest("[data-card-size]");
+          if (sizeBtn) {
+            const pid = sizeBtn.dataset.cardSize;
+            const sz = sizeBtn.dataset.size;
+            state.selectedSizes[pid] = sz;
+            const card = sizeBtn.closest(".product-card");
+            card.querySelectorAll("[data-card-size]").forEach((b) => b.classList.toggle("is-selected", b === sizeBtn));
+            return;
+          }
+          const wishBtn = e.target.closest("[data-wish]");
+          if (wishBtn) {
+            toggleWishlist(wishBtn.dataset.wish);
+            return;
+          }
+          const addBtn = e.target.closest("[data-quick-add]");
+          if (addBtn) {
+            addToCart(addBtn.dataset.quickAdd);
+            return;
+          }
+          const qv = e.target.closest("[data-quickview]");
+          if (qv) openQuickView(qv.dataset.quickview);
+        });
+      }
+
+      /*=============== SEARCH, WISHLIST, ORDERS, INFO MODALS ===============*/
+      const searchBtn = document.getElementById("search-btn");
+      const searchInput = document.getElementById("search-input");
+      const searchResults = document.getElementById("search-results");
+      const renderSearch = (q) => {
+        const term = (q || "").trim().toLowerCase();
+        const matches = PRODUCTS.filter((p) => p.title.toLowerCase().includes(term) || p.categoryLabel.toLowerCase().includes(term)).slice(0, 12);
+        searchResults.innerHTML = matches.length
+          ? matches.map((p) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px;"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" alt="" style="width:44px;height:52px;object-fit:cover;border-radius:8px;"/><div><strong style="font-size:0.86rem;">${p.title}</strong><div style="font-size:0.78rem;color:var(--ink-muted);">${formatPrice(p.price)}</div></div></div><button type="button" class="btn-dark" data-sv="${p.id}">Voir</button></div>`).join("")
+          : '<p style="font-size:0.86rem;color:var(--ink-muted);">Aucun article trouvé.</p>';
+      };
+      if (searchBtn) searchBtn.addEventListener("click", () => { renderSearch(""); openModal("search-modal"); searchInput.focus(); });
+      if (searchInput) searchInput.addEventListener("input", (e) => renderSearch(e.target.value));
+      if (searchResults) searchResults.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-sv]");
+        if (b) { closeModal("search-modal"); openQuickView(b.dataset.sv); }
+      });
+
+      const wishlistBtn = document.getElementById("wishlist-btn");
+      const wishlistList = document.getElementById("wishlist-list");
+      const renderWishlist = () => {
+        const items = state.wishlist.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+        wishlistList.innerHTML = items.length
+          ? items.map((p) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px;"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" alt="" style="width:44px;height:52px;object-fit:cover;border-radius:8px;"/><div><strong style="font-size:0.86rem;">${p.title}</strong><div style="font-size:0.78rem;color:var(--ink-muted);">${formatPrice(p.price)}</div></div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-dark" data-wa="${p.id}">+ Panier</button><button type="button" class="close-btn" data-wr="${p.id}">✕</button></div></div>`).join("")
+          : '<p style="font-size:0.86rem;color:var(--ink-muted);">Votre liste de favoris est vide.</p>';
+      };
+      if (wishlistBtn) wishlistBtn.addEventListener("click", () => { renderWishlist(); openModal("wishlist-modal"); });
+      if (wishlistList) wishlistList.addEventListener("click", (e) => {
+        const add = e.target.closest("[data-wa]");
+        if (add) { addToCart(add.dataset.wa); closeModal("wishlist-modal"); openCartDrawer(); }
+        const rem = e.target.closest("[data-wr]");
+        if (rem) { toggleWishlist(rem.dataset.wr); renderWishlist(); }
+      });
+
+      const accountBtn = document.getElementById("account-btn");
+      const ordersList = document.getElementById("orders-list");
+      if (accountBtn) accountBtn.addEventListener("click", () => {
+        const orders = safeParse(safeStorage.get("fk_orders", "[]"), []);
+        ordersList.innerHTML = orders.length
+          ? orders.map((o) => `<div style="padding:12px;border:1px solid var(--border);border-radius:12px;font-size:0.85rem;"><strong>${o.ref}</strong> — ${formatPrice(o.total)}<div style="color:var(--ink-muted);">${o.name} • ${o.phone}</div></div>`).join("")
+          : '<p style="font-size:0.86rem;color:var(--ink-muted);">Aucune commande enregistrée sur cet appareil.</p>';
+        openModal("orders-modal");
+      });
+
+      document.querySelectorAll("[data-info-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const data = INFO_CONTENT[btn.dataset.infoModal];
+          if (!data) return;
+          document.getElementById("info-modal-title").textContent = data.title;
+          document.getElementById("info-modal-body").innerHTML = data.html;
+          openModal("info-modal");
+        });
+      });
+
+      /*=============== CART DRAWER & 3-CHANNEL COD CHECKOUT ===============*/
+      const cartDrawer = document.getElementById("cart-drawer");
+      const cartBackdrop = document.getElementById("cart-backdrop");
+      const cartView = document.getElementById("cart-view");
+      const checkoutView = document.getElementById("checkout-view");
+      const orderSuccessView = document.getElementById("order-success");
+      const cartDrawerTitle = document.getElementById("cart-drawer-title");
+      const cartItemsEl = document.getElementById("cart-items");
+
+      const showDrawerStep = (step) => {
+        cartView.hidden = step !== "cart";
+        checkoutView.hidden = step !== "checkout";
+        orderSuccessView.hidden = step !== "success";
+        cartDrawerTitle.textContent = step === "checkout" ? "Finaliser la commande" : step === "success" ? "Commande Confirmée" : "Mon Panier";
+      };
+
+      const renderCart = () => {
+        const totals = computeTotals("cod");
+        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totals.afterDiscount);
+        const pct = Math.min(100, (totals.afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
+        document.getElementById("shipping-text").textContent = remaining === 0 && totals.afterDiscount > 0 ? "Livraison gratuite débloquée !" : "Plus que " + formatPrice(remaining) + " pour la livraison gratuite";
+        document.getElementById("shipping-fill").style.width = pct + "%";
+
+        if (!state.cart.length) {
+          cartItemsEl.innerHTML = '<p style="font-size:0.88rem;color:var(--ink-muted);">Votre panier est vide.</p>';
+          document.getElementById("cart-footer").hidden = true;
+          return;
+        }
+        document.getElementById("cart-footer").hidden = false;
+        cartItemsEl.innerHTML = state.cart.map((item, idx) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          if (!p) return "";
+          return `
+            <div class="cart-item">
+              <img src="${p.image}" alt="${p.title}" />
+              <div>
+                <strong style="font-size:0.86rem;">${p.title}</strong>
+                <div style="font-size:0.76rem;color:var(--ink-muted);">${item.color} • Taille ${item.size}</div>
+                <div class="qty-row">
+                  <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="-1">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="1">+</button>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <strong style="font-size:0.86rem;">${formatPrice(p.price * item.qty)}</strong><br/>
+                <button type="button" data-remove-idx="${idx}" style="background:none;border:0;color:var(--ink-muted);font-size:0.74rem;cursor:pointer;">Supprimer</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("cart-subtotal").textContent = formatPrice(totals.subtotal);
+        const dRow = document.getElementById("discount-row");
+        if (totals.discount > 0) {
+          dRow.hidden = false;
+          document.getElementById("discount-label").textContent = state.promo;
+          document.getElementById("cart-discount").textContent = "-" + formatPrice(totals.discount);
+        } else dRow.hidden = true;
+        document.getElementById("cart-shipping").textContent = totals.shipping === 0 ? "Gratuit" : formatPrice(totals.shipping);
+        document.getElementById("cart-total").textContent = formatPrice(totals.total);
+      };
+
+      const openCartDrawer = () => {
+        renderCart();
+        showDrawerStep("cart");
+        cartDrawer.hidden = false;
+        cartBackdrop.hidden = false;
+      };
+      const closeCartDrawer = () => {
+        cartDrawer.hidden = true;
+        cartBackdrop.hidden = true;
+      };
+
+      document.getElementById("cart-btn").addEventListener("click", openCartDrawer);
+      document.getElementById("mobile-order-btn").addEventListener("click", openCartDrawer);
+      document.getElementById("close-cart").addEventListener("click", closeCartDrawer);
+      cartBackdrop.addEventListener("click", closeCartDrawer);
+      document.getElementById("close-after-order").addEventListener("click", closeCartDrawer);
+
+      cartItemsEl.addEventListener("click", (e) => {
+        const rem = e.target.closest("[data-remove-idx]");
+        if (rem) {
+          state.cart.splice(Number(rem.dataset.removeIdx), 1);
+          saveState(); updateBadges(); renderCart(); return;
+        }
+        const qb = e.target.closest("[data-qty-idx]");
+        if (qb) {
+          const idx = Number(qb.dataset.qtyIdx);
+          state.cart[idx].qty += Number(qb.dataset.delta);
+          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+          saveState(); updateBadges(); renderCart();
+        }
+      });
+
+      document.getElementById("promo-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("promo-input").value.trim().toUpperCase();
+        const status = document.getElementById("promo-status");
+        if (code === "FK10") {
+          state.promo = "FK10";
+          status.textContent = "Code FK10 appliqué : -10% sur votre commande.";
+        } else {
+          state.promo = "";
+          status.textContent = "Code invalide. Essayez FK10 (-10%).";
+        }
+        saveState(); updateBadges(); renderCart();
+      });
+
+      const checkoutForm = document.getElementById("checkout-form");
+      const orderAddressInput = document.getElementById("order-address");
+      const orderCityInput = document.getElementById("order-city");
+
+      const syncCheckoutSummary = () => {
+        const method = checkoutForm.querySelector('input[name="deliveryMethod"]:checked').value;
+        const isPickup = method === "pickup";
+        document.getElementById("address-fields").hidden = isPickup;
+        document.getElementById("city-field").hidden = isPickup;
+        orderAddressInput.required = !isPickup;
+        orderCityInput.required = !isPickup;
+        document.getElementById("checkout-total").textContent = formatPrice(computeTotals(method).total);
+      };
+
+      document.getElementById("proceed-checkout").addEventListener("click", () => {
+        syncCheckoutSummary();
+        showDrawerStep("checkout");
+      });
+      document.getElementById("back-to-cart").addEventListener("click", () => showDrawerStep("cart"));
+      checkoutForm.querySelectorAll('input[name="deliveryMethod"]').forEach((r) => r.addEventListener("change", syncCheckoutSummary));
+
+      const formatOrderItemsSummary = (cartItems) =>
+        cartItems.map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          return "• " + (p ? p.title : item.id) + " (" + item.color + ", Taille " + item.size + ") x" + item.qty + (p ? " — " + formatPrice(p.price) : "");
+        }).join("\n");
+
+      const buildWhatsAppOrderUrl = (orderRecord, itemsSummary) => {
+        const cleanNumber = (ORDER_CONFIG.whatsappNumber || "").replace(/\D/g, "");
+        if (!cleanNumber) return "";
+        const deliveryText = orderRecord.method === "pickup" ? "Retrait & paiement en boutique" : "Paiement à la livraison — " + orderRecord.address + ", " + orderRecord.city;
+        const msg = ["Nouvelle commande FK Clothing " + orderRecord.ref, "Client : " + orderRecord.name, "Téléphone : " + orderRecord.phone, "Mode : " + deliveryText, "", "Articles :", itemsSummary, "", "Total à régler : " + formatPrice(orderRecord.total)].join("\n");
+        return "https://wa.me/" + cleanNumber + "?text=" + encodeURIComponent(msg);
+      };
+
+      const sendOrderToChannels = async (orderRecord, itemsSummary) => {
+        const tasks = [];
+        const deliveryLabel = orderRecord.method === "pickup" ? "Retrait en boutique" : "Livraison (" + orderRecord.address + ", " + orderRecord.city + ")";
+        if (ORDER_CONFIG.web3formsKey) {
+          tasks.push(fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: ORDER_CONFIG.web3formsKey,
+              subject: "Nouvelle commande " + orderRecord.ref + " — " + orderRecord.name,
+              from_name: "FK Clothing Boutique",
+              reference: orderRecord.ref,
+              client: orderRecord.name,
+              telephone: orderRecord.phone,
+              mode_livraison: deliveryLabel,
+              articles: itemsSummary,
+              total: formatPrice(orderRecord.total),
+            }),
+          }));
+        }
+        if (ORDER_CONFIG.googleSheetsUrl) {
+          tasks.push(fetch(ORDER_CONFIG.googleSheetsUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              ref: orderRecord.ref,
+              date: orderRecord.date,
+              name: orderRecord.name,
+              phone: orderRecord.phone,
+              method: deliveryLabel,
+              address: orderRecord.address || "",
+              city: orderRecord.city || "",
+              items: itemsSummary,
+              total: formatPrice(orderRecord.total),
+            }),
+          }));
+        }
+        if (tasks.length) await Promise.allSettled(tasks);
+      };
+
+      checkoutForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById("checkout-submit-btn");
+        const method = checkoutForm.querySelector('input[name="deliveryMethod"]:checked').value;
+        const name = document.getElementById("order-name").value.trim();
+        const phone = document.getElementById("order-phone").value.trim();
+        const address = orderAddressInput.value.trim();
+        const city = orderCityInput.value.trim();
+        const totals = computeTotals(method);
+        const ref = "#FK-" + Math.floor(10000 + Math.random() * 89999);
+        const orderRecord = { ref, date: new Date().toISOString(), name, phone, method, address, city, total: totals.total, items: [...state.cart] };
+        const itemsSummary = formatOrderItemsSummary(state.cart);
+        const whatsappUrl = buildWhatsAppOrderUrl(orderRecord, itemsSummary);
+
+        if (whatsappUrl) window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Envoi en cours..."; }
+        try { await sendOrderToChannels(orderRecord, itemsSummary); } finally {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Confirmer ma commande ✓"; }
+        }
+
+        const history = safeParse(safeStorage.get("fk_orders", "[]"), []);
+        history.unshift(orderRecord);
+        safeStorage.set("fk_orders", JSON.stringify(history));
+
+        document.getElementById("order-ref").textContent = ref;
+        document.getElementById("order-success-desc").textContent =
+          method === "pickup"
+            ? "Merci " + name + " ! Vos articles sont réservés en boutique ([Adresse de la boutique]). Aucun paiement en ligne n'a été effectué."
+            : "Merci " + name + " ! Notre livreur vous appellera au " + phone + " avant de livrer. Aucun paiement en ligne n'a été effectué.";
+        document.getElementById("order-success-box").innerHTML =
+          "<strong>Mode :</strong> " + (method === "pickup" ? "Retrait & paiement en boutique" : "Paiement en espèces à la livraison") + "<br/>" +
+          (method === "cod" ? "<strong>Adresse :</strong> " + address + ", " + city + "<br/>" : "") +
+          "<strong>Total à régler à la réception :</strong> " + formatPrice(totals.total);
+
+        const waLink = document.getElementById("order-whatsapp-link");
+        if (whatsappUrl) { waLink.href = whatsappUrl; waLink.hidden = false; } else waLink.hidden = true;
+
+        state.cart = [];
+        state.promo = "";
+        saveState();
+        updateBadges();
+        renderCart();
+        checkoutForm.reset();
+        showDrawerStep("success");
+      });
+
+      /*=============== FAQ ACCORDION & NEWSLETTER ===============*/
+      document.querySelectorAll(".faq-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const panel = item.querySelector(".faq-panel");
+          const isOpen = item.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          panel.hidden = !isOpen;
+        });
+      });
+
+      document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        showToast("Merci ! Code FK10 (-10%) prêt pour votre commande.");
+        e.target.reset();
+      });
+
+      renderProducts();
+      updateBadges();
+    </script>
   </body>
 </html>
