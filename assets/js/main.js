@@ -8,7 +8,7 @@ const ORDER_CONFIG = {
   // 1. Numéro WhatsApp (format international sans "+" ni espaces, ex: "21612345678")
   whatsappNumber: "",
   // 2. Clé d'accès gratuite Web3Forms (https://web3forms.com/) pour recevoir les commandes par e-mail
-  web3formsKey: "",
+  web3formsKey: "c6f0ed01-dbe7-436d-bd9d-d379eb916fa8",
   // 3. URL du Web App Google Apps Script pour enregistrer chaque commande dans Google Sheets
   googleSheetsUrl: "",
 };
