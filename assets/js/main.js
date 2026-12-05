@@ -10,7 +10,8 @@ const ORDER_CONFIG = {
   // 2. Clé d'accès gratuite Web3Forms (https://web3forms.com/) pour recevoir les commandes par e-mail
   web3formsKey: "c6f0ed01-dbe7-436d-bd9d-d379eb916fa8",
   // 3. URL du Web App Google Apps Script pour enregistrer chaque commande dans Google Sheets
-  googleSheetsUrl: "",
+  googleSheetsUrl:
+    "https://script.google.com/macros/s/AKfycbzNpZXbjoJoc3CCtA1CpEeIQ5OoCD9XArEAIF9molCburKJXyFKdeKJ7U1eAuAWowWB/exec",
 };
 
 /*=============== PRODUCT CATALOG DATA ===============*/
