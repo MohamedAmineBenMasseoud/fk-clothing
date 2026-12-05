@@ -6,7 +6,7 @@ const prefersReducedMotion = window.matchMedia(
 // Remplissez vos informations ci-dessous pour recevoir chaque commande sur les 3 canaux en même temps :
 const ORDER_CONFIG = {
   // 1. Numéro WhatsApp (format international sans "+" ni espaces, ex: "21612345678")
-  whatsappNumber: "",
+  whatsappNumber: "21696077084",
   // 2. Clé d'accès gratuite Web3Forms (https://web3forms.com/) pour recevoir les commandes par e-mail
   web3formsKey: "c6f0ed01-dbe7-436d-bd9d-d379eb916fa8",
   // 3. URL du Web App Google Apps Script pour enregistrer chaque commande dans Google Sheets
