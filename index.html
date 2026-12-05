@@ -77,6 +77,9 @@
         --ink-muted: #525252;
         --border: #e5e5e5;
         --sale: #b91c1c;
+        --photo-bg: #f4f4f2;
+        --photo-pad: 12%;
+        --photo-ratio: 4 / 5;
         --font-display: "Archivo", "Inter", system-ui, sans-serif;
         --font-sans: "Inter", system-ui, -apple-system, sans-serif;
         --container: 1320px;
@@ -357,7 +360,7 @@
         text-underline-offset: 4px;
       }
 
-      /*=============== WARDROBE RAIL COMPONENT ===============*/
+      /*=============== STANDARDIZED PHOTO FRAME & HANGER RAIL ===============*/
       .hero {
         background: #ffffff;
         padding: 40px 0 34px;
@@ -393,12 +396,13 @@
 
       .wardrobe-bar {
         position: absolute;
-        top: 18px;
+        top: 16px;
         left: 0;
         right: 0;
         height: 2px;
-        background: linear-gradient(90deg, transparent 0%, #c8c8c6 8%, #8f8f8c 50%, #c8c8c6 92%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, #c8c8c6 6%, #8f8f8c 50%, #c8c8c6 94%, transparent 100%);
         pointer-events: none;
+        z-index: 1;
       }
 
       .wardrobe-rail {
@@ -408,7 +412,7 @@
         overscroll-behavior-x: contain;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
-        padding: 18px 36px 14px;
+        padding: 16px 24px 16px;
         scrollbar-width: none;
         cursor: grab;
         user-select: none;
@@ -424,30 +428,36 @@
         display: none;
       }
 
-      @media (min-width: 960px) {
+      @media (min-width: 768px) {
         .wardrobe-rail {
-          gap: 22px;
-          padding: 18px 48px 18px;
+          gap: 20px;
+          padding: 16px 68px 18px;
         }
       }
 
       .rail-arrow {
+        display: none;
         position: absolute;
-        top: 50%;
+        top: 46%;
         z-index: 6;
         transform: translateY(-50%);
         width: 36px;
         height: 36px;
         border-radius: 9999px;
         border: 1px solid #d4d4d4;
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.96);
         color: #111111;
-        display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      @media (min-width: 768px) {
+        .rail-arrow {
+          display: inline-flex;
+        }
       }
 
       .rail-arrow:hover {
@@ -457,22 +467,22 @@
       }
 
       .rail-arrow--prev {
-        left: 4px;
+        left: 6px;
       }
 
       .rail-arrow--next {
-        right: 4px;
+        right: 6px;
       }
 
       .rail-item {
         position: relative;
-        flex: 0 0 154px;
+        flex: 0 0 162px;
         scroll-snap-align: center;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: 20px 6px 8px;
+        padding: 24px 0 6px;
         background: transparent;
         border: 0;
         cursor: pointer;
@@ -482,65 +492,107 @@
 
       @media (min-width: 768px) {
         .rail-item {
-          flex: 0 0 192px;
+          flex: 0 0 198px;
         }
       }
 
-      /* Hanger hook + wire */
+      /* Hanger hook aligned at top center */
       .rail-item::before {
         content: "";
         position: absolute;
         top: 0;
         left: 50%;
         width: 1px;
-        height: 20px;
+        height: 24px;
         background: #737373;
         transform: translateX(-50%);
+        z-index: 2;
       }
 
       .rail-tag {
-        position: relative;
-        z-index: 2;
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
         display: inline-block;
         padding: 2px 8px;
         background: #ffffff;
         border: 1px solid #d4d4d4;
-        font-size: 0.68rem;
+        font-size: 0.67rem;
         font-weight: 700;
         color: var(--ink);
-        margin-bottom: 6px;
+        white-space: nowrap;
         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       }
 
       .rail-item__garment {
         position: relative;
         width: 100%;
-        height: 175px;
+        aspect-ratio: var(--photo-ratio);
+        background: var(--photo-bg);
+        padding: var(--photo-pad);
         display: flex;
         align-items: center;
         justify-content: center;
+        overflow: hidden;
         transform-origin: top center;
       }
 
-      @media (min-width: 960px) {
-        .rail-item__garment {
-          height: 215px;
-        }
+      .rail-item__garment.is-model {
+        padding: 0;
+      }
+
+      /* Subtle floor ellipse shadow */
+      .rail-item__garment::after {
+        content: "";
+        position: absolute;
+        bottom: 6%;
+        left: 20%;
+        right: 20%;
+        height: 12px;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.14) 0%, transparent 72%);
+        pointer-events: none;
+        z-index: 0;
       }
 
       .rail-item__img {
+        position: relative;
+        z-index: 1;
         width: 100%;
         height: 100%;
         object-fit: contain;
-        filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.09));
+        object-position: center;
+        mix-blend-mode: multiply;
         pointer-events: none;
-        transition: transform 0.28s ease;
+        transition: transform 300ms ease;
+      }
+
+      .rail-item__garment.is-model .rail-item__img {
+        object-fit: cover;
+        object-position: center 20%;
+        mix-blend-mode: normal;
+      }
+
+      .shot-label {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 3;
+        padding: 2px 6px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #404040;
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
 
       .rail-voir {
         position: absolute;
-        bottom: 8px;
+        bottom: 10px;
         left: 50%;
+        z-index: 3;
         transform: translateX(-50%) translateY(6px);
         padding: 4px 12px;
         border-radius: 9999px;
@@ -555,7 +607,7 @@
       }
 
       .rail-item__name {
-        margin-top: 6px;
+        margin-top: 8px;
         font-size: 0.74rem;
         font-weight: 500;
         color: var(--ink-muted);
@@ -568,7 +620,7 @@
       .rail-item:hover,
       .rail-item:focus-visible,
       .rail-item.is-active {
-        transform: translateY(-4px);
+        transform: translateY(-3px);
       }
 
       .rail-item:hover .rail-tag,
@@ -577,6 +629,10 @@
         background: #111111;
         color: #ffffff;
         border-color: #111111;
+      }
+
+      .rail-item:hover .rail-item__img {
+        transform: scale(1.03);
       }
 
       .rail-item:hover .rail-voir,
@@ -593,8 +649,8 @@
 
       @keyframes hangerSway {
         0% { transform: rotate(0deg); }
-        30% { transform: rotate(1.8deg); }
-        65% { transform: rotate(-1.4deg); }
+        30% { transform: rotate(1.6deg); }
+        65% { transform: rotate(-1.2deg); }
         100% { transform: rotate(0deg); }
       }
 
@@ -706,12 +762,12 @@
       }
 
       .cat-card__media {
-        background: var(--surface-soft);
-        aspect-ratio: 4 / 5;
+        background: var(--photo-bg);
+        aspect-ratio: var(--photo-ratio);
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 20px;
+        padding: var(--photo-pad);
         overflow: hidden;
       }
 
@@ -719,11 +775,12 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        transition: transform 0.35s ease;
+        mix-blend-mode: multiply;
+        transition: transform 300ms ease;
       }
 
       .cat-card:hover .cat-card__media img {
-        transform: scale(1.04);
+        transform: scale(1.03);
       }
 
       .cat-card__title {
@@ -773,8 +830,7 @@
         align-items: center;
         gap: 18px;
         padding: 24px;
-        background: var(--surface-soft);
-        border: 1px solid var(--border);
+        background: var(--photo-bg);
       }
 
       .col-card__title {
@@ -793,8 +849,9 @@
 
       .col-card__img {
         width: 100%;
-        aspect-ratio: 4 / 5;
+        aspect-ratio: var(--photo-ratio);
         object-fit: cover;
+        object-position: center 20%;
       }
 
       /*=============== PRODUCTS GRID & FILTERED RAIL ===============*/
@@ -868,13 +925,13 @@
       .products-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px 12px;
+        gap: 18px 12px;
       }
 
       @media (min-width: 768px) {
         .products-grid {
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 24px 18px;
+          gap: 26px 18px;
         }
       }
 
@@ -893,43 +950,83 @@
 
       .product-card__media {
         position: relative;
-        aspect-ratio: 4 / 5;
-        background: #ffffff;
-        border: 1px solid #efefef;
+        aspect-ratio: var(--photo-ratio);
+        background: var(--photo-bg);
+        padding: var(--photo-pad);
         overflow: hidden;
         cursor: pointer;
       }
 
-      .product-card__img {
+      .product-card__media.is-model {
+        padding: 0;
+      }
+
+      /* Subtle ellipse floor shadow under product */
+      .product-card__media::after {
+        content: "";
         position: absolute;
-        inset: 0;
+        bottom: 6%;
+        left: 22%;
+        right: 22%;
+        height: 12px;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.14) 0%, transparent 72%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .product-card__media.is-model::after {
+        display: none;
+      }
+
+      .product-card__img {
+        position: relative;
+        z-index: 1;
         width: 100%;
         height: 100%;
+        object-fit: contain;
+        object-position: center;
+        mix-blend-mode: multiply;
+        transition: transform 300ms ease, opacity 0.25s ease;
+      }
+
+      .product-card__media.is-model .product-card__img {
         object-fit: cover;
-        transition: transform 0.35s ease, opacity 0.28s ease;
+        object-position: center 20%;
+        mix-blend-mode: normal;
       }
 
       .product-card__img--alt {
+        position: absolute;
+        inset: var(--photo-pad);
+        width: calc(100% - (var(--photo-pad) * 2));
+        height: calc(100% - (var(--photo-pad) * 2));
         opacity: 0;
       }
 
+      .product-card__media.is-model .product-card__img--alt {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
       .product-card__media:hover .product-card__img--main {
-        transform: scale(1.04);
+        transform: scale(1.03);
       }
 
       .product-card__media:hover .product-card__img--alt {
         opacity: 1;
+        transform: scale(1.03);
       }
 
       .product-card__badge {
         position: absolute;
         top: 8px;
         left: 8px;
-        z-index: 2;
-        padding: 3px 8px;
+        z-index: 3;
+        padding: 3px 7px;
         background: #111111;
         color: #ffffff;
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         font-weight: 700;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -939,16 +1036,49 @@
         background: var(--sale);
       }
 
+      .product-card__shot {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        z-index: 3;
+        padding: 2px 6px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #404040;
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .product-card__voir {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        z-index: 3;
+        padding: 3px 10px;
+        border-radius: 9999px;
+        background: #111111;
+        color: #ffffff;
+        font-size: 0.66rem;
+        font-weight: 700;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .product-card__media:hover .product-card__voir {
+        opacity: 1;
+      }
+
       .product-card__wish {
         position: absolute;
         top: 8px;
         right: 8px;
-        z-index: 2;
+        z-index: 3;
         width: 30px;
         height: 30px;
         border-radius: 9999px;
-        border: 1px solid #e5e5e5;
-        background: rgba(255, 255, 255, 0.94);
+        border: 0;
+        background: rgba(255, 255, 255, 0.92);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1271,7 +1401,7 @@
         cursor: pointer;
       }
 
-      /*=============== QUICK VIEW SHEET (SIDE PANEL DESKTOP / BOTTOM SHEET MOBILE) ===============*/
+      /*=============== QUICK VIEW SHEET + ZOOM ===============*/
       .qv-backdrop {
         position: fixed;
         inset: 0;
@@ -1310,12 +1440,50 @@
         }
       }
 
+      .qv-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: var(--photo-ratio);
+        background: var(--photo-bg);
+        padding: var(--photo-pad);
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+
+      .qv-stage.is-model {
+        padding: 0;
+      }
+
       .qv-main-img {
         width: 100%;
-        aspect-ratio: 4 / 5;
+        height: 100%;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        cursor: zoom-in;
+        transition: transform 280ms ease;
+      }
+
+      .qv-stage.is-model .qv-main-img {
         object-fit: cover;
-        background: var(--surface-soft);
-        margin-bottom: 10px;
+        object-position: center 20%;
+        mix-blend-mode: normal;
+      }
+
+      .qv-main-img.is-zoomed {
+        transform: scale(1.65);
+        cursor: zoom-out;
+      }
+
+      .qv-zoom-hint {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        padding: 3px 8px;
+        background: rgba(255, 255, 255, 0.9);
+        font-size: 0.64rem;
+        font-weight: 600;
+        color: #404040;
+        pointer-events: none;
       }
 
       .qv-thumbs {
@@ -1327,9 +1495,9 @@
       .qv-thumb {
         width: 58px;
         height: 70px;
-        padding: 0;
+        padding: 4px;
         border: 1.5px solid var(--border);
-        background: var(--surface-soft);
+        background: var(--photo-bg);
         cursor: pointer;
         overflow: hidden;
       }
@@ -1341,7 +1509,8 @@
       .qv-thumb img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
+        mix-blend-mode: multiply;
       }
 
       /*=============== MODALS & CART DRAWER ===============*/
@@ -1635,7 +1804,7 @@
     <header class="site-header" id="site-header">
       <div class="container nav-bar">
         <a href="#home" class="brand" aria-label="FK Clothing Accueil">
-          <img src="assets/img/fk-logo-v2.svg" alt="FK Clothing" class="brand__logo" />
+          <img src="assets/img/fk-logo-v2.svg" alt="FK Clothing" width="28" height="28" class="brand__logo" />
           <span>FK CLOTHING</span>
         </a>
 
@@ -1738,7 +1907,7 @@
           <div class="cat-grid">
             <article class="cat-card">
               <a href="#products" class="cat-card__media" data-filter-target="sweats">
-                <img src="assets/img/new1.png" alt="Sweats et Pulls" loading="lazy" />
+                <img src="assets/img/new1.png" alt="Sweats et Pulls FK Clothing" width="400" height="500" loading="lazy" />
               </a>
               <div>
                 <span class="eyebrow">HIVER</span>
@@ -1749,7 +1918,7 @@
 
             <article class="cat-card">
               <a href="#products" class="cat-card__media" data-filter-target="bas">
-                <img src="assets/img/new2.png" alt="Pantalons et Bas" loading="lazy" />
+                <img src="assets/img/new2.png" alt="Pantalons et Bas FK Clothing" width="400" height="500" loading="lazy" />
               </a>
               <div>
                 <span class="eyebrow">ESSENTIELS</span>
@@ -1760,7 +1929,7 @@
 
             <article class="cat-card">
               <a href="#products" class="cat-card__media" data-filter-target="vestes">
-                <img src="assets/img/new3.png" alt="Manteaux et Vestes" loading="lazy" />
+                <img src="assets/img/new3.png" alt="Manteaux et Vestes FK Clothing" width="400" height="500" loading="lazy" />
               </a>
               <div>
                 <span class="eyebrow">NOUVEAU</span>
@@ -1827,7 +1996,7 @@
                 Voir les articles →
               </a>
             </div>
-            <img src="assets/img/collection1.png" alt="Collection Homme FK Clothing" loading="lazy" class="col-card__img" />
+            <img src="assets/img/collection1.png" alt="Collection Homme FK Clothing" width="400" height="500" loading="lazy" class="col-card__img" />
           </article>
 
           <article class="col-card">
@@ -1841,7 +2010,7 @@
                 Voir les articles →
               </a>
             </div>
-            <img src="assets/img/collection2.png" alt="Collection Femme FK Clothing" loading="lazy" class="col-card__img" />
+            <img src="assets/img/collection2.png" alt="Collection Femme FK Clothing" width="400" height="500" loading="lazy" class="col-card__img" />
           </article>
         </div>
       </section>
@@ -3444,6 +3613,8 @@ const INFO_CONTENT = {
       const FREE_SHIPPING_THRESHOLD = 200;
       const SHIPPING_FEE = 8;
 
+      const isModelShot = (p) => Boolean(p && p.image && p.image.startsWith("assets/img/"));
+
       const formatPrice = (val) => {
         const rounded = Math.round(val * 100) / 100;
         return Number.isInteger(rounded)
@@ -3510,16 +3681,21 @@ const INFO_CONTENT = {
         if (!containerEl) return;
         containerEl.innerHTML = items
           .map(
-            (p, idx) => `
-            <button type="button" class="rail-item ${idx === 0 ? "is-active" : ""}" data-quickview="${p.id}" data-rail-name="${p.title.replace(/"/g, "&quot;")}" data-rail-price="${formatPrice(p.price)}">
-              <span class="rail-tag">${formatPrice(p.price)}</span>
-              <span class="rail-item__garment">
-                <img src="${p.image}" alt="${p.title}" loading="lazy" class="rail-item__img" />
-                <span class="rail-voir" aria-hidden="true">Voir</span>
-              </span>
-              <span class="rail-item__name">${p.title}</span>
-            </button>
-          `
+            (p, idx) => {
+              const model = isModelShot(p);
+              const shotLabel = model ? "Vue sur modèle" : "Produit seul";
+              return `
+                <button type="button" class="rail-item ${idx === 0 ? "is-active" : ""}" data-quickview="${p.id}" data-rail-name="${p.title.replace(/"/g, "&quot;")}" data-rail-price="${formatPrice(p.price)}">
+                  <span class="rail-tag">${formatPrice(p.price)}</span>
+                  <span class="rail-item__garment ${model ? "is-model" : ""}">
+                    <span class="shot-label">${shotLabel}</span>
+                    <img src="${p.image}" alt="${p.title} — ${p.categoryLabel}" width="400" height="500" loading="lazy" class="rail-item__img" />
+                    <span class="rail-voir" aria-hidden="true">Voir</span>
+                  </span>
+                  <span class="rail-item__name">${p.title}</span>
+                </button>
+              `;
+            }
           )
           .join("");
       };
@@ -3634,11 +3810,11 @@ const INFO_CONTENT = {
       const heroItems = [
         PRODUCTS.find((p) => p.id === "pursuit-wool-brown"),
         PRODUCTS.find((p) => p.id === "varsity-lv-mint"),
-        PRODUCTS.find((p) => p.id === "gotland-jacket"),
-        PRODUCTS.find((p) => p.id === "winter-sweat"),
-        PRODUCTS.find((p) => p.id === "classic-long-coat"),
+        PRODUCTS.find((p) => p.id === "pursuit-wool-black"),
+        PRODUCTS.find((p) => p.id === "sherpa-puffer-black"),
         PRODUCTS.find((p) => p.id === "varsity-amiri-brown"),
-        PRODUCTS.find((p) => p.id === "knox-puffer"),
+        PRODUCTS.find((p) => p.id === "tnf-puffer-black"),
+        PRODUCTS.find((p) => p.id === "varsity-offwhite-cream"),
       ].filter(Boolean);
       renderRailItems(heroRailEl, heroItems);
       initWardrobeRail(heroRailEl, true);
@@ -3726,16 +3902,20 @@ const INFO_CONTENT = {
           .map((p) => {
             const isWish = state.wishlist.includes(p.id);
             const activeSize = state.selectedSizes[p.id] || p.sizes[1] || p.sizes[0];
+            const model = isModelShot(p);
+            const shotLabel = model ? "Vue sur modèle" : "Produit seul";
             const badgeClass = p.badgeType === "sale" ? "product-card__badge product-card__badge--sale" : "product-card__badge";
             return `
               <article class="product-card" data-product-id="${p.id}">
-                <div class="product-card__media" data-quickview="${p.id}">
+                <div class="product-card__media ${model ? "is-model" : ""}" data-quickview="${p.id}">
                   ${p.badge ? `<span class="${badgeClass}">${p.badge}</span>` : ""}
                   <button type="button" class="product-card__wish ${isWish ? "is-active" : ""}" data-wish="${p.id}" aria-label="${isWish ? "Retirer des favoris" : "Ajouter aux favoris"}">
                     ${isWish ? "♥" : "♡"}
                   </button>
-                  <img src="${p.image}" alt="${p.title}" loading="lazy" class="product-card__img product-card__img--main" />
-                  ${p.altImage && p.altImage !== p.image ? `<img src="${p.altImage}" alt="${p.title} vue alternative" loading="lazy" class="product-card__img product-card__img--alt" />` : ""}
+                  <img src="${p.image}" alt="${p.title} — ${p.categoryLabel}" width="400" height="500" loading="lazy" class="product-card__img product-card__img--main" />
+                  ${p.altImage && p.altImage !== p.image ? `<img src="${p.altImage}" alt="${p.title} vue alternative" width="400" height="500" loading="lazy" class="product-card__img product-card__img--alt" />` : ""}
+                  <span class="product-card__shot">${shotLabel}</span>
+                  <span class="product-card__voir" aria-hidden="true">Voir</span>
                 </div>
                 <div class="product-card__body">
                   <h3 class="product-card__title" data-quickview="${p.id}">${p.title}</h3>
@@ -3833,7 +4013,7 @@ const INFO_CONTENT = {
         renderProducts();
       };
 
-      /*=============== QUICK VIEW SHEET + FOCUS TRAP ===============*/
+      /*=============== QUICK VIEW SHEET + ZOOM + FOCUS TRAP ===============*/
       const qvSheet = document.getElementById("product-modal");
       const qvBackdrop = document.getElementById("qv-backdrop");
       const qvCloseBtn = document.getElementById("qv-close-btn");
@@ -3882,17 +4062,21 @@ const INFO_CONTENT = {
         let selectedSize = state.selectedSizes[p.id] || p.sizes[1] || p.sizes[0];
         let selectedColor = p.colors[0].name;
         let selectedQty = 1;
+        const model = isModelShot(p);
         const thumbs = [p.image];
         if (p.altImage && p.altImage !== p.image) thumbs.push(p.altImage);
 
         box.innerHTML = `
-          <img src="${thumbs[0]}" alt="${p.title}" class="qv-main-img" id="qv-main-img" />
+          <div class="qv-stage ${model ? "is-model" : ""}">
+            <img src="${thumbs[0]}" alt="${p.title}" width="400" height="500" class="qv-main-img" id="qv-main-img" />
+            <span class="qv-zoom-hint">Cliquer pour zoomer</span>
+          </div>
           ${thumbs.length > 1 ? `
             <div class="qv-thumbs" id="qv-thumbs">
-              ${thumbs.map((src, i) => `<button type="button" class="qv-thumb ${i === 0 ? "is-active" : ""}" data-thumb-src="${src}" aria-label="Vue ${i + 1}"><img src="${src}" alt="" /></button>`).join("")}
+              ${thumbs.map((src, i) => `<button type="button" class="qv-thumb ${i === 0 ? "is-active" : ""}" data-thumb-src="${src}" aria-label="Vue ${i + 1}"><img src="${src}" alt="" width="58" height="70" /></button>`).join("")}
             </div>
           ` : ""}
-          <span class="eyebrow">${p.categoryLabel}</span>
+          <span class="eyebrow">${p.categoryLabel} • ${model ? "Vue sur modèle" : "Produit seul"}</span>
           <h4 style="margin: 4px 0 8px; font-family: var(--font-display); font-size: 1.2rem;">${p.title}</h4>
           <div class="product-card__prices" style="margin-bottom: 12px;">
             <span class="product-card__price" style="font-size: 1.15rem;">${formatPrice(p.price)}</span>
@@ -3921,9 +4105,17 @@ const INFO_CONTENT = {
         `;
 
         const mainImg = document.getElementById("qv-main-img");
+        if (mainImg) {
+          mainImg.addEventListener("click", () => {
+            mainImg.classList.toggle("is-zoomed");
+          });
+        }
         box.querySelectorAll("[data-thumb-src]").forEach((t) => {
           t.addEventListener("click", () => {
-            if (mainImg) mainImg.src = t.dataset.thumbSrc;
+            if (mainImg) {
+              mainImg.src = t.dataset.thumbSrc;
+              mainImg.classList.remove("is-zoomed");
+            }
             box.querySelectorAll("[data-thumb-src]").forEach((x) => x.classList.remove("is-active"));
             t.classList.add("is-active");
           });
@@ -4019,7 +4211,7 @@ const INFO_CONTENT = {
         const term = (q || "").trim().toLowerCase();
         const matches = PRODUCTS.filter((p) => p.title.toLowerCase().includes(term) || p.categoryLabel.toLowerCase().includes(term)).slice(0, 12);
         searchResults.innerHTML = matches.length
-          ? matches.map((p) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" alt="" style="width:44px;height:52px;object-fit:cover;"/><div><strong style="font-size:0.84rem;">${p.title}</strong><div style="font-size:0.76rem;color:var(--ink-muted);">${formatPrice(p.price)}</div></div></div><button type="button" class="btn-dark" data-sv="${p.id}">Voir</button></div>`).join("")
+          ? matches.map((p) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" alt="" width="44" height="52" style="width:44px;height:52px;object-fit:contain;background:var(--photo-bg);"/><div><strong style="font-size:0.84rem;">${p.title}</strong><div style="font-size:0.76rem;color:var(--ink-muted);">${formatPrice(p.price)}</div></div></div><button type="button" class="btn-dark" data-sv="${p.id}">Voir</button></div>`).join("")
           : '<p style="font-size:0.84rem;color:var(--ink-muted);">Aucun article trouvé.</p>';
       };
       if (searchBtn) searchBtn.addEventListener("click", () => { renderSearch(""); openModal("search-modal"); searchInput.focus(); });
@@ -4034,7 +4226,7 @@ const INFO_CONTENT = {
       const renderWishlist = () => {
         const items = state.wishlist.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
         wishlistList.innerHTML = items.length
-          ? items.map((p) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" alt="" style="width:44px;height:52px;object-fit:cover;"/><div><strong style="font-size:0.84rem;">${p.title}</strong><div style="font-size:0.76rem;color:var(--ink-muted);">${formatPrice(p.price)}</div></div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-dark" data-wa="${p.id}">+ Panier</button><button type="button" class="close-btn" data-wr="${p.id}">✕</button></div></div>`).join("")
+          ? items.map((p) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.image}" alt="" width="44" height="52" style="width:44px;height:52px;object-fit:contain;background:var(--photo-bg);"/><div><strong style="font-size:0.84rem;">${p.title}</strong><div style="font-size:0.76rem;color:var(--ink-muted);">${formatPrice(p.price)}</div></div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-dark" data-wa="${p.id}">+ Panier</button><button type="button" class="close-btn" data-wr="${p.id}">✕</button></div></div>`).join("")
           : '<p style="font-size:0.84rem;color:var(--ink-muted);">Votre liste de favoris est vide.</p>';
       };
       if (wishlistBtn) wishlistBtn.addEventListener("click", () => { renderWishlist(); openModal("wishlist-modal"); });
@@ -4099,7 +4291,7 @@ const INFO_CONTENT = {
           if (!p) return "";
           return `
             <div class="cart-item">
-              <img src="${p.image}" alt="${p.title}" />
+              <img src="${p.image}" alt="${p.title}" width="60" height="74" style="object-fit:contain;background:var(--photo-bg);" />
               <div>
                 <strong style="font-size:0.84rem;">${p.title}</strong>
                 <div style="font-size:0.76rem;color:var(--ink-muted);">${item.color} • Taille ${item.size}</div>
