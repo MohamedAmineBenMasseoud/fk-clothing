@@ -737,27 +737,34 @@
       .wardrobe-shell {
         position: relative;
         width: 100%;
+        min-width: 0;
+        max-width: 100%;
       }
 
       .wardrobe-bar {
         position: absolute;
-        top: 16px;
+        top: 14px;
         left: 0;
         right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, transparent 0%, #c8c8c6 6%, #8f8f8c 50%, #c8c8c6 94%, transparent 100%);
+        height: 4px;
+        border-radius: 9999px;
+        background: linear-gradient(180deg, #747474 0%, #efefef 38%, #9e9e9e 72%, #5c5c5c 100%);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         pointer-events: none;
         z-index: 1;
       }
 
       .wardrobe-rail {
         display: flex;
+        align-items: flex-start;
         gap: 14px;
+        width: 100%;
+        max-width: 100%;
         overflow-x: auto;
         overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
+        scroll-snap-type: x proximity;
         scroll-behavior: smooth;
-        padding: 16px 24px 16px;
+        padding: 15px 40px 14px;
         scrollbar-width: none;
         cursor: grab;
         user-select: none;
@@ -775,22 +782,24 @@
 
       @media (min-width: 768px) {
         .wardrobe-rail {
-          gap: 20px;
-          padding: 16px 68px 18px;
+          gap: 22px;
+          padding: 15px 60px 18px;
         }
       }
 
       .rail-arrow {
-        display: none;
+        display: inline-flex;
         position: absolute;
         top: 46%;
-        z-index: 6;
+        z-index: 8;
         transform: translateY(-50%);
-        width: 36px;
-        height: 36px;
+        width: 30px;
+        height: 30px;
         border-radius: 9999px;
         border: 1px solid #d4d4d4;
-        background: rgba(255, 255, 255, 0.96);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
         color: #111111;
         align-items: center;
         justify-content: center;
@@ -801,7 +810,8 @@
 
       @media (min-width: 768px) {
         .rail-arrow {
-          display: inline-flex;
+          width: 36px;
+          height: 36px;
         }
       }
 
@@ -827,78 +837,89 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: 24px 0 6px;
+        padding: 28px 0 6px;
         background: transparent;
         border: 0;
         cursor: pointer;
         transform-origin: top center;
-        transition: transform 0.28s ease;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .rail-item.is-cutout {
+        flex: 0 0 154px;
+        padding: 0 0 6px;
       }
 
       @media (min-width: 768px) {
         .rail-item {
-          flex: 0 0 198px;
+          flex: 0 0 192px;
+        }
+        .rail-item.is-cutout {
+          flex: 0 0 184px;
         }
       }
 
-      /* Hanger hook aligned at top center */
-      .rail-item::before {
-        content: "";
+      .rail-hook-svg {
         position: absolute;
-        top: 0;
+        top: -2px;
         left: 50%;
-        width: 1px;
-        height: 24px;
-        background: #737373;
+        width: 24px;
+        height: 32px;
         transform: translateX(-50%);
         z-index: 2;
+        pointer-events: none;
+        color: #525252;
       }
 
       .rail-tag {
         position: absolute;
-        top: 8px;
+        top: 18px;
         left: 50%;
         transform: translateX(-50%);
-        z-index: 3;
+        z-index: 4;
         display: inline-block;
-        padding: 2px 8px;
-        background: #ffffff;
+        padding: 2px 7px;
+        background: rgba(255, 255, 255, 0.96);
         border: 1px solid #d4d4d4;
-        font-size: 0.67rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        font-size: 0.64rem;
         font-weight: 700;
         color: var(--ink);
         white-space: nowrap;
         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       }
 
+      .rail-item.is-cutout .rail-tag {
+        top: 22px;
+      }
+
       .rail-item__garment {
         position: relative;
         width: 100%;
-        aspect-ratio: var(--photo-ratio);
-        background: var(--photo-bg);
-        padding: var(--photo-pad);
+        aspect-ratio: 4 / 3;
+        border-radius: 12px;
+        background: #f5f5f4;
         display: flex;
         align-items: center;
         justify-content: center;
         overflow: hidden;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
         transform-origin: top center;
       }
 
-      .rail-item__garment.is-model {
-        padding: 0;
+      .rail-item.is-cutout .rail-item__garment {
+        aspect-ratio: auto;
+        height: 205px;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
       }
 
-      /* Subtle floor ellipse shadow */
-      .rail-item__garment::after {
-        content: "";
-        position: absolute;
-        bottom: 6%;
-        left: 20%;
-        right: 20%;
-        height: 12px;
-        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.14) 0%, transparent 72%);
-        pointer-events: none;
-        z-index: 0;
+      @media (min-width: 768px) {
+        .rail-item.is-cutout .rail-item__garment {
+          height: 245px;
+        }
       }
 
       .rail-item__img {
@@ -906,58 +927,26 @@
         z-index: 1;
         width: 100%;
         height: 100%;
-        object-fit: contain;
-        object-position: center;
-        mix-blend-mode: multiply;
-        pointer-events: none;
-        transition: transform 300ms ease;
-      }
-
-      .rail-item__garment.is-model .rail-item__img {
         object-fit: cover;
-        object-position: center 20%;
-        mix-blend-mode: normal;
-      }
-
-      .shot-label {
-        position: absolute;
-        top: 8px;
-        left: 8px;
-        z-index: 3;
-        padding: 2px 6px;
-        background: rgba(255, 255, 255, 0.9);
-        color: #404040;
-        font-size: 0.58rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      .rail-voir {
-        position: absolute;
-        bottom: 10px;
-        left: 50%;
-        z-index: 3;
-        transform: translateX(-50%) translateY(6px);
-        padding: 4px 12px;
-        border-radius: 9999px;
-        background: #111111;
-        color: #ffffff;
-        font-size: 0.7rem;
-        font-weight: 700;
-        opacity: 0;
-        transition: opacity 0.2s ease, transform 0.2s ease;
+        object-position: center;
         pointer-events: none;
-        white-space: nowrap;
+        transition: transform 300ms ease, filter 280ms ease;
+      }
+
+      .rail-item.is-cutout .rail-item__img {
+        object-fit: contain;
+        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.1));
       }
 
       .rail-item__name {
-        margin-top: 8px;
+        margin-top: 9px;
         font-size: 0.74rem;
         font-weight: 500;
+        line-height: 1.3;
+        min-height: 2.6em;
         color: var(--ink-muted);
         display: -webkit-box;
-        -webkit-line-clamp: 1;
+        -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
@@ -977,14 +966,11 @@
       }
 
       .rail-item:hover .rail-item__img {
-        transform: scale(1.03);
+        transform: scale(1.04);
       }
 
-      .rail-item:hover .rail-voir,
-      .rail-item:focus-visible .rail-voir,
-      .rail-item.is-active .rail-voir {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
+      .rail-item.is-cutout:hover .rail-item__img {
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.15));
       }
 
       .rail-item:hover .rail-item__garment,
@@ -1129,25 +1115,30 @@
       }
 
       .cat-card__media {
-        background: var(--photo-bg);
-        aspect-ratio: var(--photo-ratio);
+        background: #f4f4f2;
+        aspect-ratio: 4 / 3;
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: var(--photo-pad);
         overflow: hidden;
       }
 
       .cat-card__media img {
         width: 100%;
         height: 100%;
-        object-fit: contain;
-        mix-blend-mode: multiply;
+        object-fit: cover;
         transition: transform 300ms ease;
       }
 
+      .cat-card__media img.is-cutout-img {
+        object-fit: contain;
+        padding: 6%;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.1));
+      }
+
       .cat-card:hover .cat-card__media img {
-        transform: scale(1.03);
+        transform: scale(1.04);
       }
 
       .cat-card__title {
@@ -1159,14 +1150,20 @@
 
       .cat-wardrobes {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 34px;
+      }
+
+      .cat-wardrobes > * {
+        min-width: 0;
       }
 
       .cat-wardrobe__head {
         display: flex;
-        align-items: baseline;
+        flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 6px 10px;
         margin-bottom: 10px;
       }
 
@@ -1175,6 +1172,33 @@
         font-family: var(--font-display);
         font-size: 1.05rem;
         font-weight: 800;
+      }
+
+      .cat-wardrobe__actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .mobile-swipe-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        background: #f5f5f5;
+        border: 1px solid #e5e5e5;
+        color: #525252;
+        font-size: 0.65rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      @media (min-width: 768px) {
+        .mobile-swipe-tag {
+          display: none;
+        }
       }
 
       /*=============== COLLECTION SPLIT ===============*/
@@ -1197,7 +1221,8 @@
         align-items: center;
         gap: 18px;
         padding: 24px;
-        background: var(--photo-bg);
+        border-radius: 14px;
+        background: #f5f5f4;
       }
 
       .col-card__title {
@@ -1216,9 +1241,15 @@
 
       .col-card__img {
         width: 100%;
-        aspect-ratio: var(--photo-ratio);
+        aspect-ratio: 4 / 3;
+        border-radius: 10px;
         object-fit: cover;
-        object-position: center 20%;
+        object-position: center;
+      }
+
+      .col-card__img.is-cutout-img {
+        object-fit: contain;
+        filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.12));
       }
 
       /*=============== PRODUCTS GRID & FILTERED RAIL ===============*/
@@ -1317,32 +1348,16 @@
 
       .product-card__media {
         position: relative;
-        aspect-ratio: var(--photo-ratio);
-        background: var(--photo-bg);
-        padding: var(--photo-pad);
+        aspect-ratio: 1 / 1;
+        border-radius: 10px;
+        background: #f5f5f4;
+        padding: 0;
         overflow: hidden;
         cursor: pointer;
       }
 
-      .product-card__media.is-model {
-        padding: 0;
-      }
-
-      /* Subtle ellipse floor shadow under product */
-      .product-card__media::after {
-        content: "";
-        position: absolute;
-        bottom: 6%;
-        left: 22%;
-        right: 22%;
-        height: 12px;
-        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.14) 0%, transparent 72%);
-        pointer-events: none;
-        z-index: 0;
-      }
-
-      .product-card__media.is-model::after {
-        display: none;
+      .product-card__media.is-cutout {
+        padding: 7%;
       }
 
       .product-card__img {
@@ -1350,31 +1365,24 @@
         z-index: 1;
         width: 100%;
         height: 100%;
-        object-fit: contain;
+        object-fit: cover;
         object-position: center;
-        mix-blend-mode: multiply;
         transition: transform 300ms ease, opacity 0.25s ease;
       }
 
-      .product-card__media.is-model .product-card__img {
-        object-fit: cover;
-        object-position: center 20%;
-        mix-blend-mode: normal;
+      .product-card__media.is-cutout .product-card__img--main {
+        object-fit: contain;
+        filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.1));
       }
 
       .product-card__img--alt {
         position: absolute;
-        inset: var(--photo-pad);
-        z-index: 2;
-        width: calc(100% - (var(--photo-pad) * 2));
-        height: calc(100% - (var(--photo-pad) * 2));
-        opacity: 0;
-      }
-
-      .product-card__media.is-model .product-card__img--alt {
         inset: 0;
+        z-index: 2;
         width: 100%;
         height: 100%;
+        object-fit: cover;
+        opacity: 0;
       }
 
       .product-card__media:hover .product-card__img--main {
@@ -2180,18 +2188,18 @@
 
       .scroll-up-btn {
         position: fixed;
-        right: 16px;
-        bottom: calc(80px + env(safe-area-inset-bottom));
+        right: 12px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
         z-index: 45;
-        width: 42px;
-        height: 42px;
+        width: 36px;
+        height: 36px;
         border-radius: 9999px;
         border: 1px solid var(--border);
         background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         color: #111111;
-        font-size: 1rem;
+        font-size: 0.95rem;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
@@ -2208,6 +2216,9 @@
         .scroll-up-btn {
           right: 24px;
           bottom: 24px;
+          width: 42px;
+          height: 42px;
+          font-size: 1rem;
         }
       }
 
@@ -2533,7 +2544,7 @@
           <div class="cat-grid">
             <article class="cat-card reveal reveal--scale">
               <a href="#products" class="cat-card__media" data-filter-target="vestes">
-                <img src="THE PURSUIT/901ddd04-71fe-4a25-a805-9ce2eaa74ca1.webp" alt="Manteaux et Vestes FK Clothing" width="400" height="500" loading="lazy" />
+                <img src="assets/img/rail/front-pursuit-wool-brown.png" alt="Manteaux et Vestes FK Clothing" width="400" height="300" loading="lazy" class="is-cutout-img" />
               </a>
               <div>
                 <span class="eyebrow">HIVER</span>
@@ -2544,7 +2555,7 @@
 
             <article class="cat-card reveal reveal--scale">
               <a href="#products" class="cat-card__media" data-filter-target="sacoches">
-                <img src="bags/050adf9f-ab30-4559-9932-da1359b0a12d.webp" alt="Sacoches et Portefeuilles FK Clothing" width="400" height="500" loading="lazy" />
+                <img src="bags/050adf9f-ab30-4559-9932-da1359b0a12d.webp" alt="Sacoches et Portefeuilles FK Clothing" width="400" height="300" loading="lazy" />
               </a>
               <div>
                 <span class="eyebrow">ESSENTIELS</span>
@@ -2555,7 +2566,7 @@
 
             <article class="cat-card reveal reveal--scale">
               <a href="#products" class="cat-card__media" data-filter-target="bonnets">
-                <img src="bonnets/119c5a34-8625-4c47-98e7-43f41a50a3ab.webp" alt="Bonnets FK Clothing" width="400" height="500" loading="lazy" />
+                <img src="bonnets/119c5a34-8625-4c47-98e7-43f41a50a3ab.webp" alt="Bonnets FK Clothing" width="400" height="300" loading="lazy" />
               </a>
               <div>
                 <span class="eyebrow">NOUVEAU</span>
@@ -2569,7 +2580,10 @@
             <div class="reveal">
               <div class="cat-wardrobe__head">
                 <h3 class="cat-wardrobe__title">Portant Vestes &amp; Manteaux</h3>
-                <a href="#products" class="underline-link" data-filter-target="vestes">Tout voir →</a>
+                <div class="cat-wardrobe__actions">
+                  <span class="mobile-swipe-tag" aria-hidden="true">‹ Glisser ›</span>
+                  <a href="#products" class="underline-link" data-filter-target="vestes">Tout voir →</a>
+                </div>
               </div>
               <div class="wardrobe-shell">
                 <div class="wardrobe-bar" aria-hidden="true"></div>
@@ -2582,7 +2596,10 @@
             <div class="reveal">
               <div class="cat-wardrobe__head">
                 <h3 class="cat-wardrobe__title">Portant Sacoches &amp; Portefeuilles</h3>
-                <a href="#products" class="underline-link" data-filter-target="sacoches">Tout voir →</a>
+                <div class="cat-wardrobe__actions">
+                  <span class="mobile-swipe-tag" aria-hidden="true">‹ Glisser ›</span>
+                  <a href="#products" class="underline-link" data-filter-target="sacoches">Tout voir →</a>
+                </div>
               </div>
               <div class="wardrobe-shell">
                 <div class="wardrobe-bar" aria-hidden="true"></div>
@@ -2595,7 +2612,10 @@
             <div class="reveal">
               <div class="cat-wardrobe__head">
                 <h3 class="cat-wardrobe__title">Portant Bonnets</h3>
-                <a href="#products" class="underline-link" data-filter-target="bonnets">Tout voir →</a>
+                <div class="cat-wardrobe__actions">
+                  <span class="mobile-swipe-tag" aria-hidden="true">‹ Glisser ›</span>
+                  <a href="#products" class="underline-link" data-filter-target="bonnets">Tout voir →</a>
+                </div>
               </div>
               <div class="wardrobe-shell">
                 <div class="wardrobe-bar" aria-hidden="true"></div>
@@ -2622,7 +2642,7 @@
                 Voir les articles →
               </a>
             </div>
-            <img src="THE PURSUIT/bb2d5ebe-0c1c-45b5-a90a-f291e2662bed.webp" alt="Collection Homme FK Clothing" width="400" height="500" loading="lazy" class="col-card__img" />
+            <img src="assets/img/rail/front-pursuit-wool-black.png" alt="Collection Homme FK Clothing" width="400" height="300" loading="lazy" class="col-card__img is-cutout-img" />
           </article>
 
           <article class="col-card reveal reveal--scale">
@@ -4132,26 +4152,42 @@ const INFO_CONTENT = {
       const railCaptionName = document.getElementById("rail-caption-name");
       const railCaptionPrice = document.getElementById("rail-caption-price");
 
+      const RAIL_CUTOUT_MAP = {
+        "pursuit-wool-brown": "assets/img/rail/front-pursuit-wool-brown.png",
+        "pursuit-wool-black": "assets/img/rail/front-pursuit-wool-black.png",
+        "pursuit-wool-ecru": "assets/img/rail/front-pursuit-wool-ecru.png",
+        "sherpa-puffer-black": "assets/img/rail/front-sherpa-puffer-black.png",
+        "sherpa-puffer-speckled": "assets/img/rail/front-sherpa-puffer-speckled.png",
+        "tnf-puffer-black": "assets/img/rail/front-tnf-puffer-black.png",
+        "light-hooded-puffer-black": "assets/img/rail/front-light-hooded-puffer-black.png",
+        "varsity-lv-mint": "assets/img/rail/front-varsity-lv-mint.png",
+        "varsity-lv-red": "assets/img/rail/front-varsity-lv-red.png",
+        "varsity-lv-black": "assets/img/rail/front-varsity-lv-black.png",
+        "varsity-amiri-brown": "assets/img/rail/front-varsity-amiri-brown.png",
+        "varsity-amiri-black": "assets/img/rail/front-varsity-amiri-black.png",
+        "varsity-offwhite-cream": "assets/img/rail/front-varsity-offwhite-cream.png",
+        "varsity-hestar-red-black": "assets/img/rail/front-varsity-hestar-red-black.png",
+      };
+
       const renderRailItems = (containerEl, items) => {
         if (!containerEl) return;
+        const hookSvg = `<svg class="rail-hook-svg" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2c2.5 0 4.5 1.8 4.5 4.2 0 2.1-1.6 3.5-3.4 4.3-.7.3-1.1.9-1.1 1.7V30"/></svg>`;
         containerEl.innerHTML = items
-          .map(
-            (p, idx) => {
-              const model = isModelShot(p);
-              const shotLabel = model ? "Vue sur modèle" : "Produit seul";
-              return `
-                <button type="button" class="rail-item ${idx === 0 ? "is-active" : ""}" data-quickview="${p.id}" data-rail-name="${p.title.replace(/"/g, "&quot;")}" data-rail-price="${formatPrice(p.price)}">
-                  <span class="rail-tag">${formatPrice(p.price)}</span>
-                  <span class="rail-item__garment ${model ? "is-model" : ""}">
-                    <span class="shot-label">${shotLabel}</span>
-                    <img src="${p.image}" alt="${p.title} — ${p.categoryLabel}" width="400" height="500" loading="lazy" class="rail-item__img" />
-                    <span class="rail-voir" aria-hidden="true">Voir</span>
-                  </span>
-                  <span class="rail-item__name">${p.title}</span>
-                </button>
-              `;
-            }
-          )
+          .map((p) => {
+            const cutoutSrc = RAIL_CUTOUT_MAP[p.id];
+            const imgSrc = cutoutSrc || p.image;
+            const safeTitle = p.title.replace(/"/g, "&quot;");
+            return `
+              <button type="button" class="rail-item ${cutoutSrc ? "is-cutout" : ""}" data-quickview="${p.id}" data-rail-name="${safeTitle}" data-rail-price="${formatPrice(p.price)}" aria-label="${safeTitle} — ${formatPrice(p.price)}">
+                ${cutoutSrc ? "" : hookSvg}
+                <span class="rail-tag">${formatPrice(p.price)}</span>
+                <span class="rail-item__garment">
+                  <img src="${imgSrc}" alt="${safeTitle} — ${p.categoryLabel}" width="400" height="400" loading="lazy" class="rail-item__img" />
+                </span>
+                <span class="rail-item__name">${p.title}</span>
+              </button>
+            `;
+          })
           .join("");
       };
 
@@ -4630,21 +4666,19 @@ const INFO_CONTENT = {
           .map((p) => {
             const isWish = state.wishlist.includes(p.id);
             const activeSize = state.selectedSizes[p.id] || p.sizes[1] || p.sizes[0];
-            const model = isModelShot(p);
+            const cutoutSrc = RAIL_CUTOUT_MAP[p.id];
+            const imgSrc = cutoutSrc || p.image;
             const hasAlt = Boolean(p.altImage && p.altImage !== p.image);
-            const shotLabel = model ? "Vue sur modèle" : "Produit seul";
             const badgeClass = p.badgeType === "sale" ? "product-card__badge product-card__badge--sale" : "product-card__badge";
             return `
               <article class="product-card reveal reveal--scale" data-product-id="${p.id}">
-                <div class="product-card__media ${model ? "is-model" : ""} ${hasAlt ? "has-alt" : ""}" data-quickview="${p.id}">
+                <div class="product-card__media ${cutoutSrc ? "is-cutout" : ""} ${hasAlt ? "has-alt" : ""}" data-quickview="${p.id}">
                   ${p.badge ? `<span class="${badgeClass}">${p.badge}</span>` : ""}
                   <button type="button" class="product-card__wish ${isWish ? "is-active" : ""}" data-wish="${p.id}" aria-label="${isWish ? "Retirer des favoris" : "Ajouter aux favoris"}">
                     ${isWish ? "♥" : "♡"}
                   </button>
-                  <img src="${p.image}" alt="${p.title} — ${p.categoryLabel}" width="400" height="500" loading="lazy" class="product-card__img product-card__img--main" />
-                  ${hasAlt ? `<img src="${p.altImage}" alt="${p.title} vue alternative" width="400" height="500" loading="lazy" class="product-card__img product-card__img--alt" />` : ""}
-                  <span class="product-card__shot">${shotLabel}</span>
-                  <span class="product-card__voir" aria-hidden="true">Voir</span>
+                  <img src="${imgSrc}" alt="${p.title} — ${p.categoryLabel}" width="400" height="400" loading="lazy" class="product-card__img product-card__img--main" />
+                  ${hasAlt ? `<img src="${p.altImage}" alt="${p.title} vue alternative" width="400" height="400" loading="lazy" class="product-card__img product-card__img--alt" />` : ""}
                 </div>
                 <div class="product-card__body">
                   <h3 class="product-card__title" data-quickview="${p.id}">${p.title}</h3>
