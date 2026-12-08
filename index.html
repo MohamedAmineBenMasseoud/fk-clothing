@@ -2675,13 +2675,15 @@
               <button type="button" class="filter-btn" data-filter="homme">Hommes</button>
               <button type="button" class="filter-btn" data-filter="femme">Femmes</button>
               <button type="button" class="filter-btn" data-filter="vestes">Vestes</button>
+              <button type="button" class="filter-btn" data-filter="pantalons">Pantalons</button>
+              <button type="button" class="filter-btn" data-filter="chaussures">Chaussures</button>
               <button type="button" class="filter-btn" data-filter="sacoches">Sacoches</button>
               <button type="button" class="filter-btn" data-filter="portefeuilles">Portefeuilles</button>
               <button type="button" class="filter-btn" data-filter="bonnets">Bonnets</button>
             </div>
 
             <div class="catalog-meta">
-              <span class="catalog-count" id="products-count">52 articles</span>
+              <span class="catalog-count" id="products-count">105 articles</span>
               <select id="products-sort" class="catalog-sort" aria-label="Trier les produits">
                 <option value="featured">Trier : Populaires</option>
                 <option value="price-asc">Prix : Croissant</option>
@@ -4033,6 +4035,1518 @@ const PRODUCTS = [
     colors: [{ name: "Bleu acier", hex: "#406187" }],
     description:
       "Bonnet docker bleu acier avec revers structuré, sangle arrière réglable et logo Adidas.",
+  },
+  /* === NOUVEAUX PRODUITS (IMAGES TEMPORAIRES) === */
+  {
+    "id": "varsity-lv-blue",
+    "title": "Veste Universitaire LV Bleu & Blanc",
+    "price": 369,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/varsity-lv-blue.webp",
+    "altImage": "assets/img/studio/varsity-lv-blue.webp",
+    "rating": "4.9",
+    "reviewsCount": 28,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Bleu Royal & Blanc",
+        "hex": "#1d4ed8"
+      }
+    ],
+    "description": "Veste universitaire bleu royal avec manches blanches contrastées, broderies et patchs bouclés signature."
+  },
+  {
+    "id": "velour-hoodie-silver",
+    "title": "Veste Velours Frappé Argenté à Capuche",
+    "price": 219,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/velour-hoodie-silver.webp",
+    "altImage": "assets/img/studio/velour-hoodie-silver.webp",
+    "rating": "4.8",
+    "reviewsCount": 16,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Argenté",
+        "hex": "#cbd5e1"
+      }
+    ],
+    "description": "Veste zippée à capuche en velours frappé effet métallisé argenté, coupe streetwear confortable."
+  },
+  {
+    "id": "velour-hoodie-black",
+    "title": "Veste Velours Frappé Noir à Capuche",
+    "price": 219,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/velour-hoodie-black.webp",
+    "altImage": "assets/img/studio/velour-hoodie-black.webp",
+    "rating": "4.8",
+    "reviewsCount": 19,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Noir",
+        "hex": "#171717"
+      }
+    ],
+    "description": "Veste zippée à capuche en velours frappé noir texturé avec fermeture éclair intégrale."
+  },
+  {
+    "id": "velour-hoodie-champagne",
+    "title": "Veste Velours Frappé Champagne à Capuche",
+    "price": 219,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/velour-hoodie-champagne.webp",
+    "altImage": "assets/img/studio/velour-hoodie-champagne.webp",
+    "rating": "4.8",
+    "reviewsCount": 14,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#d6c3a5"
+      }
+    ],
+    "description": "Veste zippée à capuche en velours frappé teinte champagne doré, finitions côtelées."
+  },
+  {
+    "id": "bomber-si-grey",
+    "title": "Bomber Stone Island Gris Perle",
+    "price": 269,
+    "oldPrice": 319,
+    "gender": "homme",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "-16%",
+    "badgeType": "sale",
+    "image": "assets/img/studio/bomber-si-grey.webp",
+    "altImage": "assets/img/studio/bomber-si-grey.webp",
+    "rating": "4.9",
+    "reviewsCount": 24,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Gris perle",
+        "hex": "#9ca3af"
+      }
+    ],
+    "description": "Bomber en nylon technique déperlant gris perle avec broderie ton sur ton et tirette siglée."
+  },
+  {
+    "id": "bomber-si-sage",
+    "title": "Bomber Stone Island Vert Sauge",
+    "price": 269,
+    "oldPrice": null,
+    "gender": "homme",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/bomber-si-sage.webp",
+    "altImage": "assets/img/studio/bomber-si-sage.webp",
+    "rating": "4.9",
+    "reviewsCount": 21,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Vert sauge",
+        "hex": "#7c8b75"
+      }
+    ],
+    "description": "Bomber en toile technique vert sauge, col montant et broderie poitrine ton sur ton."
+  },
+  {
+    "id": "liner-quilted-black",
+    "title": "Doudoune Légère Matelassée Sans Col Noire",
+    "price": 199,
+    "oldPrice": null,
+    "gender": "homme",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/liner-quilted-black.webp",
+    "altImage": "assets/img/studio/liner-quilted-black.webp",
+    "rating": "4.7",
+    "reviewsCount": 15,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Noir",
+        "hex": "#1a1a1a"
+      }
+    ],
+    "description": "Veste matelassée légère coupe bomber sans col, idéale en superposition urbaine."
+  },
+  {
+    "id": "sherpa-swd-ecru",
+    "title": "Veste Polaire Sherpa Écru \"SWD\"",
+    "price": 239,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sherpa-swd-ecru.webp",
+    "altImage": "assets/img/studio/sherpa-swd-ecru.webp",
+    "rating": "4.9",
+    "reviewsCount": 23,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Écru",
+        "hex": "#ede6d8"
+      }
+    ],
+    "description": "Veste en polaire sherpa épaisse coloris écru avec logo « SWD » brodé devant et au dos."
+  },
+  {
+    "id": "puffer-bicolor-lime",
+    "title": "Doudoune Bicolore Vert Lime & Noir",
+    "price": 329,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/puffer-bicolor-lime.webp",
+    "altImage": "assets/img/studio/puffer-bicolor-lime.webp",
+    "rating": "4.9",
+    "reviewsCount": 18,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Vert Lime & Noir",
+        "hex": "#84cc16"
+      }
+    ],
+    "description": "Doudoune matelassée bicolore vert lime et empiècement noir aux épaules, col haut protecteur."
+  },
+  {
+    "id": "puffer-glossy-black",
+    "title": "Doudoune Brillante Noire à Capuche",
+    "price": 349,
+    "oldPrice": 399,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "-13%",
+    "badgeType": "sale",
+    "image": "assets/img/studio/puffer-glossy-black.webp",
+    "altImage": "assets/img/studio/puffer-glossy-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 31,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Noir laqué",
+        "hex": "#111111"
+      }
+    ],
+    "description": "Doudoune d'hiver en nylon laqué noir brillant, rembourrage épais et capuche enveloppante."
+  },
+  {
+    "id": "puffer-matte-taupe",
+    "title": "Doudoune Matelassée Taupe à Capuche",
+    "price": 299,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/puffer-matte-taupe.webp",
+    "altImage": "assets/img/studio/puffer-matte-taupe.webp",
+    "rating": "4.8",
+    "reviewsCount": 17,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Taupe",
+        "hex": "#8c8275"
+      }
+    ],
+    "description": "Doudoune mate coloris taupe avec capuche intégrée et poches zippées."
+  },
+  {
+    "id": "puffer-matte-slate",
+    "title": "Doudoune Matelassée Gris Ardoise à Capuche",
+    "price": 299,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/puffer-matte-slate.webp",
+    "altImage": "assets/img/studio/puffer-matte-slate.webp",
+    "rating": "4.8",
+    "reviewsCount": 14,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Gris ardoise",
+        "hex": "#4b5563"
+      }
+    ],
+    "description": "Doudoune mate gris ardoise chaude et coupe-vent, finition moderne."
+  },
+  {
+    "id": "fur-jacket-brown-black",
+    "title": "Veste Fausse Fourrure Noire & Marron",
+    "price": 289,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/fur-jacket-brown-black.webp",
+    "altImage": "assets/img/studio/fur-jacket-brown-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 20,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Marron",
+        "hex": "#3b2f2f"
+      }
+    ],
+    "description": "Veste en fausse fourrure douce bicolore noir et marron avec col chemise."
+  },
+  {
+    "id": "fur-jacket-geo-white",
+    "title": "Veste Fausse Fourrure Motif Blanc & Noir",
+    "price": 299,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Édition limitée",
+    "badgeType": "default",
+    "image": "assets/img/studio/fur-jacket-geo-white.webp",
+    "altImage": "assets/img/studio/fur-jacket-geo-white.webp",
+    "rating": "4.9",
+    "reviewsCount": 18,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Blanc & Noir",
+        "hex": "#e5e7eb"
+      }
+    ],
+    "description": "Veste en fausse fourrure blanche à motif géométrique noir et blanc."
+  },
+  {
+    "id": "fur-jacket-geo-dark",
+    "title": "Veste Fausse Fourrure Motif Gris & Noir",
+    "price": 299,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/fur-jacket-geo-dark.webp",
+    "altImage": "assets/img/studio/fur-jacket-geo-dark.webp",
+    "rating": "4.8",
+    "reviewsCount": 15,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Gris & Noir",
+        "hex": "#374151"
+      }
+    ],
+    "description": "Veste zippée en fausse fourrure épaisse à motif contrasté sur le haut."
+  },
+  {
+    "id": "fur-jacket-camo-grey",
+    "title": "Veste Fausse Fourrure Marbrée Gris & Noir",
+    "price": 289,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/fur-jacket-camo-grey.webp",
+    "altImage": "assets/img/studio/fur-jacket-camo-grey.webp",
+    "rating": "4.8",
+    "reviewsCount": 13,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Gris marbré",
+        "hex": "#4b5563"
+      }
+    ],
+    "description": "Veste en fausse fourrure effet marbré gris et noir avec badge poitrine."
+  },
+  {
+    "id": "fur-jacket-zebra-cream",
+    "title": "Veste Fausse Fourrure Zébrée Grise & Écru",
+    "price": 289,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/fur-jacket-zebra-cream.webp",
+    "altImage": "assets/img/studio/fur-jacket-zebra-cream.webp",
+    "rating": "4.8",
+    "reviewsCount": 12,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Gris & Écru",
+        "hex": "#d1d5db"
+      }
+    ],
+    "description": "Veste à capuche en fausse fourrure rayures zébrées gris et écru."
+  },
+  {
+    "id": "fur-coat-beige",
+    "title": "Manteau Fausse Fourrure Beige Taupe",
+    "price": 319,
+    "oldPrice": null,
+    "gender": "femme",
+    "category": "vestes",
+    "categoryLabel": "Vestes & Manteaux",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/fur-coat-beige.webp",
+    "altImage": "assets/img/studio/fur-coat-beige.webp",
+    "rating": "4.9",
+    "reviewsCount": 21,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Beige taupe",
+        "hex": "#c2b59b"
+      }
+    ],
+    "description": "Manteau en fausse fourrure ultra-douce coloris beige taupe avec col tailleur."
+  },
+  {
+    "id": "jogging-wide-ecru",
+    "title": "Jogging Large Molleton Écru",
+    "price": 119,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "pantalons",
+    "categoryLabel": "Pantalons",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/jogging-wide-ecru.webp",
+    "altImage": "assets/img/studio/jogging-wide-ecru.webp",
+    "rating": "4.8",
+    "reviewsCount": 22,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Écru",
+        "hex": "#f3efe6"
+      }
+    ],
+    "description": "Pantalon de jogging coupe large en molleton épais écru avec taille élastiquée et poche arrière."
+  },
+  {
+    "id": "jean-baggy-blue",
+    "title": "Jean Baggy Délavé Bleu",
+    "price": 149,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "pantalons",
+    "categoryLabel": "Pantalons",
+    "badge": "Best-seller",
+    "badgeType": "default",
+    "image": "assets/img/studio/jean-baggy-blue.webp",
+    "altImage": "assets/img/studio/jean-baggy-blue.webp",
+    "rating": "4.9",
+    "reviewsCount": 35,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Bleu délavé",
+        "hex": "#4b6b8f"
+      }
+    ],
+    "description": "Jean coupe baggy ample en denim délavé bleu classique, style skate/streetwear."
+  },
+  {
+    "id": "jean-baggy-black",
+    "title": "Jean Baggy Noir Délavé",
+    "price": 149,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "pantalons",
+    "categoryLabel": "Pantalons",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/jean-baggy-black.webp",
+    "altImage": "assets/img/studio/jean-baggy-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 27,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Noir délavé",
+        "hex": "#222222"
+      }
+    ],
+    "description": "Jean baggy en denim noir légèrement délavé, coupe droite ample."
+  },
+  {
+    "id": "jogging-onlyyou-grey",
+    "title": "Jogging Large Molleton Gris \"Only You\"",
+    "price": 125,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "pantalons",
+    "categoryLabel": "Pantalons",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/jogging-onlyyou-grey.webp",
+    "altImage": "assets/img/studio/jogging-onlyyou-grey.webp",
+    "rating": "4.8",
+    "reviewsCount": 19,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Gris chiné",
+        "hex": "#9ca3af"
+      }
+    ],
+    "description": "Jogging coupe wide-leg en molleton gris chiné avec broderie « Only You » sur la jambe."
+  },
+  {
+    "id": "jean-baggy-grey",
+    "title": "Jean Baggy Gris Délavé",
+    "price": 149,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "pantalons",
+    "categoryLabel": "Pantalons",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/jean-baggy-grey.webp",
+    "altImage": "assets/img/studio/jean-baggy-grey.webp",
+    "rating": "4.8",
+    "reviewsCount": 16,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Gris délavé",
+        "hex": "#71717a"
+      }
+    ],
+    "description": "Jean baggy en denim gris délavé vintage avec surpiqûres contrastées."
+  },
+  {
+    "id": "jogging-wide-beige",
+    "title": "Jogging Large Molleton Beige Sable",
+    "price": 119,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "pantalons",
+    "categoryLabel": "Pantalons",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/jogging-wide-beige.webp",
+    "altImage": "assets/img/studio/jogging-wide-beige.webp",
+    "rating": "4.8",
+    "reviewsCount": 14,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Beige sable",
+        "hex": "#d6cbb8"
+      }
+    ],
+    "description": "Jogging ample en molleton doux coloris beige sable avec cordon de serrage."
+  },
+  {
+    "id": "jogging-losangeles-black",
+    "title": "Jogging Large Noir \"Los Angeles\"",
+    "price": 125,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "pantalons",
+    "categoryLabel": "Pantalons",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/jogging-losangeles-black.webp",
+    "altImage": "assets/img/studio/jogging-losangeles-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 24,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Rose",
+        "hex": "#18181b"
+      }
+    ],
+    "description": "Jogging coupe large en molleton noir avec imprimé calligraphié « Los Angeles » sur la jambe."
+  },
+  {
+    "id": "jogging-wide-black",
+    "title": "Jogging Large Molleton Noir Classique",
+    "price": 119,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "pantalons",
+    "categoryLabel": "Pantalons",
+    "badge": "Best-seller",
+    "badgeType": "default",
+    "image": "assets/img/studio/jogging-wide-black.webp",
+    "altImage": "assets/img/studio/jogging-wide-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 30,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Noir",
+        "hex": "#111111"
+      }
+    ],
+    "description": "Jogging coupe droite large en molleton noir épais avec cordon écru."
+  },
+  {
+    "id": "sneaker-campus-black",
+    "title": "Adidas Campus 00s Noir & Blanc",
+    "price": 229,
+    "oldPrice": 269,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Best-seller",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-campus-black.webp",
+    "altImage": "assets/img/studio/sneaker-campus-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 44,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Blanc",
+        "hex": "#1a1a1a"
+      }
+    ],
+    "description": "Adidas Campus 00s en daim noir avec 3 bandes blanches et lacets larges."
+  },
+  {
+    "id": "sneaker-am95-corteiz",
+    "title": "Nike Air Max 95 Corteiz Noir & Bleu",
+    "price": 289,
+    "oldPrice": null,
+    "gender": "homme",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Édition limitée",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-am95-corteiz.webp",
+    "altImage": "assets/img/studio/sneaker-am95-corteiz.webp",
+    "rating": "4.9",
+    "reviewsCount": 32,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Bleu",
+        "hex": "#0284c7"
+      }
+    ],
+    "description": "Nike Air Max 95 édition Corteiz gris anthracite/noir avec bulles d'air bleu électrique."
+  },
+  {
+    "id": "sneaker-am95-white",
+    "title": "Nike Air Max 95 Triple Blanche",
+    "price": 269,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-am95-white.webp",
+    "altImage": "assets/img/studio/sneaker-am95-white.webp",
+    "rating": "4.8",
+    "reviewsCount": 21,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Blanc",
+        "hex": "#f8fafc"
+      }
+    ],
+    "description": "Nike Air Max 95 monochrome blanche, silhouette emblématique à coussins d'air visibles."
+  },
+  {
+    "id": "sneaker-dn8-black-purple",
+    "title": "Nike Air Max DN8 Noire & Violette",
+    "price": 299,
+    "oldPrice": null,
+    "gender": "homme",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-dn8-black-purple.webp",
+    "altImage": "assets/img/studio/sneaker-dn8-black-purple.webp",
+    "rating": "4.9",
+    "reviewsCount": 19,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Violet",
+        "hex": "#7e22ce"
+      }
+    ],
+    "description": "Nike Air Max DN8 noire avec système Dynamic Air à 8 tubes violets."
+  },
+  {
+    "id": "sneaker-dn8-white-speckled",
+    "title": "Nike Air Max DN8 Blanche Tachetée",
+    "price": 299,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-dn8-white-speckled.webp",
+    "altImage": "assets/img/studio/sneaker-dn8-white-speckled.webp",
+    "rating": "4.9",
+    "reviewsCount": 17,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Blanc tacheté",
+        "hex": "#f1f5f9"
+      }
+    ],
+    "description": "Nike Air Max DN8 blanche avec semelle et détails tachetés contrastés."
+  },
+  {
+    "id": "sneaker-dn8-black-speckled",
+    "title": "Nike Air Max DN8 Noire Tachetée",
+    "price": 299,
+    "oldPrice": null,
+    "gender": "homme",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-dn8-black-speckled.webp",
+    "altImage": "assets/img/studio/sneaker-dn8-black-speckled.webp",
+    "rating": "4.8",
+    "reviewsCount": 15,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir tacheté",
+        "hex": "#1e293b"
+      }
+    ],
+    "description": "Nike Air Max DN8 noire à semelle mouchetée blanc et noir."
+  },
+  {
+    "id": "sneaker-tn-white-black",
+    "title": "Nike Air Max Plus TN Blanche & Noire",
+    "price": 279,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Best-seller",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-tn-white-black.webp",
+    "altImage": "assets/img/studio/sneaker-tn-white-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 36,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Blanc & Noir",
+        "hex": "#e2e8f0"
+      }
+    ],
+    "description": "Nike Air Max Plus TN blanche avec cage noire contrastée."
+  },
+  {
+    "id": "sneaker-dior-skate-beige",
+    "title": "Sneaker Skate Monogramme Beige",
+    "price": 319,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-dior-skate-beige.webp",
+    "altImage": "assets/img/studio/sneaker-dior-skate-beige.webp",
+    "rating": "4.9",
+    "reviewsCount": 22,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Beige",
+        "hex": "#d6cbb8"
+      }
+    ],
+    "description": "Sneaker skate volume large en cuir beige avec lacets monogrammés."
+  },
+  {
+    "id": "sneaker-j1-cream-black",
+    "title": "Nike Jordan 1 Low Crème & Noir",
+    "price": 249,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-j1-cream-black.webp",
+    "altImage": "assets/img/studio/sneaker-j1-cream-black.webp",
+    "rating": "4.8",
+    "reviewsCount": 25,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Crème & Noir",
+        "hex": "#e7e0d0"
+      }
+    ],
+    "description": "Air Jordan 1 Low en cuir texturé crème et empiècements noirs contrastés."
+  },
+  {
+    "id": "sneaker-af1-triple-black",
+    "title": "Nike Air Force 1 Triple Noire",
+    "price": 219,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Best-seller",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-af1-triple-black.webp",
+    "altImage": "assets/img/studio/sneaker-af1-triple-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 40,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir",
+        "hex": "#111111"
+      }
+    ],
+    "description": "Classique Nike Air Force 1 Low entièrement noire en cuir lisse."
+  },
+  {
+    "id": "sneaker-j1-patent-black",
+    "title": "Nike Jordan 1 Low Noire Vernie",
+    "price": 249,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-j1-patent-black.webp",
+    "altImage": "assets/img/studio/sneaker-j1-patent-black.webp",
+    "rating": "4.8",
+    "reviewsCount": 18,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir verni",
+        "hex": "#171717"
+      }
+    ],
+    "description": "Air Jordan 1 Low finition cuir verni noir brillant et semelle blanche."
+  },
+  {
+    "id": "sneaker-react-cream",
+    "title": "Nike React Blanche & Crème",
+    "price": 239,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-react-cream.webp",
+    "altImage": "assets/img/studio/sneaker-react-cream.webp",
+    "rating": "4.7",
+    "reviewsCount": 14,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Blanc & Crème",
+        "hex": "#f5f5f4"
+      }
+    ],
+    "description": "Running Nike React légère coloris blanc cassé et semelle mousse ergonomique."
+  },
+  {
+    "id": "sneaker-react-black",
+    "title": "Nike React Noire & Blanche",
+    "price": 239,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-react-black.webp",
+    "altImage": "assets/img/studio/sneaker-react-black.webp",
+    "rating": "4.8",
+    "reviewsCount": 16,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Blanc",
+        "hex": "#18181b"
+      }
+    ],
+    "description": "Nike React noire respirante à swoosh blanc et amorti souple."
+  },
+  {
+    "id": "sneaker-j1-fragment-blue",
+    "title": "Nike Jordan 1 Low Crème & Bleu",
+    "price": 259,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-j1-fragment-blue.webp",
+    "altImage": "assets/img/studio/sneaker-j1-fragment-blue.webp",
+    "rating": "4.9",
+    "reviewsCount": 29,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Crème & Bleu",
+        "hex": "#3b82f6"
+      }
+    ],
+    "description": "Jordan 1 Low inspirée Fragment avec cuir crème, noir et bleu ciel."
+  },
+  {
+    "id": "sneaker-am97-black",
+    "title": "Nike Air Max 97 Triple Noire",
+    "price": 269,
+    "oldPrice": null,
+    "gender": "homme",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-am97-black.webp",
+    "altImage": "assets/img/studio/sneaker-am97-black.webp",
+    "rating": "4.8",
+    "reviewsCount": 20,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir",
+        "hex": "#111111"
+      }
+    ],
+    "description": "Nike Air Max 97 noire intégrale aux lignes ondulées réfléchissantes."
+  },
+  {
+    "id": "sneaker-af1-silver",
+    "title": "Nike Air Force 1 Gris Argenté",
+    "price": 229,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-af1-silver.webp",
+    "altImage": "assets/img/studio/sneaker-af1-silver.webp",
+    "rating": "4.8",
+    "reviewsCount": 15,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Gris argent",
+        "hex": "#94a3b8"
+      }
+    ],
+    "description": "Air Force 1 finition gris métallisé et semelle blanche."
+  },
+  {
+    "id": "sneaker-airmax-orange",
+    "title": "Nike Air Max Orange Fluo",
+    "price": 279,
+    "oldPrice": null,
+    "gender": "homme",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Édition limitée",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-airmax-orange.webp",
+    "altImage": "assets/img/studio/sneaker-airmax-orange.webp",
+    "rating": "4.9",
+    "reviewsCount": 14,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Orange fluo",
+        "hex": "#f97316"
+      }
+    ],
+    "description": "Sneaker Nike Air Max coloris orange fluo vif et détail chrome."
+  },
+  {
+    "id": "sneaker-asics-kayano-black",
+    "title": "Asics Gel-Kayano 14 Noire & Argent",
+    "price": 269,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-asics-kayano-black.webp",
+    "altImage": "assets/img/studio/sneaker-asics-kayano-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 23,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Argent",
+        "hex": "#334155"
+      }
+    ],
+    "description": "Asics Gel-Kayano 14 en mesh noir et empiècements métallisés argent."
+  },
+  {
+    "id": "sneaker-runner-grey-beige",
+    "title": "Sneaker Runner Grise & Beige",
+    "price": 329,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-runner-grey-beige.webp",
+    "altImage": "assets/img/studio/sneaker-runner-grey-beige.webp",
+    "rating": "4.8",
+    "reviewsCount": 13,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Gris & Beige",
+        "hex": "#9ca3af"
+      }
+    ],
+    "description": "Runner technique multicouche gris, beige et touches bleues, semelle sculptée."
+  },
+  {
+    "id": "sneaker-skate-monogram-blue",
+    "title": "Sneaker Skate Toile Monogramme Bleu & Blanc",
+    "price": 289,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-skate-monogram-blue.webp",
+    "altImage": "assets/img/studio/sneaker-skate-monogram-blue.webp",
+    "rating": "4.9",
+    "reviewsCount": 19,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Blanc & Bleu ciel",
+        "hex": "#93c5fd"
+      }
+    ],
+    "description": "Sneaker basse blanche à empiècement toile monogrammée bleu ciel et semelle crantée."
+  },
+  {
+    "id": "sneaker-skate-triple-black",
+    "title": "Sneaker Skate Noire Lacets Épais",
+    "price": 259,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-skate-triple-black.webp",
+    "altImage": "assets/img/studio/sneaker-skate-triple-black.webp",
+    "rating": "4.8",
+    "reviewsCount": 16,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir",
+        "hex": "#171717"
+      }
+    ],
+    "description": "Sneaker skate monochrome noire en cuir lisse avec lacets plats extra-larges."
+  },
+  {
+    "id": "sneaker-skate-camo-black",
+    "title": "Sneaker Skate Camo Noir & Semelle Blanche",
+    "price": 259,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "image/WhatsApp Image 2026-12-01 at 16.32.48 (3).jpeg",
+    "altImage": "image/WhatsApp Image 2026-12-01 at 16.32.48 (3).jpeg",
+    "rating": "4.8",
+    "reviewsCount": 14,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Camo Noir",
+        "hex": "#27272a"
+      }
+    ],
+    "description": "Sneaker skate motif camouflage sombre, semelle blanche et lacets blancs épais."
+  },
+  {
+    "id": "sneaker-lv-skate-black",
+    "title": "Louis Vuitton Skate Noire & Grise",
+    "price": 349,
+    "oldPrice": null,
+    "gender": "homme",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Édition limitée",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-lv-skate-black.webp",
+    "altImage": "assets/img/studio/sneaker-lv-skate-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 26,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Gris",
+        "hex": "#262626"
+      }
+    ],
+    "description": "LV Skate bicolore noire et grise avec fleur monogramme latérale."
+  },
+  {
+    "id": "sneaker-nb-9060-black",
+    "title": "New Balance 9060 Noire",
+    "price": 279,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-nb-9060-black.webp",
+    "altImage": "assets/img/studio/sneaker-nb-9060-black.webp",
+    "rating": "4.9",
+    "reviewsCount": 24,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir",
+        "hex": "#1f2937"
+      }
+    ],
+    "description": "New Balance 9060 noire en daim et mesh, semelle sculptée futuriste."
+  },
+  {
+    "id": "sneaker-nb-2002r-black",
+    "title": "New Balance 2002R Noire",
+    "price": 269,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-nb-2002r-black.webp",
+    "altImage": "assets/img/studio/sneaker-nb-2002r-black.webp",
+    "rating": "4.8",
+    "reviewsCount": 18,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir",
+        "hex": "#111827"
+      }
+    ],
+    "description": "New Balance 2002R noire en mesh technique et renforts synthétiques."
+  },
+  {
+    "id": "sneaker-nb-blue-yellow",
+    "title": "New Balance Bleu & Jaune",
+    "price": 259,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-nb-blue-yellow.webp",
+    "altImage": "assets/img/studio/sneaker-nb-blue-yellow.webp",
+    "rating": "4.8",
+    "reviewsCount": 15,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Bleu & Jaune",
+        "hex": "#60a5fa"
+      }
+    ],
+    "description": "New Balance rétro coloris bleu ciel, jaune pastel et crème."
+  },
+  {
+    "id": "sneaker-m2k-black-white",
+    "title": "Nike M2K Tekno Noire & Blanche",
+    "price": 249,
+    "oldPrice": null,
+    "gender": "unisexe",
+    "category": "chaussures",
+    "categoryLabel": "Chaussures",
+    "badge": "Nouveau",
+    "badgeType": "default",
+    "image": "assets/img/studio/sneaker-m2k-black-white.webp",
+    "altImage": "assets/img/studio/sneaker-m2k-black-white.webp",
+    "rating": "4.8",
+    "reviewsCount": 17,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Noir & Blanc",
+        "hex": "#18181b"
+      }
+    ],
+    "description": "Nike M2K Tekno dad-shoe noire avec semelle intermédiaire blanche épaisse."
   },
 ];
 
