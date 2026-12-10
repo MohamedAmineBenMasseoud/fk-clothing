@@ -5,6 +5,10 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;" />
     <meta
       name="description"
       content="FK Clothing — Boutique de vêtements urbains et essentiels d'hiver. Commandez en ligne et payez uniquement à la livraison ou en boutique." />
@@ -6535,12 +6539,14 @@ const INFO_CONTENT = {
         if (rem) { toggleWishlist(rem.dataset.wr); renderWishlist(); }
       });
 
+      const escapeHtml = (str) => String(str ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
       const accountBtn = document.getElementById("account-btn");
       const ordersList = document.getElementById("orders-list");
       if (accountBtn) accountBtn.addEventListener("click", () => {
         const orders = safeParse(safeStorage.get("fk_orders", "[]"), []);
         ordersList.innerHTML = orders.length
-          ? orders.map((o) => `<div style="padding:12px;border:1px solid var(--border);font-size:0.84rem;"><strong>${o.ref}</strong> — ${formatPrice(o.total)}<div style="color:var(--ink-muted);">${o.name} • ${o.phone}</div></div>`).join("")
+          ? orders.map((o) => `<div style="padding:12px;border:1px solid var(--border);font-size:0.84rem;"><strong>${escapeHtml(o.ref)}</strong> — ${formatPrice(o.total)}<div style="color:var(--ink-muted);">${escapeHtml(o.name)} • ${escapeHtml(o.phone)}</div></div>`).join("")
           : '<p style="font-size:0.84rem;color:var(--ink-muted);">Aucune commande enregistrée sur cet appareil.</p>';
         openModal("orders-modal");
       });
@@ -6771,7 +6777,7 @@ const INFO_CONTENT = {
             : "Merci " + name + " ! Notre livreur vous appellera au " + phone + " avant de livrer. Aucun paiement en ligne n'a été effectué.";
         document.getElementById("order-success-box").innerHTML =
           "<strong>Mode :</strong> " + (method === "pickup" ? "Retrait & paiement en boutique" : "Paiement en espèces à la livraison") + "<br/>" +
-          (method === "cod" ? "<strong>Adresse :</strong> " + address + ", " + city + "<br/>" : "") +
+          (method === "cod" ? "<strong>Adresse :</strong> " + escapeHtml(address) + ", " + escapeHtml(city) + "<br/>" : "") +
           "<strong>Total à régler à la réception :</strong> " + formatPrice(totals.total);
 
         const waLink = document.getElementById("order-whatsapp-link");
