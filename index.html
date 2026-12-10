@@ -6794,7 +6794,7 @@ const INFO_CONTENT = {
           if (err && err.status === 409) {
             if (err.productId != null) {
               state.cart = state.cart.filter((i) => i.id !== err.productId);
-              saveCart();
+              saveState();
             }
             showToast("Un article n'est plus disponible", true);
             await loadProductsFromSupabase();
