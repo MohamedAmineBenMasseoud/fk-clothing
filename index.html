@@ -6803,6 +6803,7 @@ const INFO_CONTENT = {
           if (submitBtn) submitBtn.disabled = true;
           const msg = "Impossible de calculer le total, réessayez";
           document.getElementById("cart-subtotal").textContent = "—";
+          document.getElementById("cart-discount").textContent = "—";
           document.getElementById("cart-shipping").textContent = "—";
           document.querySelectorAll("#cart-items .cart-item > div:last-child strong").forEach((el) => {
             el.textContent = "—";
