@@ -36,7 +36,7 @@
 - **Filtres & Tri** : par genre (`Homme`, `Femme`), par catégorie (`Vestes & Manteaux`, `Sacoches`, `Portefeuilles`, `Bonnets`, `Sweats`, `Bas`), et tri par prix (`Croissant` / `Décroissant`)
 - **Recherche instantanée** dans tout le catalogue
 - **Panier & Favoris** persistants via `localStorage`
-- **Code promo `FK10`** (-10% sur la commande) et **livraison offerte dès 200 DT** (sinon 7 DT)
+- **Code promo `FK10`** (-10% sur la commande) et **livraison offerte dès 200 DT** (sinon 8 DT)
 - **Commande en 1 clic sur 3 canaux** : WhatsApp + Email (Web3Forms) + Google Sheets
 - **Thème clair / sombre** mémorisé localement
 - **Modales légales & informatives** (Mentions légales, Confidentialité, Livraison, Échanges & Retours, CGV)
@@ -64,7 +64,7 @@ Pour modifier ces paramètres, éditez `ORDER_CONFIG` tout en haut de `assets/js
 
 ## Modifier les prix ou produits
 
-Ouvrez `assets/js/main.js` et modifiez les champs `price` (et `oldPrice` optionnel) dans le tableau `PRODUCTS`. Chaque catégorie est regroupée sous un commentaire (`/* === VESTES ... === */`, `/* === SACOCHES === */`, `/* === PORTEFEUILLES === */`, `/* === BONNETS === */`).
+Les produits sont désormais gérés dans la base Supabase via la page **`admin.html`** (ajout, modification, photo, masquer/afficher, suppression). Connectez-vous avec le compte administrateur créé dans Supabase.
 
 ## Technologies & Structure
 

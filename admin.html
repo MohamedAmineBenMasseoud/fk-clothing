@@ -6,18 +6,23 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin FK Clothing</title>
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://yzgqtkgghcvvqpiplgup.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://yzgqtkgghcvvqpiplgup.supabase.co; img-src 'self' data: blob: https://yzgqtkgghcvvqpiplgup.supabase.co; object-src 'none'; base-uri 'self';" />
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; color: #111; }
-    h1 { margin-bottom: 1rem; }
-    input, textarea { display: block; width: 100%; margin: .3rem 0 .8rem; padding: .5rem; box-sizing: border-box; font: inherit; }
-    button { padding: .5rem 1rem; cursor: pointer; font: inherit; }
+    body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #111; }
+    h1 { margin-bottom: .5rem; }
+    h2 { margin-top: 2rem; }
+    input, textarea, select { display: block; width: 100%; margin: .3rem 0 .8rem; padding: .5rem; box-sizing: border-box; font: inherit; }
+    button { padding: .4rem .8rem; cursor: pointer; font: inherit; }
+    button.danger { color: #b91c1c; }
     table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
     th, td { border-bottom: 1px solid #ddd; padding: .4rem; text-align: left; vertical-align: middle; }
+    td img { width: 48px; height: 60px; object-fit: contain; background: #f4f4f2; }
     .hidden { display: none; }
     .error { color: #b91c1c; }
     .ok { color: #15803d; }
-    .row { display: flex; gap: .5rem; align-items: center; }
+    .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+    .actions { display: flex; gap: .3rem; flex-wrap: wrap; }
+    .preview { width: 120px; height: 150px; object-fit: contain; background: #f4f4f2; display: block; margin-bottom: .5rem; }
   </style>
 </head>
 <body>
@@ -36,28 +41,69 @@
       <button id="logoutBtn">Se déconnecter</button>
     </div>
 
-    <h2>Ajouter / modifier un produit</h2>
-    <p>Pour modifier un produit existant, utilisez son ID exact (voir la liste).</p>
+    <h2 id="formTitle">Ajouter un produit</h2>
+    <p>Pour modifier un produit, cliquez sur <em>Modifier</em> dans la liste en bas.</p>
+
     <form id="productForm">
-      <input name="id" placeholder="ID unique (ex: bonnet-noir-1)" required />
+      <label>ID unique</label>
+      <input name="id" placeholder="ex: bonnet-noir-1" required />
+
+      <label>Titre</label>
       <input name="title" placeholder="Titre" required />
-      <input name="price" type="number" step="0.01" placeholder="Prix (DT)" required />
-      <input name="old_price" type="number" step="0.01" placeholder="Ancien prix (optionnel)" />
-      <input name="gender" placeholder="homme / femme / unisexe" />
-      <input name="category" placeholder="vestes / sacoches / portefeuilles / bonnets / sweats / bas" />
-      <input name="category_label" placeholder="Libellé (ex: Vestes & Manteaux)" />
-      <input name="image" placeholder="Chemin image (ex: bags/xxx.webp)" />
-      <input name="sizes" placeholder="Tailles séparées par des virgules (ex: S,M,L,XL)" />
-      <input name="stock" type="number" placeholder="Stock" />
-      <textarea name="description" rows="3" placeholder="Description"></textarea>
-      <button type="submit">Enregistrer</button>
+
+      <label>Prix (DT)</label>
+      <input name="price" type="number" step="0.01" required />
+
+      <label>Ancien prix (optionnel)</label>
+      <input name="old_price" type="number" step="0.01" />
+
+      <label>Genre</label>
+      <select name="gender">
+        <option value="">—</option>
+        <option value="homme">Homme</option>
+        <option value="femme">Femme</option>
+        <option value="unisexe">Unisexe</option>
+      </select>
+
+      <label>Catégorie</label>
+      <select name="category">
+        <option value="">—</option>
+        <option value="vestes">Vestes &amp; Manteaux</option>
+        <option value="sacoches">Sacoches</option>
+        <option value="portefeuilles">Portefeuilles</option>
+        <option value="bonnets">Bonnets</option>
+        <option value="sweats">Sweats</option>
+        <option value="bas">Bas</option>
+      </select>
+
+      <label>Libellé affiché (optionnel)</label>
+      <input name="category_label" placeholder="ex: Vestes & Manteaux" />
+
+      <label>Photo</label>
+      <img id="preview" class="preview hidden" alt="Aperçu" />
+      <input name="photo" type="file" accept="image/*" />
+      <input name="image" type="hidden" />
+
+      <label>Tailles (séparées par des virgules)</label>
+      <input name="sizes" placeholder="ex: S,M,L,XL" />
+
+      <label>Stock</label>
+      <input name="stock" type="number" min="0" />
+
+      <label>Description</label>
+      <textarea name="description" rows="3"></textarea>
+
+      <div class="row">
+        <button type="submit">Enregistrer</button>
+        <button type="button" id="cancelEdit" class="hidden">Annuler la modification</button>
+      </div>
       <p id="formMsg"></p>
     </form>
 
     <h2>Produits</h2>
     <table>
       <thead>
-        <tr><th>ID</th><th>Titre</th><th>Prix</th><th>Stock</th><th>Visible</th><th></th></tr>
+        <tr><th>Photo</th><th>ID</th><th>Titre</th><th>Prix</th><th>Stock</th><th>Visible</th><th>Actions</th></tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
@@ -70,8 +116,15 @@
       "https://yzgqtkgghcvvqpiplgup.supabase.co",
       "sb_publishable_rqf693Z9ZAjyEsqDLVwxqw_coPIH7pb"
     );
-
+    const BUCKET = "product-images";
     const $ = (id) => document.getElementById(id);
+    const form = $("productForm");
+    let editingId = null;
+
+    function setMsg(text, ok = false) {
+      $("formMsg").className = ok ? "ok" : "error";
+      $("formMsg").textContent = text;
+    }
 
     function showPanel(show, email = "") {
       $("login").classList.toggle("hidden", show);
@@ -80,35 +133,160 @@
       if (show) loadRows();
     }
 
+    function resetForm() {
+      form.reset();
+      editingId = null;
+      form.id.readOnly = false;
+      form.image.value = "";
+      $("preview").classList.add("hidden");
+      $("formTitle").textContent = "Ajouter un produit";
+      $("cancelEdit").classList.add("hidden");
+    }
+
+    function fillForm(p) {
+      editingId = p.id;
+      form.id.value = p.id;
+      form.id.readOnly = true;
+      form.title.value = p.title ?? "";
+      form.price.value = p.price ?? "";
+      form.old_price.value = p.old_price ?? "";
+      form.gender.value = p.gender ?? "";
+      form.category.value = p.category ?? "";
+      form.category_label.value = p.category_label ?? "";
+      form.image.value = p.image ?? "";
+      form.sizes.value = (p.sizes || []).join(",");
+      form.stock.value = p.stock ?? "";
+      form.description.value = p.description ?? "";
+      if (p.image) {
+        $("preview").src = p.image;
+        $("preview").classList.remove("hidden");
+      }
+      $("formTitle").textContent = "Modifier : " + p.id;
+      $("cancelEdit").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     async function loadRows() {
       const { data, error } = await supabase
         .from("products")
-        .select("id,title,price,stock,active")
+        .select("*")
         .order("created_at", { ascending: true });
-      if (error) { $("formMsg").textContent = error.message; return; }
+      if (error) { setMsg(error.message); return; }
 
       const tbody = $("rows");
       tbody.replaceChildren();
       for (const p of data) {
         const tr = document.createElement("tr");
+
+        const tdImg = document.createElement("td");
+        if (p.image) {
+          const img = document.createElement("img");
+          img.src = p.image;
+          img.alt = "";
+          tdImg.appendChild(img);
+        }
+        tr.appendChild(tdImg);
+
         for (const text of [p.id, p.title, p.price + " DT", p.stock ?? "", p.active ? "Oui" : "Non"]) {
           const td = document.createElement("td");
           td.textContent = text;
           tr.appendChild(td);
         }
-        const btn = document.createElement("button");
-        btn.textContent = p.active ? "Masquer" : "Afficher";
-        btn.onclick = async () => {
+
+        const tdAct = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const btnEdit = document.createElement("button");
+        btnEdit.textContent = "Modifier";
+        btnEdit.onclick = () => fillForm(p);
+
+        const btnToggle = document.createElement("button");
+        btnToggle.textContent = p.active ? "Masquer" : "Afficher";
+        btnToggle.onclick = async () => {
           const { error } = await supabase.from("products").update({ active: !p.active }).eq("id", p.id);
           if (error) alert(error.message);
           loadRows();
         };
-        const td = document.createElement("td");
-        td.appendChild(btn);
-        tr.appendChild(td);
+
+        const btnDel = document.createElement("button");
+        btnDel.textContent = "Supprimer";
+        btnDel.className = "danger";
+        btnDel.onclick = async () => {
+          if (!confirm(`Supprimer définitivement « ${p.title} » ?`)) return;
+          const { error } = await supabase.from("products").delete().eq("id", p.id);
+          if (error) alert(error.message);
+          loadRows();
+        };
+
+        actions.append(btnEdit, btnToggle, btnDel);
+        tdAct.appendChild(actions);
+        tr.appendChild(tdAct);
         tbody.appendChild(tr);
       }
     }
+
+    // Preview the chosen photo before saving
+    form.photo.onchange = () => {
+      const file = form.photo.files[0];
+      if (!file) return;
+      $("preview").src = URL.createObjectURL(file);
+      $("preview").classList.remove("hidden");
+    };
+
+    async function uploadPhoto(file, id) {
+      const ext = (file.name.split(".").pop() || "webp").toLowerCase();
+      const path = `${id}-${Date.now()}.${ext}`;
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(path, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const id = (f.get("id") || "").toString().trim();
+      if (!id) return setMsg("L'ID est obligatoire.");
+
+      try {
+        setMsg("Enregistrement…", true);
+
+        // Use the new photo if one was chosen, otherwise keep the current one
+        let image = form.image.value || null;
+        const file = form.photo.files[0];
+        if (file && file.size > 0) {
+          image = await uploadPhoto(file, id);
+        }
+
+        const row = {
+          id,
+          title: f.get("title").toString().trim(),
+          price: Number(f.get("price")),
+          old_price: f.get("old_price") ? Number(f.get("old_price")) : null,
+          gender: f.get("gender") || null,
+          category: f.get("category") || null,
+          category_label: f.get("category_label") || null,
+          image,
+          sizes: (f.get("sizes") || "").toString().split(",").map((s) => s.trim()).filter(Boolean),
+          stock: Number(f.get("stock") || 0),
+          description: f.get("description") || null,
+          active: true,
+        };
+
+        const { error } = await supabase.from("products").upsert(row);
+        if (error) throw error;
+
+        setMsg(editingId ? "Produit modifié ✔" : "Produit ajouté ✔", true);
+        resetForm();
+        loadRows();
+      } catch (err) {
+        setMsg(err.message || "Erreur inconnue");
+      }
+    };
+
+    $("cancelEdit").onclick = () => { resetForm(); setMsg(""); };
 
     $("loginBtn").onclick = async () => {
       const email = $("email").value.trim();
@@ -128,29 +306,6 @@
     $("logoutBtn").onclick = async () => {
       await supabase.auth.signOut();
       showPanel(false);
-    };
-
-    $("productForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const row = {
-        id: f.get("id").trim(),
-        title: f.get("title").trim(),
-        price: Number(f.get("price")),
-        old_price: f.get("old_price") ? Number(f.get("old_price")) : null,
-        gender: f.get("gender") || null,
-        category: f.get("category") || null,
-        category_label: f.get("category_label") || null,
-        image: f.get("image") || null,
-        sizes: (f.get("sizes") || "").split(",").map((s) => s.trim()).filter(Boolean),
-        stock: Number(f.get("stock") || 0),
-        description: f.get("description") || null,
-        active: true,
-      };
-      const { error } = await supabase.from("products").upsert(row);
-      $("formMsg").className = error ? "error" : "ok";
-      $("formMsg").textContent = error ? error.message : "Produit enregistré ✔";
-      if (!error) { e.target.reset(); loadRows(); }
     };
 
     const { data } = await supabase.auth.getSession();
