@@ -6262,9 +6262,7 @@ const INFO_CONTENT = {
           wishBadge.hidden = state.wishlist.length === 0;
         }
         const mCount = document.getElementById("mobile-cart-count");
-        const mTotal = document.getElementById("mobile-cart-total");
         if (mCount) mCount.textContent = totalQty + " article" + (totalQty > 1 ? "s" : "");
-        if (mTotal) mTotal.textContent = formatPrice(computeTotals("cod").afterDiscount);
       };
 
       const addToCart = (productId, size, colorName, qty = 1) => {
@@ -6767,7 +6765,7 @@ const INFO_CONTENT = {
         document.getElementById("cart-total").textContent = formatPrice(quote.total);
         document.getElementById("checkout-total").textContent = formatPrice(quote.total);
         const mTotal = document.getElementById("mobile-cart-total");
-        if (mTotal) mTotal.textContent = formatPrice(afterDiscount);
+        if (mTotal) mTotal.textContent = formatPrice(quote.total);
       }
 
       async function refreshQuote(method = "cod") {
@@ -6778,7 +6776,7 @@ const INFO_CONTENT = {
           latestQuote = { subtotal: 0, discount: 0, afterDiscount: 0, shipping: 0, total: 0, promo: null, lines: [] };
           applyQuoteToUI(latestQuote);
           if (proceedBtn) proceedBtn.disabled = false;
-          if (submitBtn) submitBtn.disabled = false;
+          if (submitBtn) submitBtn.disabled = true;
           return latestQuote;
         }
         try {
@@ -6806,6 +6804,8 @@ const INFO_CONTENT = {
           const msg = "Impossible de calculer le total, réessayez";
           document.getElementById("cart-total").textContent = msg;
           document.getElementById("checkout-total").textContent = msg;
+          const mTotal = document.getElementById("mobile-cart-total");
+          if (mTotal) mTotal.textContent = msg;
           return null;
         }
       }
