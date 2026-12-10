@@ -6578,15 +6578,17 @@ const INFO_CONTENT = {
       };
 
       const renderCart = () => {
-        const totals = computeTotals("cod");
-        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totals.afterDiscount);
-        const pct = Math.min(100, (totals.afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
-        document.getElementById("shipping-text").textContent = remaining === 0 && totals.afterDiscount > 0 ? "Livraison gratuite débloquée !" : "Plus que " + formatPrice(remaining) + " pour la livraison gratuite";
+        const totals = latestQuote || { subtotal: 0, discount: 0, afterDiscount: 0, shipping: 0, total: 0 };
+        const afterDiscount = totals.afterDiscount ?? Math.max(0, totals.subtotal - totals.discount);
+        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount);
+        const pct = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
+        document.getElementById("shipping-text").textContent = remaining === 0 && afterDiscount > 0 ? "Livraison gratuite débloquée !" : "Plus que " + formatPrice(remaining) + " pour la livraison gratuite";
         document.getElementById("shipping-fill").style.width = pct + "%";
 
         if (!state.cart.length) {
           cartItemsEl.innerHTML = '<p style="font-size:0.86rem;color:var(--ink-muted);">Votre panier est vide.</p>';
           document.getElementById("cart-footer").hidden = true;
+          latestQuote = null;
           return;
         }
         document.getElementById("cart-footer").hidden = false;
@@ -6613,15 +6615,8 @@ const INFO_CONTENT = {
           `;
         }).join("");
 
-        document.getElementById("cart-subtotal").textContent = formatPrice(totals.subtotal);
-        const dRow = document.getElementById("discount-row");
-        if (totals.discount > 0) {
-          dRow.hidden = false;
-          document.getElementById("discount-label").textContent = state.promo;
-          document.getElementById("cart-discount").textContent = "-" + formatPrice(totals.discount);
-        } else dRow.hidden = true;
-        document.getElementById("cart-shipping").textContent = totals.shipping === 0 ? "Gratuit" : formatPrice(totals.shipping);
-        document.getElementById("cart-total").textContent = formatPrice(totals.total);
+        applyQuoteToUI(totals);
+        refreshQuote("cod");
       };
 
       const openCartDrawer = () => {
@@ -6681,7 +6676,8 @@ const INFO_CONTENT = {
         document.getElementById("city-field").hidden = isPickup;
         orderAddressInput.required = !isPickup;
         orderCityInput.required = !isPickup;
-        document.getElementById("checkout-total").textContent = formatPrice(computeTotals(method).total);
+        document.getElementById("checkout-total").textContent = latestQuote ? formatPrice(latestQuote.total) : "...";
+        refreshQuote(method);
       };
 
       document.getElementById("proceed-checkout").addEventListener("click", () => {
@@ -6746,6 +6742,101 @@ const INFO_CONTENT = {
         if (tasks.length) await Promise.allSettled(tasks);
       };
 
+      let latestQuote = null;
+      let quoteRequestId = 0;
+
+      function applyQuoteToUI(quote) {
+        const afterDiscount = quote.afterDiscount ?? Math.max(0, quote.subtotal - quote.discount);
+        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount);
+        const pct = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
+        document.getElementById("shipping-text").textContent =
+          remaining === 0 && afterDiscount > 0
+            ? "Livraison gratuite débloquée !"
+            : "Plus que " + formatPrice(remaining) + " pour la livraison gratuite";
+        document.getElementById("shipping-fill").style.width = pct + "%";
+        document.getElementById("cart-subtotal").textContent = formatPrice(quote.subtotal);
+        const dRow = document.getElementById("discount-row");
+        if (quote.discount > 0) {
+          dRow.hidden = false;
+          document.getElementById("discount-label").textContent = quote.promo || state.promo;
+          document.getElementById("cart-discount").textContent = "-" + formatPrice(quote.discount);
+        } else {
+          dRow.hidden = true;
+        }
+        document.getElementById("cart-shipping").textContent = quote.shipping === 0 ? "Gratuit" : formatPrice(quote.shipping);
+        document.getElementById("cart-total").textContent = formatPrice(quote.total);
+        document.getElementById("checkout-total").textContent = formatPrice(quote.total);
+        const mTotal = document.getElementById("mobile-cart-total");
+        if (mTotal) mTotal.textContent = formatPrice(afterDiscount);
+      }
+
+      async function refreshQuote(method = "cod") {
+        const reqId = ++quoteRequestId;
+        const proceedBtn = document.getElementById("proceed-checkout");
+        const submitBtn = document.getElementById("checkout-submit-btn");
+        if (!state.cart.length) {
+          latestQuote = { subtotal: 0, discount: 0, afterDiscount: 0, shipping: 0, total: 0, promo: null, lines: [] };
+          applyQuoteToUI(latestQuote);
+          if (proceedBtn) proceedBtn.disabled = false;
+          if (submitBtn) submitBtn.disabled = false;
+          return latestQuote;
+        }
+        try {
+          const quote = await getQuote(state.cart, state.promo, method);
+          if (reqId !== quoteRequestId) return null;
+          latestQuote = quote;
+          applyQuoteToUI(quote);
+          if (proceedBtn) proceedBtn.disabled = false;
+          if (submitBtn) submitBtn.disabled = false;
+          return quote;
+        } catch (err) {
+          if (reqId !== quoteRequestId) return null;
+          if (err && err.status === 409) {
+            if (err.productId != null) {
+              state.cart = state.cart.filter((i) => i.id !== err.productId);
+              saveCart();
+            }
+            showToast("Un article n'est plus disponible", true);
+            await loadProductsFromSupabase();
+            renderCart();
+            return null;
+          }
+          if (proceedBtn) proceedBtn.disabled = true;
+          if (submitBtn) submitBtn.disabled = true;
+          const msg = "Impossible de calculer le total, réessayez";
+          document.getElementById("cart-total").textContent = msg;
+          document.getElementById("checkout-total").textContent = msg;
+          return null;
+        }
+      }
+
+      async function getQuote(cart, promoCode, method = "cod") {
+        const res = await fetch(
+          `${SUPABASE_URL}/functions/v1/quote-order`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+            },
+            body: JSON.stringify({
+              items: cart.map((i) => ({ id: i.id, qty: i.qty })),
+              promo: promoCode || "",
+              method,
+            }),
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) {
+          const err = new Error(data.error || "Erreur de devis");
+          err.status = res.status;
+          if (data.productId != null) err.productId = data.productId;
+          throw err;
+        }
+        return data;
+      }
+
       checkoutForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById("checkout-submit-btn");
@@ -6754,14 +6845,34 @@ const INFO_CONTENT = {
         const phone = document.getElementById("order-phone").value.trim();
         const address = orderAddressInput.value.trim();
         const city = orderCityInput.value.trim();
-        const totals = computeTotals(method);
+
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Vérification..."; }
+        let totals;
+        try {
+          totals = await getQuote(state.cart, state.promo, method);
+        } catch (err) {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Confirmer ma commande ✓"; }
+          if (err && err.status === 409) {
+            showToast("Un article n'est plus disponible", true);
+            await loadProductsFromSupabase();
+          } else {
+            showToast((err && err.message) || "Impossible de vérifier le total", true);
+          }
+          return;
+        }
+
+        const priceById = new Map((totals.lines || []).map((l) => [l.id, l.unitPrice]));
         const ref = "#FK-" + Math.floor(10000 + Math.random() * 89999);
         const orderRecord = { ref, date: new Date().toISOString(), name, phone, method, address, city, total: totals.total, items: [...state.cart] };
-        const itemsSummary = formatOrderItemsSummary(state.cart);
+        const itemsSummary = state.cart.map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          const unitPrice = priceById.get(item.id) ?? (p ? p.price : 0);
+          return "• " + (p ? p.title : item.id) + " (" + item.color + ", Taille " + item.size + ") x" + item.qty + (unitPrice ? " — " + formatPrice(unitPrice) : "");
+        }).join("\n");
         const whatsappUrl = buildWhatsAppOrderUrl(orderRecord, itemsSummary);
 
         if (whatsappUrl) window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Envoi en cours..."; }
+        if (submitBtn) { submitBtn.textContent = "Envoi en cours..."; }
         try { await sendOrderToChannels(orderRecord, itemsSummary); } finally {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Confirmer ma commande ✓"; }
         }
