@@ -2,3 +2,7 @@
 Thumbs.db
 *.log
 node_modules/
+
+supabase/.temp/
+supabase/functions/quote-order/index.backup.ts
+admin.local.html
