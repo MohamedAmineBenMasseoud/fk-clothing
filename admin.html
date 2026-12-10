@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin FK Clothing</title>
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://yzgqtkgghcvvqpiplgup.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; color: #111; }
+    h1 { margin-bottom: 1rem; }
+    input, textarea { display: block; width: 100%; margin: .3rem 0 .8rem; padding: .5rem; box-sizing: border-box; font: inherit; }
+    button { padding: .5rem 1rem; cursor: pointer; font: inherit; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border-bottom: 1px solid #ddd; padding: .4rem; text-align: left; vertical-align: middle; }
+    .hidden { display: none; }
+    .error { color: #b91c1c; }
+    .ok { color: #15803d; }
+    .row { display: flex; gap: .5rem; align-items: center; }
+  </style>
+</head>
+<body>
+  <h1>Admin FK Clothing</h1>
+
+  <section id="login">
+    <input id="email" type="email" placeholder="Email" autocomplete="username" />
+    <input id="password" type="password" placeholder="Mot de passe" autocomplete="current-password" />
+    <button id="loginBtn">Se connecter</button>
+    <p id="loginError" class="error"></p>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="row">
+      <strong id="whoami"></strong>
+      <button id="logoutBtn">Se déconnecter</button>
+    </div>
+
+    <h2>Ajouter / modifier un produit</h2>
+    <p>Pour modifier un produit existant, utilisez son ID exact (voir la liste).</p>
+    <form id="productForm">
+      <input name="id" placeholder="ID unique (ex: bonnet-noir-1)" required />
+      <input name="title" placeholder="Titre" required />
+      <input name="price" type="number" step="0.01" placeholder="Prix (DT)" required />
+      <input name="old_price" type="number" step="0.01" placeholder="Ancien prix (optionnel)" />
+      <input name="gender" placeholder="homme / femme / unisexe" />
+      <input name="category" placeholder="vestes / sacoches / portefeuilles / bonnets / sweats / bas" />
+      <input name="category_label" placeholder="Libellé (ex: Vestes & Manteaux)" />
+      <input name="image" placeholder="Chemin image (ex: bags/xxx.webp)" />
+      <input name="sizes" placeholder="Tailles séparées par des virgules (ex: S,M,L,XL)" />
+      <input name="stock" type="number" placeholder="Stock" />
+      <textarea name="description" rows="3" placeholder="Description"></textarea>
+      <button type="submit">Enregistrer</button>
+      <p id="formMsg"></p>
+    </form>
+
+    <h2>Produits</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Titre</th><th>Prix</th><th>Stock</th><th>Visible</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+
+    const supabase = createClient(
+      "https://yzgqtkgghcvvqpiplgup.supabase.co",
+      "sb_publishable_rqf693Z9ZAjyEsqDLVwxqw_coPIH7pb"
+    );
+
+    const $ = (id) => document.getElementById(id);
+
+    function showPanel(show, email = "") {
+      $("login").classList.toggle("hidden", show);
+      $("panel").classList.toggle("hidden", !show);
+      $("whoami").textContent = show ? "Connecté : " + email : "";
+      if (show) loadRows();
+    }
+
+    async function loadRows() {
+      const { data, error } = await supabase
+        .from("products")
+        .select("id,title,price,stock,active")
+        .order("created_at", { ascending: true });
+      if (error) { $("formMsg").textContent = error.message; return; }
+
+      const tbody = $("rows");
+      tbody.replaceChildren();
+      for (const p of data) {
+        const tr = document.createElement("tr");
+        for (const text of [p.id, p.title, p.price + " DT", p.stock ?? "", p.active ? "Oui" : "Non"]) {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.appendChild(td);
+        }
+        const btn = document.createElement("button");
+        btn.textContent = p.active ? "Masquer" : "Afficher";
+        btn.onclick = async () => {
+          const { error } = await supabase.from("products").update({ active: !p.active }).eq("id", p.id);
+          if (error) alert(error.message);
+          loadRows();
+        };
+        const td = document.createElement("td");
+        td.appendChild(btn);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      }
+    }
+
+    $("loginBtn").onclick = async () => {
+      const email = $("email").value.trim();
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password: $("password").value,
+      });
+      if (error) {
+        $("loginError").textContent = "Email ou mot de passe incorrect.";
+      } else {
+        $("loginError").textContent = "";
+        $("password").value = "";
+        showPanel(true, email);
+      }
+    };
+
+    $("logoutBtn").onclick = async () => {
+      await supabase.auth.signOut();
+      showPanel(false);
+    };
+
+    $("productForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const row = {
+        id: f.get("id").trim(),
+        title: f.get("title").trim(),
+        price: Number(f.get("price")),
+        old_price: f.get("old_price") ? Number(f.get("old_price")) : null,
+        gender: f.get("gender") || null,
+        category: f.get("category") || null,
+        category_label: f.get("category_label") || null,
+        image: f.get("image") || null,
+        sizes: (f.get("sizes") || "").split(",").map((s) => s.trim()).filter(Boolean),
+        stock: Number(f.get("stock") || 0),
+        description: f.get("description") || null,
+        active: true,
+      };
+      const { error } = await supabase.from("products").upsert(row);
+      $("formMsg").className = error ? "error" : "ok";
+      $("formMsg").textContent = error ? error.message : "Produit enregistré ✔";
+      if (!error) { e.target.reset(); loadRows(); }
+    };
+
+    const { data } = await supabase.auth.getSession();
+    showPanel(!!data.session, data.session?.user?.email ?? "");
+  </script>
+</body>
+</html>
